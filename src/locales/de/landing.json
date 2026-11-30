@@ -60,7 +60,7 @@
   },
   "susd8": {
     "title": "sUSD8 – Savings USD8",
-    "balance": "Ihre Einzahlung (USD8)",
+    "balance": "Ihr Guthaben (USD8)",
     "apyHelp": "Ausgezahlt in USD8 aus der Treasury-Rendite von USD8: Die USDC-Deckung hinter USD8 erwirtschaftet DeFi-Rendite, von der ein Teil in den sUSD8-Vault fließt.",
     "yieldTarget": "sUSD8-Vault",
     "comingSoon": "Demnächst",

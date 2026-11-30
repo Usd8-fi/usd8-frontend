@@ -452,7 +452,7 @@ describe('App', () => {
     render(<App />);
 
     const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
-    expect(within(savingsCard).getByText('Your Deposit (USD8)').nextElementSibling).toHaveTextContent('0');
+    expect(within(savingsCard).getByText('Your Balance (USD8)').nextElementSibling).toHaveTextContent('0');
     await waitFor(() => expect(within(savingsCard).getByText('3.24%')).toBeInTheDocument());
     expect(mocks.fetchSavingsVault).toHaveBeenCalledTimes(1);
   });
@@ -599,7 +599,7 @@ describe('App', () => {
     const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
     expect(within(usd8Card).getByText('Your Balance').nextElementSibling).not.toHaveTextContent('0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).not.toHaveTextContent('0.0');
-    expect(within(savingsCard).getByText('Your Deposit (USD8)').nextElementSibling).not.toHaveTextContent('0');
+    expect(within(savingsCard).getByText('Your Balance (USD8)').nextElementSibling).not.toHaveTextContent('0');
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).not.toHaveTextContent('0.0');
     expect(screen.queryByText('...')).not.toBeInTheDocument();
   });

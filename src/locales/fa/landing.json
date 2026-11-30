@@ -60,7 +60,7 @@
   },
   "susd8": {
     "title": "sUSD8، پس‌انداز USD8",
-    "balance": "سپرده‌ی شما (USD8)",
+    "balance": "موجودی شما (USD8)",
     "apyHelp": "به USD8 و از محل بازده خزانه‌ی USD8 پرداخت می‌شود: USDC پشتوانه‌ی USD8 در DeFi بازده کسب می‌کند و بخشی از آن به صندوق sUSD8 می‌رسد.",
     "yieldTarget": "صندوق sUSD8",
     "comingSoon": "به‌زودی",

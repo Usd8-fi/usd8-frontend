@@ -730,7 +730,7 @@ describe('Free insurance table', () => {
     );
 
     const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
-    expect(within(savingsCard).getByText('Your Deposit (USD8)')).toBeInTheDocument();
+    expect(within(savingsCard).getByText('Your Balance (USD8)')).toBeInTheDocument();
     expect(within(savingsCard).getByText('45')).toBeInTheDocument();
     expect(within(savingsCard).queryByText('42.5')).not.toBeInTheDocument();
     expect(within(savingsCard).queryByText('$76.94M')).not.toBeInTheDocument();

@@ -60,7 +60,7 @@
   },
   "susd8": {
     "title": "sUSD8 Savings USD8",
-    "balance": "Your Deposit (USD8)",
+    "balance": "Your Balance (USD8)",
     "apyHelp": "Paid in USD8 from USD8's treasury yield: the USDC backing USD8 earns DeFi yield, and part of it goes to the sUSD8 vault.",
     "yieldTarget": "sUSD8 vault",
     "comingSoon": "Coming Soon",

@@ -60,7 +60,7 @@
   },
   "susd8": {
     "title": "sUSD8: USD8 com rendimento",
-    "balance": "Seu depósito (USD8)",
+    "balance": "Seu saldo (USD8)",
     "apyHelp": "Pago em USD8 com o rendimento da tesouraria do USD8: o USDC que lastreia o USD8 rende em DeFi, e parte desse rendimento vai para o vault sUSD8.",
     "yieldTarget": "Vault sUSD8",
     "comingSoon": "Em breve",
