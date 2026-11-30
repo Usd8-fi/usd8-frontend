@@ -55,7 +55,8 @@ describe('insured token site link', () => {
   });
 
   it('names the underlying of every listed mainnet token', () => {
-    for (const row of COVERED_PROTOCOL_ROWS.filter((r) => !r.id.startsWith('test-'))) expect(row.underlying, row.id).toMatch(/\S/);
+    // sUSD8 is exempt: its underlying, USD8, is itself a covered row, so it carries no "?" note.
+    for (const row of COVERED_PROTOCOL_ROWS.filter((r) => !r.id.startsWith('test-') && r.id !== 'susd8')) expect(row.underlying, row.id).toMatch(/\S/);
   });
 
   it('shows USD8 on one line with no subtitle', () => {
@@ -114,6 +115,18 @@ describe('row order', () => {
     const firstCells = [...container.querySelectorAll('tbody tr')].map((row) => row.querySelector('td')?.textContent || '');
     expect(firstCells[0]).toMatch(/^USD8/);
     expect(firstCells[1]).toMatch(/^sUSD8/);
+  });
+});
+
+describe('sUSD8 coverage note', () => {
+  it('has no "underlying not covered" note, because USD8 is covered as its own row', () => {
+    const { container } = render(<CoveredProtocolsTable insuredTokenStates={{
+      usd8: { enabled: true, maxCoverageBps: '8000' },
+      susd8: { enabled: true, maxCoverageBps: '8000' },
+    }} />);
+    const symbols = [...container.querySelectorAll('.table-token-symbol')].map((node) => node.textContent);
+    // USD8 keeps its "?" (USDC is not covered); sUSD8 has none.
+    expect(symbols).toEqual(['USD8?', 'sUSD8']);
   });
 });
 

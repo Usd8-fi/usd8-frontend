@@ -38,7 +38,7 @@ export const COVERED_PROTOCOL_ROWS = [
   {
     id: 'susd8',
     symbol: 'sUSD8',
-    underlying: 'USD8',
+    // No `underlying`, so no "?" note: its underlying, USD8, is covered as its own row.
     iconSrc: sUsd8Logo,
     name: 'USD8 Protected Savings',
     address: '0x79B1c5b1e024a4346D3c2F297E213118D26972f7',
