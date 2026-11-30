@@ -115,7 +115,8 @@
     "label": "Paiement estimé",
     "loading": "Chargement de l'estimation du paiement",
     "unavailable": "Estimation indisponible",
-    "note": "Simulation basée sur les cover pools et les réclamations actuels. Votre paiement final peut changer si d'autres utilisateurs rejoignent la réclamation."
+    "note": "Simulation basée sur les cover pools et les réclamations actuels. Votre paiement final peut changer si d'autres utilisateurs rejoignent la réclamation.",
+    "totalValue": "Valeur totale"
   },
   "share": {
     "label": "Part de la réclamation",
@@ -124,6 +125,6 @@
     "others_other": "{count} autres demandeurs : {score} ({share})",
     "none": "Aucun autre demandeur pour l'instant",
     "youShare": "Vous ({share})",
-    "othersShare": "Tous les autres demandeurs ({share})"
+    "othersShare": "Autres ({share})"
   }
 }

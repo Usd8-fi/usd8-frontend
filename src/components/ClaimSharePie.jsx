@@ -26,7 +26,7 @@ function scoreText(units) {
 /// the simulator where the split is a typed weight, not real claimers): the user's booster-adjusted score (gold)
 /// against each existing claimer's (grey). Payouts split by these shares, so the
 /// chart moves as the user changes score or boosters.
-export default function ClaimSharePie({ mine, others = [], label, sharesOnly = false }) {
+export default function ClaimSharePie({ mine, others = [], label, sharesOnly = false, size = SIZE }) {
   const { t } = useTranslation();
   const othersTotal = others.reduce((sum, value) => sum + value, 0n);
   const total = mine + othersTotal;
@@ -43,7 +43,7 @@ export default function ClaimSharePie({ mine, others = [], label, sharesOnly = f
   }
   return (
     <div className="claim-share">
-      <svg className="claim-share-pie" viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} aria-hidden="true" focusable="false">
+      <svg className="claim-share-pie" viewBox={`0 0 ${SIZE} ${SIZE}`} width={size} height={size} aria-hidden="true" focusable="false">
         {total > 0n ? null : <circle className="claim-share-empty" cx={C} cy={C} r={2 * R} />}
         {slices.map((slice) => (
           <circle

@@ -43,7 +43,9 @@ function formatAmount(units, decimals) {
   return value.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
-function SliderField({ id, label, helpLabel, help, value, onChange, max, step, prefix = '', suffix = '' }) {
+// `aside` replaces the typed number box (the score weight shows its pie instead);
+// the slider then carries the field's id so the label still names it.
+function SliderField({ id, label, helpLabel, help, value, onChange, max, step, prefix = '', suffix = '', aside = null }) {
   const { t } = useTranslation();
   const numeric = plainNumber(value);
   return (
@@ -54,15 +56,17 @@ function SliderField({ id, label, helpLabel, help, value, onChange, max, step, p
       </span>
       <div className="claim-simulator-input-row">
         <input
+          id={aside ? id : undefined}
           className="claim-simulator-range"
           type="range"
           min="0"
           max={Math.max(max, numeric)}
           step={step}
           value={Math.min(numeric, Math.max(max, numeric))}
-          aria-label={t('simulateClaim.sliderLabel', { label })}
+          aria-label={aside ? undefined : t('simulateClaim.sliderLabel', { label })}
           onChange={(event) => onChange(event.target.value)}
         />
+        {aside ?? (
         <span className="claim-simulator-number">
           {prefix ? <span aria-hidden="true">{prefix}</span> : null}
           <input
@@ -74,6 +78,7 @@ function SliderField({ id, label, helpLabel, help, value, onChange, max, step, p
           />
           {suffix ? <span aria-hidden="true">{suffix}</span> : null}
         </span>
+        )}
       </div>
     </div>
   );
@@ -186,13 +191,15 @@ export default function SimulateClaimDialog({
               onChange={(value) => setWeight(plainNumber(value) > 100 ? '100' : value)}
               max={100}
               step={0.1}
-              suffix="%"
-            />
-            <ClaimSharePie
-              label={null}
-              mine={toWad(String(weightPercent))}
-              others={[toWad('100') - toWad(String(weightPercent))]}
-              sharesOnly
+              aside={(
+                <ClaimSharePie
+                  label={null}
+                  mine={toWad(String(weightPercent))}
+                  others={[toWad('100') - toWad(String(weightPercent))]}
+                  sharesOnly
+                  size={40}
+                />
+              )}
             />
           </div>
 

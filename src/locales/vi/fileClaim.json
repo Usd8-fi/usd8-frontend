@@ -115,7 +115,8 @@
     "label": "Khoản chi trả ước tính",
     "loading": "Đang tải ước tính chi trả",
     "unavailable": "Không có ước tính",
-    "note": "Mô phỏng dựa trên các cover pool và yêu cầu bồi thường hiện tại. Khoản chi trả cuối cùng của bạn có thể thay đổi nếu người dùng khác tham gia yêu cầu."
+    "note": "Mô phỏng dựa trên các cover pool và yêu cầu bồi thường hiện tại. Khoản chi trả cuối cùng của bạn có thể thay đổi nếu người dùng khác tham gia yêu cầu.",
+    "totalValue": "Tổng giá trị"
   },
   "share": {
     "label": "Tỷ lệ yêu cầu",
@@ -124,6 +125,6 @@
     "others_other": "{count} người yêu cầu khác: {score} ({share})",
     "none": "Chưa có người yêu cầu khác",
     "youShare": "Bạn ({share})",
-    "othersShare": "Tất cả người yêu cầu khác ({share})"
+    "othersShare": "Người khác ({share})"
   }
 }

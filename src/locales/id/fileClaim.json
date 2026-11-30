@@ -115,7 +115,8 @@
     "label": "Perkiraan pembayaran",
     "loading": "Memuat perkiraan pembayaran",
     "unavailable": "Perkiraan tidak tersedia",
-    "note": "Simulasi berdasarkan cover pool dan klaim saat ini. Pembayaran akhir Anda dapat berubah jika pengguna lain ikut mengajukan klaim."
+    "note": "Simulasi berdasarkan cover pool dan klaim saat ini. Pembayaran akhir Anda dapat berubah jika pengguna lain ikut mengajukan klaim.",
+    "totalValue": "Nilai total"
   },
   "share": {
     "label": "Porsi klaim",
@@ -124,6 +125,6 @@
     "others_other": "{count} pengklaim lain: {score} ({share})",
     "none": "Belum ada pengklaim lain",
     "youShare": "Anda ({share})",
-    "othersShare": "Semua pengklaim lain ({share})"
+    "othersShare": "Lainnya ({share})"
   }
 }

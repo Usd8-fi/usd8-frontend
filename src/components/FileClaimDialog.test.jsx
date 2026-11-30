@@ -655,6 +655,7 @@ describe('FileClaimDialog', () => {
     // Pools $10,000 x 50% payout x 80% after fee = $4,000 budget; boosted score
     // 1000 x 1.05 = 1050 of 10,500 total = 10% -> $400, under the 80% loss cap.
     expect(await screen.findByText('$400.00')).toBeInTheDocument();
+    expect(screen.getByText('$400.00').parentElement).toHaveTextContent('Total Value $400.00');
     expect(screen.getByText('400 USD8')).toBeInTheDocument();
     expect(screen.getByText(/Simulation based on the current cover pools and claims/)).toBeInTheDocument();
     // Pie legend: 1000 x 1.05 boosted = 1050 of 10,500.

@@ -115,7 +115,8 @@
     "label": "预计赔付",
     "loading": "正在加载赔付预估",
     "unavailable": "暂无预估",
-    "note": "基于当前保障池和理赔的模拟结果。如有其他用户加入理赔，你的最终赔付可能会变化。"
+    "note": "基于当前保障池和理赔的模拟结果。如有其他用户加入理赔，你的最终赔付可能会变化。",
+    "totalValue": "总价值"
   },
   "share": {
     "label": "理赔份额",
@@ -124,6 +125,6 @@
     "others_other": "其他 {count} 位理赔人：{score}（{share}）",
     "none": "暂无其他理赔人",
     "youShare": "你（{share}）",
-    "othersShare": "其他所有理赔人（{share}）"
+    "othersShare": "其他人（{share}）"
   }
 }

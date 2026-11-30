@@ -544,7 +544,7 @@ export default function FileClaimDialog({
                   <LoadingSpinner label={t('fileClaim.estimate.loading')} />
                 ) : estimate ? (
                   <span className="file-claim-estimate-value">
-                    <strong>{estimateUsd(estimate.payoutUsd)}</strong>
+                    <span>{t('fileClaim.estimate.totalValue')} <strong>{estimateUsd(estimate.payoutUsd)}</strong></span>
                     {estimatePayouts.length ? (
                       <span>{estimatePayouts.map((payout) => `${estimateAmount(payout.amount, payout.assetDecimals)} ${payout.symbol}`).join(' + ')}</span>
                     ) : null}

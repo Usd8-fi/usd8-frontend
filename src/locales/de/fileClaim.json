@@ -115,7 +115,8 @@
     "label": "Geschätzte Auszahlung",
     "loading": "Auszahlungsschätzung wird geladen",
     "unavailable": "Schätzung nicht verfügbar",
-    "note": "Simulation auf Basis der aktuellen Cover Pools und Ansprüche. Ihre endgültige Auszahlung kann sich ändern, wenn weitere Nutzer dem Anspruch beitreten."
+    "note": "Simulation auf Basis der aktuellen Cover Pools und Ansprüche. Ihre endgültige Auszahlung kann sich ändern, wenn weitere Nutzer dem Anspruch beitreten.",
+    "totalValue": "Gesamtwert"
   },
   "share": {
     "label": "Anspruchsanteil",
@@ -124,6 +125,6 @@
     "others_other": "{count} weitere Antragsteller: {score} ({share})",
     "none": "Noch keine weiteren Antragsteller",
     "youShare": "Sie ({share})",
-    "othersShare": "Alle anderen Antragsteller ({share})"
+    "othersShare": "Andere ({share})"
   }
 }

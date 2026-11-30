@@ -115,7 +115,8 @@
     "label": "Rimborso stimato",
     "loading": "Caricamento della stima del rimborso",
     "unavailable": "Stima non disponibile",
-    "note": "Simulazione basata sui cover pool e sulle richieste attuali. Il tuo rimborso finale può cambiare se altri utenti si uniscono alla richiesta."
+    "note": "Simulazione basata sui cover pool e sulle richieste attuali. Il tuo rimborso finale può cambiare se altri utenti si uniscono alla richiesta.",
+    "totalValue": "Valore totale"
   },
   "share": {
     "label": "Quota della richiesta",
@@ -124,6 +125,6 @@
     "others_other": "{count} altri richiedenti: {score} ({share})",
     "none": "Ancora nessun altro richiedente",
     "youShare": "Tu ({share})",
-    "othersShare": "Tutti gli altri richiedenti ({share})"
+    "othersShare": "Altri ({share})"
   }
 }

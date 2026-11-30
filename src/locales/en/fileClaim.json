@@ -115,7 +115,8 @@
     "label": "Estimated Payout",
     "loading": "Loading payout estimate",
     "unavailable": "Estimate unavailable",
-    "note": "Simulation based on the current cover pools and claims. Your final payout may change if other users join the claim."
+    "note": "Simulation based on the current cover pools and claims. Your final payout may change if other users join the claim.",
+    "totalValue": "Total Value"
   },
   "share": {
     "label": "Claim Share",
@@ -124,6 +125,6 @@
     "others_other": "{count} other claimers: {score} ({share})",
     "none": "No other claimers yet",
     "youShare": "You ({share})",
-    "othersShare": "All other claimants ({share})"
+    "othersShare": "Others ({share})"
   }
 }

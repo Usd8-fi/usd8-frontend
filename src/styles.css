@@ -1481,11 +1481,11 @@ small a,
   border-radius: 50%;
 }
 
+/* Total in USD on the first line, the tokens it is paid in on the second. */
 .file-claim-estimate-value {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .file-claim-estimate-value strong {
@@ -2120,6 +2120,15 @@ small a,
   min-width: 0;
   accent-color: var(--accent);
   cursor: pointer;
+}
+
+/* The score weight's pie takes the number box's place and width. */
+.claim-simulator-input-row .claim-share {
+  flex: none;
+  width: 150px;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
 }
 
 .claim-simulator-number {

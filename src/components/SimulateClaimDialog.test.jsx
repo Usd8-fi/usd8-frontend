@@ -27,7 +27,7 @@ describe('SimulateClaimDialog', () => {
     expect(screen.getAllByText('$1,600.00').length).toBeGreaterThan(0);
     expect(screen.getByText('0.4 wstETH')).toBeTruthy();
     expect(screen.getByText('You (85%)')).toBeTruthy();
-    expect(screen.getByText('All other claimants (15%)')).toBeTruthy();
+    expect(screen.getByText('Others (15%)')).toBeTruthy();
 
     // $10k loss at 20% weight = $3,200 (cap $8,000).
     fireEvent.change(screen.getByLabelText('Loss Value (USD)'), { target: { value: '10000' } });
@@ -36,7 +36,7 @@ describe('SimulateClaimDialog', () => {
     expect(screen.getByText('0.8 wstETH')).toBeTruthy();
     // The pie follows the weight slider.
     expect(screen.getByText('You (20%)')).toBeTruthy();
-    expect(screen.getByText('All other claimants (80%)')).toBeTruthy();
+    expect(screen.getByText('Others (80%)')).toBeTruthy();
     expect(screen.queryByText('Cover Pool Value')).toBeNull();
     expect(screen.queryByLabelText('Boosters')).toBeNull();
 

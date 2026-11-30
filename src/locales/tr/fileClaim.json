@@ -115,7 +115,8 @@
     "label": "Tahmini ödeme",
     "loading": "Ödeme tahmini yükleniyor",
     "unavailable": "Tahmin kullanılamıyor",
-    "note": "Mevcut teminat havuzlarına ve taleplere dayalı simülasyon. Başka kullanıcılar talebe katılırsa nihai ödemeniz değişebilir."
+    "note": "Mevcut teminat havuzlarına ve taleplere dayalı simülasyon. Başka kullanıcılar talebe katılırsa nihai ödemeniz değişebilir.",
+    "totalValue": "Toplam değer"
   },
   "share": {
     "label": "Talep payı",
@@ -124,6 +125,6 @@
     "others_other": "{count} diğer talep sahibi: {score} ({share})",
     "none": "Henüz başka talep sahibi yok",
     "youShare": "Siz ({share})",
-    "othersShare": "Diğer tüm talep sahipleri ({share})"
+    "othersShare": "Diğerleri ({share})"
   }
 }
