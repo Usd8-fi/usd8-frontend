@@ -59,7 +59,7 @@
     "redeem": "상환"
   },
   "susd8": {
-    "title": "sUSD8 저축형 USD8",
+    "title": "USD8 보호형 저축 (sUSD8)",
     "balance": "내 잔액 (USD8)",
     "apyHelp": "USD8 트레저리 수익에서 USD8로 지급됩니다. USD8을 뒷받침하는 USDC가 DeFi에서 수익을 내고, 그중 일부가 sUSD8 볼트로 배분됩니다.",
     "yieldTarget": "sUSD8 볼트",

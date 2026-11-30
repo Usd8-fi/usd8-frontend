@@ -59,7 +59,7 @@
     "redeem": "贖回"
   },
   "susd8": {
-    "title": "sUSD8（USD8儲蓄版）",
+    "title": "USD8 受保護儲蓄（sUSD8）",
     "balance": "你的餘額（USD8）",
     "apyHelp": "以USD8發放，來自USD8金庫收益：支撐USD8的USDC會投入DeFi賺取收益，其中一部分分配給sUSD8金庫。",
     "yieldTarget": "sUSD8金庫",

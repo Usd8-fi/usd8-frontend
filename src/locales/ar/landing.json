@@ -59,7 +59,7 @@
     "redeem": "استرداد"
   },
   "susd8": {
-    "title": "sUSD8 – ادخار USD8",
+    "title": "مدخرات USD8 المحمية (sUSD8)",
     "balance": "رصيدك (USD8)",
     "apyHelp": "يُدفع بـUSD8 من عائد خزينة USD8: إذ تحقق عملات USDC التي تدعم USD8 عائدًا من DeFi، ويذهب جزء منه إلى خزنة sUSD8.",
     "yieldTarget": "خزنة sUSD8",

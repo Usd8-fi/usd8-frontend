@@ -59,7 +59,7 @@
     "redeem": "Canjear"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8",
+    "title": "Ahorro protegido USD8 (sUSD8)",
     "balance": "Tu saldo (USD8)",
     "apyHelp": "Se paga en USD8 con el rendimiento de la tesorería de USD8: el USDC que respalda USD8 genera rendimiento en DeFi y una parte va al vault de sUSD8.",
     "yieldTarget": "vault de sUSD8",

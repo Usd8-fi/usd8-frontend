@@ -59,7 +59,7 @@
     "redeem": "Tebus"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8",
+    "title": "Tabungan Terlindungi USD8 (sUSD8)",
     "balance": "Saldo Anda (USD8)",
     "apyHelp": "Dibayar dalam USD8 dari imbal hasil treasury USD8: USDC yang menjamin USD8 menghasilkan imbal hasil DeFi, dan sebagian disalurkan ke vault sUSD8.",
     "yieldTarget": "vault sUSD8",

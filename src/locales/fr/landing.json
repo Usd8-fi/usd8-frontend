@@ -59,7 +59,7 @@
     "redeem": "Racheter"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8",
+    "title": "Épargne protégée USD8 (sUSD8)",
     "balance": "Votre solde (USD8)",
     "apyHelp": "Versé en USD8, à partir du rendement de la trésorerie d’USD8 : l’USDC qui adosse l’USD8 génère du rendement DeFi, dont une partie revient au vault sUSD8.",
     "yieldTarget": "vault sUSD8",

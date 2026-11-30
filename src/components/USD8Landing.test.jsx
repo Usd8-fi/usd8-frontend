@@ -384,7 +384,7 @@ describe('USD8 landing navigation', () => {
     expect(screen.getByText('Your Insurance Score').parentElement).toHaveTextContent('7123.9');
     expect(screen.getByText('Your Available Score').parentElement).toHaveTextContent('7123456.9');
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('7123.6');
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).toHaveTextContent('1234567.8');
   });
@@ -484,7 +484,7 @@ describe('USD8 landing navigation', () => {
     const total = screen.getByText('Your Insurance Score').parentElement;
     const available = screen.getByText('Your Available Score').parentElement;
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(total).toHaveTextContent('128600.0');
     expect(available).toHaveTextContent('96400.0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('84200.0');
@@ -526,7 +526,7 @@ describe('USD8 landing navigation', () => {
     const total = screen.getByText('Your Insurance Score').parentElement;
     const available = screen.getByText('Your Available Score').parentElement;
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(total).toHaveTextContent('12.9000');
     expect(available).toHaveTextContent('12.90');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('12.9');
@@ -556,14 +556,14 @@ describe('USD8 landing navigation', () => {
     expect(value.querySelector('small')).toHaveTextContent('per USD8 per day');
     // Insured is not shown on the cards: coverage lives in the insured-token table.
     expect(usd8Card).not.toHaveTextContent('Insured');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(savingsCard).not.toHaveTextContent('Insured');
   });
 
   it('flags the USD8 card, and only the USD8 card, with the private beta boost', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     const flag = within(usd8Card).getByText('3x for private beta');
     expect(flag).toHaveClass('insurance-asset-flag');
     // Sits beside the USD8 earning rate value, in the earning-rate block.
@@ -600,7 +600,7 @@ describe('USD8 landing navigation', () => {
       scoreRatesPerTokenPerDay={{ usd8: '3', savings: '0.25' }} scoreRatesLoading={false}
       balances={{ savings: '42.5', savingsAssets: '45.25' }} savingsVault={{ apy: '0.0%' }}
       onSavingsAction={onSavingsAction} />);
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(savingsCard).queryByRole('button', { name: 'Coming Soon' })).not.toBeInTheDocument();
     expect(within(savingsCard).getByText('0.0%')).toBeInTheDocument();
     expect(within(savingsCard).getByRole('button', { name: 'About score rate' }).closest('.insurance-asset-rate'))
@@ -613,7 +613,7 @@ describe('USD8 landing navigation', () => {
   it('keeps sUSD8 Deposit and Withdraw behind Connect Wallet while disconnected', () => {
     const onSavingsAction = vi.fn();
     render(<USD8Landing wallet={wallet} pools={POOLS} savingsAvailable onSavingsAction={onSavingsAction} />);
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     fireEvent.click(within(savingsCard).getByRole('button', { name: 'Deposit' }));
     expect(onSavingsAction).not.toHaveBeenCalled();
   });
@@ -715,7 +715,7 @@ describe('Free insurance table', () => {
   it('uses the insured-token sUSD8 artwork for the savings vault card', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(savingsCard.querySelector('img')).toHaveAttribute('src', sUsd8Logo);
   });
 
@@ -729,7 +729,7 @@ describe('Free insurance table', () => {
       />,
     );
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(savingsCard).getByText('Your Balance (USD8)')).toBeInTheDocument();
     expect(within(savingsCard).getByText('45')).toBeInTheDocument();
     expect(within(savingsCard).queryByText('42.5')).not.toBeInTheDocument();
@@ -779,7 +779,7 @@ describe('Free insurance table', () => {
     );
 
     const poolCard = screen.getByRole('region', { name: 'wstEth Cover Pool' });
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(poolCard).getAllByRole('status', { name: 'Loading pool data' })).toHaveLength(2);
     expect(within(savingsCard).getByRole('status', { name: 'Loading APY' })).toBeInTheDocument();
     expect(within(poolCard).queryByText('—')).not.toBeInTheDocument();

@@ -59,7 +59,7 @@
     "redeem": "償還"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8",
+    "title": "USD8 保護型貯蓄（sUSD8）",
     "balance": "あなたの残高（USD8）",
     "apyHelp": "USD8のトレジャリー利回りからUSD8で支払われます。USD8を裏付けるUSDCをDeFiで運用して利回りを得て、その一部をsUSD8ボールトに分配します。",
     "yieldTarget": "sUSD8ボールト",

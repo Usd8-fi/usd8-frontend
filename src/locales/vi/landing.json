@@ -59,7 +59,7 @@
     "redeem": "Quy đổi"
   },
   "susd8": {
-    "title": "sUSD8 – USD8 tiết kiệm",
+    "title": "Tiết kiệm được bảo vệ USD8 (sUSD8)",
     "balance": "Số dư của bạn (USD8)",
     "apyHelp": "Trả bằng USD8 từ lợi suất ngân quỹ của USD8: số USDC bảo chứng cho USD8 được đưa vào DeFi để sinh lợi suất, và một phần lợi suất đó được chuyển vào vault sUSD8.",
     "yieldTarget": "vault sUSD8",

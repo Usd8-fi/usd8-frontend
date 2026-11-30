@@ -463,7 +463,7 @@ describe('App', () => {
   it('loads the sUSD8 APY without replacing the disconnected wallet savings balance', async () => {
     render(<App />);
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(savingsCard).getByText('Your Balance (USD8)').nextElementSibling).toHaveTextContent('0');
     await waitFor(() => expect(within(savingsCard).getByText('3.24%')).toBeInTheDocument());
     expect(mocks.fetchSavingsVault).toHaveBeenCalledTimes(1);
@@ -479,7 +479,7 @@ describe('App', () => {
     expect(within(usd8Card).getByText('Your Balance').nextElementSibling).toHaveTextContent('0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
     expect(mocks.fetchInsuranceScore).not.toHaveBeenCalled();
   });
@@ -608,7 +608,7 @@ describe('App', () => {
     expect(screen.getAllByRole('status', { name: 'Loading insurance score' })).toHaveLength(4);
     expect(screen.getAllByRole('status', { name: 'Loading wallet balance' })).toHaveLength(2);
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(usd8Card).getByText('Your Balance').nextElementSibling).not.toHaveTextContent('0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).not.toHaveTextContent('0.0');
     expect(within(savingsCard).getByText('Your Balance (USD8)').nextElementSibling).not.toHaveTextContent('0');
@@ -1501,7 +1501,7 @@ describe('App', () => {
     render(<App />);
 
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     await waitFor(() => expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('8.0'));
     // This deployment has no sUSD8 vault, so a score row for another token is not attributed to it.
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
@@ -2102,7 +2102,7 @@ describe('App', () => {
   it('explains where the sUSD8 APY comes from', () => {
     render(<App />);
 
-    expect(screen.getByRole('button', { name: /About APY for sUSD8/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /About APY for USD8 Protected Savings \(sUSD8\)/ })).toBeInTheDocument();
     expect(screen.getByText(/part of it goes to the sUSD8 vault/)).toBeInTheDocument();
   });
 
