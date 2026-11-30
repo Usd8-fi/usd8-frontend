@@ -104,6 +104,11 @@ const MAINNET_CONTRACTS = Object.freeze({
   // Launch scope: USD8 is the only insured token.
   insuredTokens: Object.freeze({
     usd8: '0x2fe01f5e235eeab9045066f873f531de20f31947',
+    // sUSD8 (the savings vault above), listed by plan 56 (usd8-core
+    // deployments/mainnet/56-list-susd8-insured-plan.json, nonce 139): 80% coverage,
+    // USD8PriceOracle 0xde84a1804e61f06a5bba3ac4fad9b66cc35e2b4a, conversion = convertToAssets(1e18).
+    // Shown second, right after USD8 (equal coverage keeps this listing order).
+    susd8: '0x79b1c5b1e024a4346d3c2f297e213118d26972f7',
     // Listed by plan 20 (usd8-core deployments/mainnet/20-list-sgho-susds-plan.json,
     // nonces 47-48): 80% coverage each, Chainlink underlying/USD oracle,
     // conversion = the token's own convertToAssets(1e18).

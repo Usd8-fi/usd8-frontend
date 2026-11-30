@@ -41,7 +41,7 @@ export const COVERED_PROTOCOL_ROWS = [
     underlying: 'USD8',
     iconSrc: sUsd8Logo,
     name: 'USD8 Protected Savings',
-    address: 'TBD',
+    address: '0x79B1c5b1e024a4346D3c2F297E213118D26972f7',
   },
   {
     id: 'aave-sgho',

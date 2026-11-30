@@ -105,12 +105,23 @@ describe('row order', () => {
     expect(symbols.map((text) => ['sUSDS', 'ssftUSD', 'sfrxUSD', 'USD8'].find((symbol) => text.includes(symbol))))
       .toEqual(['sUSDS', 'USD8', 'ssftUSD', 'sfrxUSD']);
   });
+
+  it('shows sUSD8 second, right after USD8, when every listing is 80%', () => {
+    const ids = ['usd8', 'susd8', 'aave-sgho', 'sky-susds', 'flyingtulip-ssftusd', 'lido-wsteth', 'rocketpool-reth', 'frax-sfrxusd', 'pendle-spendle'];
+    const { container } = render(<CoveredProtocolsTable insuredTokenStates={Object.fromEntries(
+      ids.map((id) => [id, { enabled: true, maxCoverageBps: '8000' }]),
+    )} />);
+    const firstCells = [...container.querySelectorAll('tbody tr')].map((row) => row.querySelector('td')?.textContent || '');
+    expect(firstCells[0]).toMatch(/^USD8/);
+    expect(firstCells[1]).toMatch(/^sUSD8/);
+  });
 });
 
 describe('mainnet insured tokens', () => {
   it('lists USD8, sGHO (not legacy stkGHO), sUSDS, ssftUSD, wstETH, rETH and sfrxUSD; steakUSDC is delisted', () => {
     expect(NETWORKS[1].contracts.insuredTokens).toMatchObject({
       usd8: '0x2fe01f5e235eeab9045066f873f531de20f31947',
+      susd8: '0x79b1c5b1e024a4346d3c2f297e213118d26972f7',
       'aave-sgho': '0xe1753f2e00940cc31213dd92013cf019dfe4ca1d',
       'sky-susds': '0xa3931d71877c0e7a3148cb7eb4463524fec27fbd',
       'flyingtulip-ssftusd': '0x232128844e5af56fd4b3f8bf97e08ab477282ab5',
