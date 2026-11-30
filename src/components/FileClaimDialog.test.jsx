@@ -630,49 +630,64 @@ describe('FileClaimDialog', () => {
     expect(appStyles).toMatch(/\.claim-status-step--complete \.claim-status-step-bar/);
   });
 
-  it('states one booster-adjusted weight beside the submit button', () => {
+  it('simulates the payout under File Claim from the live pools and claims', async () => {
+    vi.useRealTimers();
+    const loadEstimateInputs = vi.fn(() => Promise.resolve({
+      tokenUsdWad: 10n ** 18n, insuredDecimals: 18, payoutBps: 5000, feeShareBps: 2000,
+    }));
     render(
       <FileClaimDialog
         token="test-msloss"
-        insuredTokens={[{ id: 'test-msloss', symbol: 'msLOSS', balance: '5000' }]}
+        insuredTokens={[{ id: 'test-msloss', symbol: 'msLOSS', balance: '5000', address: '0x00000000000000000000000000000000000000aa', maxCoverageBps: '8000' }]}
         availableScore="1000"
         availableBoosters="5"
         boosterBoostBps={100}
-        claimTotals={{ scoreCommitted: '9450' }}
+        claimTotals={{ scoreCommitted: '9450', claimerScores: ['6000', '3450'] }}
+        claimPools={[{ id: 'usd8-pool', symbol: 'USD8', asset: '0x00000000000000000000000000000000000000bb', balance: 10_000n * 10n ** 18n, price: 100_000_000n, priceDecimals: 8, assetDecimals: 18 }]}
+        referenceBlock="123"
+        loadEstimateInputs={loadEstimateInputs}
         onClose={vi.fn()}
         onSubmit={vi.fn()}
       />,
     );
 
-    // 1000 raw x (10000 + 5 x 100)/10000 = 1050 effective; 1050 / (1050 + 9450) = 10%.
-    const weight = screen.getByText(/Maximum payout weight/);
-    expect(weight).toHaveTextContent(
-      'Maximum payout weight: 1050 (incl. 5 boosters) — 10% of provisional escrow weight; final weight depends on holding eligibility.',
-    );
-    // The score field itself no longer carries a share.
-    expect(screen.getByText(/1000.00 available/).closest('small'))
-      .not.toHaveTextContent('of all score committed');
-    // Loss size is never expressed as a share.
-    expect(screen.queryByText(/of all token claims/)).toBeNull();
+    expect(screen.getByRole('status', { name: 'Loading payout estimate' })).toBeInTheDocument();
+    // Pools $10,000 x 50% payout x 80% after fee = $4,000 budget; boosted score
+    // 1000 x 1.05 = 1050 of 10,500 total = 10% -> $400, under the 80% loss cap.
+    expect(await screen.findByText('$400.00')).toBeInTheDocument();
+    expect(screen.getByText('400 USD8')).toBeInTheDocument();
+    expect(screen.getByText(/Simulation based on the current cover pools and claims/)).toBeInTheDocument();
+    // Pie legend: 1000 x 1.05 boosted = 1050 of 10,500.
+    expect(screen.getByText('You: 1050 (10%)')).toBeInTheDocument();
+    expect(screen.getByText('2 other claimers: 9450 (90%)')).toBeInTheDocument();
+    expect(loadEstimateInputs).toHaveBeenCalledWith(expect.objectContaining({
+      insuredToken: '0x00000000000000000000000000000000000000aa', referenceBlock: '123',
+    }));
+
+    // Less claimed value: the 80% loss cap now binds (100 x 80% = $80).
+    fireEvent.change(screen.getByRole('textbox', { name: 'Insurance Score to Spend' }), { target: { value: '450' } });
+    // 450 x 1.05 = 472.5 of 9,922.5 -> the pie follows the typed score.
+    expect(screen.getByText('You: 472.5 (4.8%)')).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('textbox', { name: 'Insurance Score to Spend' }), { target: { value: '1000' } });
+    fireEvent.change(screen.getByLabelText(/msLOSS amount/i), { target: { value: '100' } });
+    expect(screen.getByText('$80.00')).toBeInTheDocument();
+    expect(screen.getByText('80 USD8')).toBeInTheDocument();
   });
 
-  it('omits the booster clause when none are committed', () => {
+  it('says the estimate is unavailable when prices cannot be read', async () => {
+    vi.useRealTimers();
     render(
       <FileClaimDialog
         token="test-msloss"
-        insuredTokens={[{ id: 'test-msloss', symbol: 'msLOSS', balance: '5000' }]}
+        insuredTokens={[{ id: 'test-msloss', symbol: 'msLOSS', balance: '5000', address: '0x00000000000000000000000000000000000000aa', maxCoverageBps: '8000' }]}
         availableScore="1000"
-        availableBoosters="0"
-        boosterBoostBps={100}
-        claimTotals={{ scoreCommitted: '3000' }}
+        loadEstimateInputs={() => Promise.reject(new Error('offline'))}
         onClose={vi.fn()}
         onSubmit={vi.fn()}
       />,
     );
-
-    expect(screen.getByText(/Maximum payout weight/)).toHaveTextContent(
-      'Maximum payout weight: 1000 — 25% of provisional escrow weight; final weight depends on holding eligibility.',
-    );
+    expect(await screen.findByText('Estimate unavailable')).toBeInTheDocument();
+    expect(screen.queryByText(/Maximum payout weight/)).toBeNull();
   });
 
   it('spins for payout figures while the settlement loads, then shows them', () => {

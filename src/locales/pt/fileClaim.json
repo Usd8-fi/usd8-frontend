@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Sobre os Boosters para custódia",
     "boostersHelp": "Opcional. Os Boosters precisam cumprir o mesmo requisito de posse antes do incidente que o token segurado: ter sido mantidos por, no mínimo, {holding} Só os Boosters elegíveis aumentam o peso na indenização, e eles são queimados quando você aceita. Os Boosters excedentes são devolvidos. Se você recusar, todos os Boosters são devolvidos."
   },
-  "weight": {
-    "summary": "Peso máximo na indenização: {weight}{boosters} — {share} do peso provisório em custódia; o peso final depende da elegibilidade de posse.",
-    "boosters_one": " (incl. {count} Booster)",
-    "boosters_other": " (incl. {count} Boosters)"
+  "estimate": {
+    "label": "Pagamento estimado",
+    "loading": "Carregando estimativa de pagamento",
+    "unavailable": "Estimativa indisponível",
+    "note": "Simulação baseada nos cover pools e reivindicações atuais. Seu pagamento final pode mudar se outros usuários entrarem na reivindicação."
+  },
+  "share": {
+    "label": "Participação na reivindicação",
+    "you": "Você: {score} ({share})",
+    "others_one": "{count} outro reivindicante: {score} ({share})",
+    "others_other": "{count} outros reivindicantes: {score} ({share})",
+    "none": "Ainda não há outros reivindicantes"
   }
 }

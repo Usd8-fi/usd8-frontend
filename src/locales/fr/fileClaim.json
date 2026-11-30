@@ -111,9 +111,17 @@
     "boostersHelpLabel": "À propos des Boosters à placer sous séquestre",
     "boostersHelp": "Facultatif. Les Boosters sont soumis à la même condition de détention que le token assuré : ils doivent être en votre possession au plus tard {holding} Seuls les Boosters éligibles augmentent le poids de votre indemnisation, et ils sont brûlés si vous l’acceptez. Les Boosters excédentaires vous sont rendus ; si vous refusez, ils vous sont tous rendus."
   },
-  "weight": {
-    "summary": "Poids d’indemnisation maximal : {weight}{boosters} — {share} du poids total provisoire sous séquestre ; le poids final dépend du respect de la condition de détention.",
-    "boosters_one": " (dont {count} Booster)",
-    "boosters_other": " (dont {count} Boosters)"
+  "estimate": {
+    "label": "Paiement estimé",
+    "loading": "Chargement de l'estimation du paiement",
+    "unavailable": "Estimation indisponible",
+    "note": "Simulation basée sur les cover pools et les réclamations actuels. Votre paiement final peut changer si d'autres utilisateurs rejoignent la réclamation."
+  },
+  "share": {
+    "label": "Part de la réclamation",
+    "you": "Vous : {score} ({share})",
+    "others_one": "{count} autre demandeur : {score} ({share})",
+    "others_other": "{count} autres demandeurs : {score} ({share})",
+    "none": "Aucun autre demandeur pour l'instant"
   }
 }

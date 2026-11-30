@@ -1,31 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../lib/i18n.js';
-import { readClientFor } from '../lib/chainData.js';
+import { fetchPayoutParams } from '../lib/claimEstimate.js';
 import { simulateClaimPayout } from '../lib/claimSimulation.js';
 import { PROTOCOL_CHAIN_ID, getProtocolNetwork } from '../lib/networkConfig.js';
-import { formatUnits, parseUnits, readContract } from '../lib/viemLite.js';
+import { formatUnits, parseUnits } from '../lib/viemLite.js';
 import InfoTooltip from './InfoTooltip.jsx';
 import { useDialogFocus } from './useDialogFocus.js';
 
 const DEFAULT_PAYOUT_BPS = 5000;
 const DEFAULT_FEE_SHARE_BPS = 2000;
-const registryPayoutAbi = [
-  { type: 'function', name: 'maxCoverPoolPayoutBps', stateMutability: 'view', inputs: [], outputs: [{ type: 'uint256' }] },
-  {
-    type: 'function',
-    name: 'protocolFeeConfig',
-    stateMutability: 'view',
-    inputs: [],
-    outputs: [{
-      type: 'tuple',
-      components: [
-        { name: 'receiver', type: 'address' },
-        { name: 'claimProtocolFeeShareBps', type: 'uint16' },
-        { name: 'reserveYieldFeeBps', type: 'uint16' },
-      ],
-    }],
-  },
-];
 
 function cleanDecimal(value) {
   const cleaned = String(value ?? '').replace(/,/g, '').replace(/[^0-9.]/g, '');
@@ -108,17 +91,10 @@ export default function SimulateClaimDialog({
   const [params, setParams] = useState({ payoutBps: DEFAULT_PAYOUT_BPS, feeShareBps: DEFAULT_FEE_SHARE_BPS, live: false });
 
   useEffect(() => {
-    const network = getProtocolNetwork(PROTOCOL_CHAIN_ID);
-    if (!network) return undefined;
+    if (!getProtocolNetwork(PROTOCOL_CHAIN_ID)) return undefined;
     let cancelled = false;
-    const client = readClientFor(network.id);
-    Promise.all([
-      readContract(client, { address: network.contracts.registry, abi: registryPayoutAbi, functionName: 'maxCoverPoolPayoutBps' }),
-      readContract(client, { address: network.contracts.registry, abi: registryPayoutAbi, functionName: 'protocolFeeConfig' }),
-    ]).then(([payoutBps, feeConfig]) => {
-      if (!cancelled) {
-        setParams({ payoutBps: Number(payoutBps), feeShareBps: Number(feeConfig.claimProtocolFeeShareBps), live: true });
-      }
+    fetchPayoutParams(PROTOCOL_CHAIN_ID).then(({ payoutBps, feeShareBps }) => {
+      if (!cancelled) setParams({ payoutBps, feeShareBps, live: true });
     }).catch(() => { /* keep protocol defaults; labelled below */ });
     return () => { cancelled = true; };
   }, []);

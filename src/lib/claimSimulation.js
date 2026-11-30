@@ -83,3 +83,17 @@ export function simulateClaimPayout({
     excludedPools: poolRows.filter((pool) => pool.excluded).map((pool) => pool.id),
   };
 }
+
+/// Cover pools as simulation inputs: live balance (totalAssets) and USD price.
+export function simulationPools(pools = []) {
+  return pools.flatMap((pool) => {
+    try {
+      const balance = BigInt(pool.withdrawalQuote?.totalAssets ?? '0');
+      const price = BigInt(pool.usdPrice ?? '0');
+      if (!Number.isInteger(pool.priceDecimals)) return [];
+      return [{ id: pool.id, symbol: pool.assetSymbol, asset: pool.asset ?? '', balance, price, priceDecimals: pool.priceDecimals, assetDecimals: 18 }];
+    } catch {
+      return [];
+    }
+  });
+}

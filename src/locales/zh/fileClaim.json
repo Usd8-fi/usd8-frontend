@@ -111,9 +111,17 @@
     "boostersHelpLabel": "关于托管的加成卡",
     "boostersHelp": "可选。加成卡的事件前持有要求与受保代币相同：{holding}只有合格的加成卡会提高赔付权重，并在接受赔付时销毁；多余的加成卡会退还。放弃赔付则退还全部加成卡。"
   },
-  "weight": {
-    "summary": "最高赔付权重：{weight}{boosters}，占当前暂定托管总权重的{share}；最终权重取决于持有资格。",
-    "boosters_one": "（含{count}张加成卡）",
-    "boosters_other": "（含{count}张加成卡）"
+  "estimate": {
+    "label": "预计赔付",
+    "loading": "正在加载赔付预估",
+    "unavailable": "暂无预估",
+    "note": "基于当前保障池和理赔的模拟结果。如有其他用户加入理赔，你的最终赔付可能会变化。"
+  },
+  "share": {
+    "label": "理赔份额",
+    "you": "你：{score}（{share}）",
+    "others_one": "其他 {count} 位理赔人：{score}（{share}）",
+    "others_other": "其他 {count} 位理赔人：{score}（{share}）",
+    "none": "暂无其他理赔人"
   }
 }

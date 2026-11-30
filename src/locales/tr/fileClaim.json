@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Emanete verilecek Booster'lar hakkında",
     "boostersHelp": "İsteğe bağlı. Booster'lar da sigortalı token'la aynı olay öncesi elde tutma şartını karşılamalıdır. {holding} Yalnızca uygun Booster'lar ödeme ağırlığını artırır ve ödeme kabul edildiğinde yakılır. Fazla Booster'lar iade edilir; ödemeyi reddederseniz tüm Booster'lar size geri döner."
   },
-  "weight": {
-    "summary": "Azami ödeme ağırlığı: {weight}{boosters} — geçici emanet ağırlığı içindeki payı: {share}; nihai ağırlık, elde tutma şartının sağlanıp sağlanmadığına bağlıdır.",
-    "boosters_one": " ({count} Booster dahil)",
-    "boosters_other": " ({count} Booster dahil)"
+  "estimate": {
+    "label": "Tahmini ödeme",
+    "loading": "Ödeme tahmini yükleniyor",
+    "unavailable": "Tahmin kullanılamıyor",
+    "note": "Mevcut teminat havuzlarına ve taleplere dayalı simülasyon. Başka kullanıcılar talebe katılırsa nihai ödemeniz değişebilir."
+  },
+  "share": {
+    "label": "Talep payı",
+    "you": "Siz: {score} ({share})",
+    "others_one": "{count} diğer talep sahibi: {score} ({share})",
+    "others_other": "{count} diğer talep sahibi: {score} ({share})",
+    "none": "Henüz başka talep sahibi yok"
   }
 }

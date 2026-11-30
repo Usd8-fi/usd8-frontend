@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Info zu hinterlegten Boostern",
     "boostersHelp": "Optional. Für Booster gilt dieselbe Mindesthaltedauer wie für den versicherten Token: {holding} Nur berechtigte Booster erhöhen das Auszahlungsgewicht; sie werden bei Annahme verbrannt. Überzählige Booster erhalten Sie zurück, bei Ablehnung alle."
   },
-  "weight": {
-    "summary": "Maximales Auszahlungsgewicht: {weight}{boosters} – {share} des vorläufigen Gewichts aller Hinterlegungen. Das endgültige Gewicht hängt von der Prüfung der Haltedauer ab.",
-    "boosters_one": " (inkl. {count} Booster)",
-    "boosters_other": " (inkl. {count} Booster)"
+  "estimate": {
+    "label": "Geschätzte Auszahlung",
+    "loading": "Auszahlungsschätzung wird geladen",
+    "unavailable": "Schätzung nicht verfügbar",
+    "note": "Simulation auf Basis der aktuellen Cover Pools und Ansprüche. Ihre endgültige Auszahlung kann sich ändern, wenn weitere Nutzer dem Anspruch beitreten."
+  },
+  "share": {
+    "label": "Anspruchsanteil",
+    "you": "Sie: {score} ({share})",
+    "others_one": "{count} weiterer Antragsteller: {score} ({share})",
+    "others_other": "{count} weitere Antragsteller: {score} ({share})",
+    "none": "Noch keine weiteren Antragsteller"
   }
 }

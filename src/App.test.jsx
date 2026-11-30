@@ -12,6 +12,7 @@ import { getProtocolNetwork, PROTOCOL_CHAIN_ID } from './lib/networkConfig.js';
 const WAD = 10n ** 18n;
 
 const mocks = vi.hoisted(() => ({
+  fetchClaimEstimateInputs: vi.fn(() => Promise.reject(new Error('offline'))),
   account: { address: '', isConnected: false },
   chainId: 11155111,
   fetchInsuranceScore: vi.fn(),
@@ -84,6 +85,10 @@ vi.mock('./lib/claimApi.js', () => ({
 vi.mock('./lib/walletConnector.js', () => ({ walletConnectorConfigured: false }));
 vi.mock('./lib/savingsVault.js', () => ({
   fetchSavingsVault: mocks.fetchSavingsVault,
+}));
+vi.mock('./lib/claimEstimate.js', () => ({
+  fetchClaimEstimateInputs: mocks.fetchClaimEstimateInputs,
+  fetchPayoutParams: () => Promise.reject(new Error('offline')),
 }));
 
 function availabilityTooltip(button) {
@@ -293,16 +298,19 @@ describe('App', () => {
     expect(await screen.findByText(RPC_READ_ERROR)).toBeInTheDocument();
   });
 
-  it('uses the configured booster rate before an incident exists', async () => {
+  it('simulates the claim payout from the live cover pools before an incident exists', async () => {
     mocks.account.address = '0x0000000000000000000000000000000000000001';
     mocks.account.isConnected = true;
     mocks.fetchInsuranceScore.mockResolvedValue({ availableScore: '100' });
+    mocks.fetchClaimEstimateInputs.mockResolvedValueOnce({
+      tokenUsdWad: 10n ** 18n, insuredDecimals: 18, payoutBps: 5000, feeShareBps: 2000,
+    });
     mocks.fetchLandingChainData.mockResolvedValue({
       balances: {
         usdc: '10', usd8: '25', savings: '0', savingsAssets: '0', coverAsset: '0',
         poolShares: '0', boosters: '1', insuredTokens: { 'test-msloss': '10' },
       },
-      pools: [coverPoolFixture()],
+      pools: [coverPoolFixture({ usdPrice: '200000000000', priceDecimals: 8 })],
       activeIncidentId: '0',
       incident: null,
       claim: null,
@@ -319,9 +327,13 @@ describe('App', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'File claim for test-msloss' }));
     const dialog = await screen.findByRole('dialog', { name: 'File claim for msLOSS' });
-    expect(within(dialog).getByText(/Maximum payout weight/)).toHaveTextContent(
-      'Maximum payout weight: 101 (incl. 1 booster)',
-    );
+    // 10 msLOSS at $1 x 80% coverage caps the payout at $8, paid from the wstETH pool
+    // ($2,000/wstETH -> 0.004 wstETH).
+    expect(await within(dialog).findByText('$8.00')).toBeInTheDocument();
+    expect(within(dialog).getByText('0.004 wstETH')).toBeInTheDocument();
+    expect(mocks.fetchClaimEstimateInputs).toHaveBeenCalledWith(expect.objectContaining({
+      insuredToken: '0xd5b2a08f474f77ef29211ccc59cd65e5fa6734dc', referenceBlock: null,
+    }));
   });
 
   it('blocks claim filing while active-incident details are only partially loaded', async () => {

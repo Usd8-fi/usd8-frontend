@@ -14,6 +14,7 @@ import { durationPhrase } from '../lib/durations.js';
 import AvailabilityAction, { CONNECT_WALLET_REASON } from './AvailabilityAction.jsx';
 import CoveredProtocolsTable, { COVERED_PROTOCOL_ROWS } from './CoveredProtocolsTable.jsx';
 import SimulateClaimDialog from './SimulateClaimDialog.jsx';
+import { simulationPools } from '../lib/claimSimulation.js';
 import InfoTooltip from './InfoTooltip.jsx';
 import { getProtocolNetwork, PROTOCOL_CHAIN_ID } from '../lib/networkConfig.js';
 import PercentRing from './PercentRing.jsx';
@@ -326,19 +327,6 @@ function simulatorInsuredTokens(insuredTokenStates = {}) {
     }));
 }
 
-function simulatorPools(pools = []) {
-  return pools.flatMap((pool) => {
-    try {
-      const balance = BigInt(pool.withdrawalQuote?.totalAssets ?? '0');
-      const price = BigInt(pool.usdPrice ?? '0');
-      if (!Number.isInteger(pool.priceDecimals)) return [];
-      return [{ id: pool.id, symbol: pool.assetSymbol, asset: pool.asset ?? '', balance, price, priceDecimals: pool.priceDecimals, assetDecimals: 18 }];
-    } catch {
-      return [];
-    }
-  });
-}
-
 // Networks without an sUSD8 vault (savingsAvailable false) have no on-chain rate
 // to read, so the card shows the planned rate and a Coming Soon button there.
 const SUSD8_PLANNED_SCORE_RATE_PER_DAY = '0.1';
@@ -479,7 +467,7 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
         <SimulateClaimDialog
           onClose={() => setSimulatorOpen(false)}
           insuredTokens={simulatorInsuredTokens(insuredTokenStates)}
-          pools={simulatorPools(pools)}
+          pools={simulationPools(pools)}
         />
       ) : null}
 

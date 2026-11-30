@@ -111,9 +111,17 @@
     "boostersHelpLabel": "關於要託管的加成卡",
     "boostersHelp": "選填。加成卡的事件前持有要求與受保代幣相同：{holding}只有符合資格的加成卡會提高理賠權重，並在接受理賠金時銷毀；多出的加成卡會退還。放棄理賠金則會退還所有加成卡。"
   },
-  "weight": {
-    "summary": "最高理賠權重：{weight}{boosters}，佔目前暫定託管總權重的{share}；最終權重取決於持有資格。",
-    "boosters_one": "（含{count}張加成卡）",
-    "boosters_other": "（含{count}張加成卡）"
+  "estimate": {
+    "label": "預計賠付",
+    "loading": "正在載入賠付預估",
+    "unavailable": "暫無預估",
+    "note": "基於目前保障池與理賠的模擬結果。如有其他使用者加入理賠，你的最終賠付可能會變動。"
+  },
+  "share": {
+    "label": "理賠份額",
+    "you": "你：{score}（{share}）",
+    "others_one": "其他 {count} 位理賠人：{score}（{share}）",
+    "others_other": "其他 {count} 位理賠人：{score}（{share}）",
+    "none": "暫無其他理賠人"
   }
 }

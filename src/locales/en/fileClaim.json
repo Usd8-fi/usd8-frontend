@@ -111,9 +111,17 @@
     "boostersHelpLabel": "About boosters to escrow",
     "boostersHelp": "Optional. Boosters must meet the same pre-incident holding requirement as the insured token: {holding} Only eligible boosters increase payout weight and are burned on acceptance. Excess boosters are returned. Declining returns all boosters."
   },
-  "weight": {
-    "summary": "Maximum payout weight: {weight}{boosters} — {share} of provisional escrow weight; final weight depends on holding eligibility.",
-    "boosters_one": " (incl. {count} booster)",
-    "boosters_other": " (incl. {count} boosters)"
+  "estimate": {
+    "label": "Estimated Payout",
+    "loading": "Loading payout estimate",
+    "unavailable": "Estimate unavailable",
+    "note": "Simulation based on the current cover pools and claims. Your final payout may change if other users join the claim."
+  },
+  "share": {
+    "label": "Claim Share",
+    "you": "You: {score} ({share})",
+    "others_one": "{count} other claimer: {score} ({share})",
+    "others_other": "{count} other claimers: {score} ({share})",
+    "none": "No other claimers yet"
   }
 }

@@ -18,5 +18,6 @@ export { getBlockNumber } from 'viem-esm/actions/public/getBlockNumber.js';
 export { getLogs } from 'viem-esm/actions/public/getLogs.js';
 export { multicall } from 'viem-esm/actions/public/multicall.js';
 export { readContract } from 'viem-esm/actions/public/readContract.js';
+export { call } from 'viem-esm/actions/public/call.js';
 export { mainnet } from 'viem-esm/chains/definitions/mainnet.js';
 export { sepolia } from 'viem-esm/chains/definitions/sepolia.js';

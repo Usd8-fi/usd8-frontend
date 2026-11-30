@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Acerca de los Boosters a depositar en garantía",
     "boostersHelp": "Opcional. Los Boosters deben cumplir el mismo requisito de tenencia previa al incidente que el token asegurado: tenerlos desde al menos {holding} Solo los Boosters elegibles aumentan el peso de tu indemnización, y se queman si la aceptas. Los sobrantes se devuelven. Si la rechazas, se devuelven todos."
   },
-  "weight": {
-    "summary": "Peso máximo de indemnización: {weight}{boosters} — {share} del peso total provisional en garantía; el peso final depende de que se cumpla el requisito de tenencia.",
-    "boosters_one": " (incl. {count} Booster)",
-    "boosters_other": " (incl. {count} Boosters)"
+  "estimate": {
+    "label": "Pago estimado",
+    "loading": "Cargando estimación del pago",
+    "unavailable": "Estimación no disponible",
+    "note": "Simulación basada en los cover pools y reclamaciones actuales. Tu pago final puede cambiar si otros usuarios se suman a la reclamación."
+  },
+  "share": {
+    "label": "Participación en la reclamación",
+    "you": "Tú: {score} ({share})",
+    "others_one": "{count} otro reclamante: {score} ({share})",
+    "others_other": "{count} otros reclamantes: {score} ({share})",
+    "none": "Aún no hay otros reclamantes"
   }
 }

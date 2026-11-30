@@ -111,9 +111,17 @@
     "boostersHelpLabel": "エスクローに預けるブースターについて",
     "boostersHelp": "任意です。ブースターも保険対象トークンと同じく、{holding}支払いウェイトを高めるのは対象となるブースターのみで、支払いを受け取るとバーンされます。余ったブースターは返還され、支払いを辞退した場合はすべて返還されます。"
   },
-  "weight": {
-    "summary": "最大支払いウェイト：{weight}{boosters}。暫定エスクローウェイト全体の{share}に相当し、最終的なウェイトは保有要件の判定で決まります。",
-    "boosters_one": "（ブースター{count}個を含む）",
-    "boosters_other": "（ブースター{count}個を含む）"
+  "estimate": {
+    "label": "推定支払額",
+    "loading": "支払額の見積もりを読み込み中",
+    "unavailable": "見積もりを取得できません",
+    "note": "現在のカバープールと請求に基づくシミュレーションです。他のユーザーが請求に加わると、最終的な支払額は変わる可能性があります。"
+  },
+  "share": {
+    "label": "請求シェア",
+    "you": "あなた: {score}（{share}）",
+    "others_one": "他の請求者 {count} 人: {score}（{share}）",
+    "others_other": "他の請求者 {count} 人: {score}（{share}）",
+    "none": "他の請求者はまだいません"
   }
 }

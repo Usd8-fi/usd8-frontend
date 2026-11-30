@@ -606,12 +606,15 @@ describe('fetchLandingChainData', () => {
       id: '7',
       tokenId: 'test-msloss',
       tokenAddress: '0xd5b2a08f474f77ef29211ccc59cd65e5fa6734dc',
+      // Pre-drop block: the File Claim estimate values the token's conversion here.
+      referenceBlock: '115426632',
       phaseDeadlineMilliseconds: 1_800_259_200_000,
       phaseWindowMilliseconds: 259_200_000,
       root: `0x${'00'.repeat(32)}`,
       unresolvedClaims: '1',
       // 2,344,322 raw + 2 boosters at 100 bps = 2,391,208.44 booster-adjusted.
       totalScoreCommitted: '93819766.44',
+      claimerScores: ['2391208.44', '91428558'],
       boosterBoostBps: 100,
       poolAddrs: [INCIDENT_POOL_A, INCIDENT_POOL_B],
       poolOrder: [INCIDENT_ASSET_A, INCIDENT_ASSET_B],

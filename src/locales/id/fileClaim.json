@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Tentang Booster untuk escrow",
     "boostersHelp": "Opsional. Booster harus memenuhi syarat kepemilikan pra-insiden yang sama dengan token yang diasuransikan, yaitu dimiliki minimal selama {holding} Hanya Booster yang memenuhi syarat yang menambah bobot pembayaran, dan Booster tersebut dibakar saat pembayaran diterima. Kelebihan Booster dikembalikan. Jika pembayaran ditolak, semua Booster dikembalikan."
   },
-  "weight": {
-    "summary": "Bobot pembayaran maksimum: {weight}{boosters} — {share} dari bobot escrow sementara; bobot akhir bergantung pada kelayakan kepemilikan.",
-    "boosters_one": " (termasuk {count} Booster)",
-    "boosters_other": " (termasuk {count} Booster)"
+  "estimate": {
+    "label": "Perkiraan pembayaran",
+    "loading": "Memuat perkiraan pembayaran",
+    "unavailable": "Perkiraan tidak tersedia",
+    "note": "Simulasi berdasarkan cover pool dan klaim saat ini. Pembayaran akhir Anda dapat berubah jika pengguna lain ikut mengajukan klaim."
+  },
+  "share": {
+    "label": "Porsi klaim",
+    "you": "Anda: {score} ({share})",
+    "others_one": "{count} pengklaim lain: {score} ({share})",
+    "others_other": "{count} pengklaim lain: {score} ({share})",
+    "none": "Belum ada pengklaim lain"
   }
 }

@@ -1,6 +1,6 @@
 import { NoticeMessage } from './WalletNotice.jsx';
 import { useDialogFocus } from './useDialogFocus.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../lib/i18n.js';
 import { claimLifecycle } from '../lib/claimLifecycle.js';
 import { docsUrl } from '../lib/docsLinks.js';
@@ -10,7 +10,12 @@ import AvailabilityAction from './AvailabilityAction.jsx';
 import InfoTooltip from './InfoTooltip.jsx';
 import LoadingSpinner, { MetricValue } from './LoadingSpinner.jsx';
 import SettlementFinalityNote from './SettlementFinalityNote.jsx';
+import ClaimSharePie from './ClaimSharePie.jsx';
 import { boostedScore, wadUnits, formatWad } from '../lib/units.js';
+import { fetchClaimEstimateInputs } from '../lib/claimEstimate.js';
+import { simulateClaimPayout } from '../lib/claimSimulation.js';
+import { PROTOCOL_CHAIN_ID } from '../lib/networkConfig.js';
+import { formatUnits, parseUnits } from '../lib/viemLite.js';
 
 function normalizedDecimal(value) {
   return String(value || '0').replace(/,/g, '').trim();
@@ -39,10 +44,22 @@ function defaultBoosterAmount(available) {
   return /^\d+$/.test(normalized) ? normalized : '0';
 }
 
-function sharePercentage(mine, existingTotal) {
-  const combined = mine + existingTotal;
-  if (combined === 0n) return '0%';
-  return `${(mine * 100n + combined / 2n) / combined}%`;
+function tokenUnits(value, decimals) {
+  try {
+    return isPositiveDecimal(value) ? parseUnits(normalizedDecimal(value), decimals) : 0n;
+  } catch {
+    return 0n;
+  }
+}
+
+function estimateUsd(wad) {
+  const value = Number(formatUnits(wad, 18));
+  return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function estimateAmount(units, decimals) {
+  const value = Number(formatUnits(units, decimals));
+  return value.toLocaleString('en-US', { maximumFractionDigits: value >= 1 ? 4 : 6 });
 }
 
 function wholePercentage(value) {
@@ -100,6 +117,9 @@ export default function FileClaimDialog({
   claimBond = '10 USD8',
   claimBondAvailable = '0',
   claimTotals = { scoreCommitted: '0' },
+  claimPools = [],
+  referenceBlock = null,
+  loadEstimateInputs = fetchClaimEstimateInputs,
   boosterBoostBps = 0,
   minHoldingRequiredBlocks = null,
   claimStatus = null,
@@ -136,12 +156,6 @@ export default function FileClaimDialog({
     || (!isPositiveDecimal(scoreToSpend) ? t('fileClaim.validation.enterScore') : '');
   const activeClaim = Boolean(claimStatus?.id);
   const boosterCount = normalizedDecimal(boosterAmount);
-  const effectiveScoreUnits = boostedScore(
-    wadUnits(scoreToSpend),
-    /^\d+$/.test(boosterCount) ? BigInt(boosterCount) : 0n,
-    boosterBoostBps,
-  );
-  const effectiveScoreShare = sharePercentage(effectiveScoreUnits, wadUnits(claimTotals.scoreCommitted));
   const claimIncident = claimStatus?.incident || incident;
   const [statusNowMilliseconds, setStatusNowMilliseconds] = useState(Date.now());
   const lifecycle = claimIncident ? claimLifecycle(claimIncident, statusNowMilliseconds) : null;
@@ -161,6 +175,50 @@ export default function FileClaimDialog({
   // claim form for everyone, including accounts that never filed.
   const showStatus = activeClaim
     || Boolean(lifecycle && lifecycle.state !== 'claim-open' && lifecycle.state !== 'unavailable');
+  // Current-state payout estimate: today's pool balances and prices, the claims
+  // filed so far, and the incident's pre-drop conversion ratio. It is a snapshot;
+  // later claims dilute the score share.
+  const [estimateInputs, setEstimateInputs] = useState({ status: 'loading' });
+  const estimateTokenAddress = selectedToken.address;
+  useEffect(() => {
+    if (showStatus) return undefined;
+    if (!estimateTokenAddress) {
+      setEstimateInputs({ status: 'unavailable' });
+      return undefined;
+    }
+    let cancelled = false;
+    setEstimateInputs({ status: 'loading' });
+    loadEstimateInputs({ chainId: PROTOCOL_CHAIN_ID, insuredToken: estimateTokenAddress, referenceBlock })
+      .then((inputs) => { if (!cancelled) setEstimateInputs({ status: 'ready', ...inputs }); })
+      .catch(() => { if (!cancelled) setEstimateInputs({ status: 'unavailable' }); });
+    return () => { cancelled = true; };
+  }, [showStatus, estimateTokenAddress, referenceBlock, loadEstimateInputs]);
+  const estimate = useMemo(() => {
+    if (estimateInputs.status !== 'ready') return null;
+    const amountUnits = tokenUnits(amount, estimateInputs.insuredDecimals);
+    return simulateClaimPayout({
+      insuredToken: estimateTokenAddress,
+      claimedValueUsd: (amountUnits * estimateInputs.tokenUsdWad) / 10n ** BigInt(estimateInputs.insuredDecimals),
+      coverageBps: Number(selectedToken.maxCoverageBps ?? 0),
+      scoreToSpend: wadUnits(scoreToSpend),
+      boosters: /^\d+$/.test(boosterCount) ? BigInt(boosterCount) : 0n,
+      boosterBoostBps,
+      othersBoostedScore: wadUnits(claimTotals.scoreCommitted),
+      pools: claimPools.filter((pool) => pool.balance > 0n && pool.price > 0n),
+      maxCoverPoolPayoutBps: estimateInputs.payoutBps,
+      protocolFeeShareBps: estimateInputs.feeShareBps,
+    });
+  }, [estimateInputs, estimateTokenAddress, amount, selectedToken.maxCoverageBps, scoreToSpend, boosterCount, boosterBoostBps, claimTotals.scoreCommitted, claimPools]);
+  const myBoostedScore = boostedScore(
+    wadUnits(scoreToSpend),
+    /^\d+$/.test(boosterCount) ? BigInt(boosterCount) : 0n,
+    boosterBoostBps,
+  );
+  const otherClaimerScores = useMemo(
+    () => (claimTotals.claimerScores ?? []).map((value) => wadUnits(value)).filter((value) => value > 0n),
+    [claimTotals.claimerScores],
+  );
+  const estimatePayouts = estimate ? estimate.payouts.filter((payout) => !payout.excluded && payout.amount > 0n) : [];
   const statusTitle = activeClaim
     ? t('fileClaim.title.yourClaimStatus')
     : showStatus ? t('fileClaim.title.incidentStatus') : t('fileClaim.title.fileClaim');
@@ -478,15 +536,25 @@ export default function FileClaimDialog({
               >
                 {t('fileClaim.action.fileClaim')}
               </AvailabilityAction>
-              <small className="file-claim-weight">
-                {t('fileClaim.weight.summary', {
-                  weight: formatWad(effectiveScoreUnits, 2, { trim: true }),
-                  boosters: boosterCount !== '0'
-                    ? t(`fileClaim.weight.boosters_${boosterCount === '1' ? 'one' : 'other'}`, { count: boosterCount })
-                    : '',
-                  share: effectiveScoreShare,
-                })}
-              </small>
+              <div className="file-claim-weight file-claim-outlook">
+              <ClaimSharePie mine={myBoostedScore} others={otherClaimerScores} />
+              <div className="file-claim-estimate" aria-live="polite">
+                <span className="file-claim-estimate-label">{t('fileClaim.estimate.label')}</span>
+                {estimateInputs.status === 'loading' ? (
+                  <LoadingSpinner label={t('fileClaim.estimate.loading')} />
+                ) : estimate ? (
+                  <span className="file-claim-estimate-value">
+                    <strong>{estimateUsd(estimate.payoutUsd)}</strong>
+                    {estimatePayouts.length ? (
+                      <span>{estimatePayouts.map((payout) => `${estimateAmount(payout.amount, payout.assetDecimals)} ${payout.symbol}`).join(' + ')}</span>
+                    ) : null}
+                  </span>
+                ) : (
+                  <span>{t('fileClaim.estimate.unavailable')}</span>
+                )}
+              </div>
+              <span className="file-claim-estimate-note">{t('fileClaim.estimate.note')}</span>
+              </div>
               {statusMessage ? (
                 <NoticeMessage message={statusMessage} busy={statusTone === 'loading'} tone={statusTone === 'warning' ? 'error' : 'status'} label={t('fileClaim.submissionStatus')} />
               ) : null}

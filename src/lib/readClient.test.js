@@ -6,7 +6,7 @@ import { createReadClient } from './readClient.js';
 describe('createReadClient', () => {
   it('exposes only the reads the data layer uses', () => {
     const client = createReadClient({ chain: sepolia, transport: custom({ request: async () => null }) });
-    expect(Object.keys(client).sort()).toEqual(['chain', 'getBlock', 'getBlockNumber', 'getLogs', 'multicall', 'readContract']);
+    expect(Object.keys(client).sort()).toEqual(['call', 'chain', 'getBlock', 'getBlockNumber', 'getLogs', 'multicall', 'readContract']);
   });
 
   it('sends reads through the configured transport', async () => {

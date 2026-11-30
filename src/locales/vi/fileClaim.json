@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Về Booster ký quỹ",
     "boostersHelp": "Không bắt buộc. Booster phải đáp ứng cùng yêu cầu nắm giữ trước sự cố như token được bảo hiểm, tức là phải được nắm giữ {holding} Chỉ Booster đủ điều kiện mới tăng trọng số chi trả và sẽ bị đốt khi bạn nhận chi trả. Booster dư sẽ được trả lại. Nếu bạn từ chối chi trả, toàn bộ Booster được trả lại."
   },
-  "weight": {
-    "summary": "Trọng số chi trả tối đa: {weight}{boosters} — chiếm {share} tổng trọng số ký quỹ tạm tính; trọng số cuối cùng phụ thuộc vào điều kiện nắm giữ.",
-    "boosters_one": " (gồm {count} Booster)",
-    "boosters_other": " (gồm {count} Booster)"
+  "estimate": {
+    "label": "Khoản chi trả ước tính",
+    "loading": "Đang tải ước tính chi trả",
+    "unavailable": "Không có ước tính",
+    "note": "Mô phỏng dựa trên các cover pool và yêu cầu bồi thường hiện tại. Khoản chi trả cuối cùng của bạn có thể thay đổi nếu người dùng khác tham gia yêu cầu."
+  },
+  "share": {
+    "label": "Tỷ lệ yêu cầu",
+    "you": "Bạn: {score} ({share})",
+    "others_one": "{count} người yêu cầu khác: {score} ({share})",
+    "others_other": "{count} người yêu cầu khác: {score} ({share})",
+    "none": "Chưa có người yêu cầu khác"
   }
 }

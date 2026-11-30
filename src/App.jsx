@@ -15,6 +15,7 @@ import { cachedData } from './lib/dataCache.js';
 import { poolWriteAbi, savingsWriteAbi, treasuryWriteAbi, claimWriteAbi } from './lib/writeAbis.js';
 import { erc1155Abi, erc20Abi, registryBoosterAbi } from './lib/abis.js';
 import { formatUsdWad, formatWad, groupDecimalString, percentOfWad, UNKNOWN_VALUE } from './lib/units.js';
+import { simulationPools } from './lib/claimSimulation.js';
 import { poolHasEarnings } from './lib/livePoolEarnings.js';
 import { fetchSavingsVault } from './lib/savingsVault.js';
 import { getNetwork, getProtocolNetwork, PROTOCOL_CHAIN_ID } from './lib/networkConfig.js';
@@ -1438,6 +1439,7 @@ export default function App({ autoConnect = false }) {
             symbol: row.symbol,
             iconSrc: row.iconSrc,
             address: protocolNetwork?.contracts.insuredTokens?.[row.id],
+            maxCoverageBps: insuredTokenStates[row.id]?.maxCoverageBps,
             balance: row.id === 'usd8'
               ? chainData.balances.usd8
               : row.id === 'susd8'
@@ -1450,7 +1452,12 @@ export default function App({ autoConnect = false }) {
             ? actionableIncident.minHoldingRequiredBlocks : chainData.insurance?.minHoldingRequiredBlocks}
           claimBond={chainData.insurance?.claimBond === undefined || chainData.insurance?.claimBond === null ? '— USD8' : `${chainData.insurance.claimBond} USD8`}
           claimBondAvailable={chainData.balances.usd8}
-          claimTotals={{ scoreCommitted: chainData.incident?.totalScoreCommitted || '0' }}
+          claimTotals={{
+            scoreCommitted: chainData.incident?.totalScoreCommitted || '0',
+            claimerScores: chainData.incident?.claimerScores ?? [],
+          }}
+          claimPools={simulationPools(chainData.pools)}
+          referenceBlock={actionableIncident?.tokenId === claimToken.id ? actionableIncident.referenceBlock : null}
           boosterBoostBps={chainData.incident?.boosterBoostBps ?? chainData.insurance?.boosterBoostBps ?? 0}
           claimStatus={selectedClaimStatus}
           incident={actionableIncident?.tokenId === claimToken.id ? actionableIncident : null}

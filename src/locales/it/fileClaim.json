@@ -111,9 +111,17 @@
     "boostersHelpLabel": "Informazioni sui Booster da vincolare",
     "boostersHelp": "Facoltativi. I Booster devono rispettare lo stesso requisito di detenzione pre-incidente del token assicurato: {holding} Solo i Booster idonei aumentano il peso dell’indennizzo e vengono bruciati quando lo accetti. Quelli in eccesso ti vengono restituiti; se rifiuti, ti vengono restituiti tutti."
   },
-  "weight": {
-    "summary": "Peso massimo per l’indennizzo: {weight}{boosters} — {share} del peso provvisorio complessivo vincolato; il peso finale dipende dai requisiti di detenzione.",
-    "boosters_one": " (incl. {count} Booster)",
-    "boosters_other": " (incl. {count} Booster)"
+  "estimate": {
+    "label": "Rimborso stimato",
+    "loading": "Caricamento della stima del rimborso",
+    "unavailable": "Stima non disponibile",
+    "note": "Simulazione basata sui cover pool e sulle richieste attuali. Il tuo rimborso finale può cambiare se altri utenti si uniscono alla richiesta."
+  },
+  "share": {
+    "label": "Quota della richiesta",
+    "you": "Tu: {score} ({share})",
+    "others_one": "{count} altro richiedente: {score} ({share})",
+    "others_other": "{count} altri richiedenti: {score} ({share})",
+    "none": "Ancora nessun altro richiedente"
   }
 }

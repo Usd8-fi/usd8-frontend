@@ -1425,6 +1425,71 @@ small a,
   color: #666;
 }
 
+/* Score share pie beside the payout estimate under File Claim. Everything uses
+   the standard small size; the payout figure is gold body text. */
+.file-claim-outlook {
+  /* Same columns as the form above, so the estimate lines up with Claim Bond. */
+  display: grid;
+  grid-template-columns: 350px minmax(160px, 1fr);
+  column-gap: 64px;
+  row-gap: 12px;
+  align-items: start;
+  color: #a8a8a8;
+  line-height: 1.4;
+}
+
+.claim-share {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.claim-share-pie {
+  flex: none;
+}
+
+.claim-share-empty { fill: #2a2a2a; }
+.claim-share-mine { fill: var(--gold); background: var(--gold); }
+.claim-share-other { fill: #6e6e6e; background: #6e6e6e; }
+.claim-share-pie path,
+.claim-share-pie circle:not(.claim-share-empty) {
+  stroke: #1a1a1a;
+  stroke-width: 1;
+  transition: d 160ms ease;
+}
+
+.claim-share-legend,
+.file-claim-estimate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.claim-share-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.file-claim-estimate-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.file-claim-estimate-value strong {
+  color: var(--gold);
+  font-size: var(--font-body);
+  font-weight: 400;
+}
+
+.file-claim-estimate-note {
+  grid-column: 1 / -1;
+}
+
 .file-claim-status {
   display: flex;
   flex-direction: column;
@@ -1724,6 +1789,7 @@ small a,
 
 
   .file-claim-form-grid,
+  .file-claim-outlook,
   .claim-status-metrics,
   .claim-status-payout-summary {
     grid-template-columns: 1fr;

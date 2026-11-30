@@ -933,7 +933,7 @@ async function readIncident({ client, network, account, hasAccount, activeIncide
     const claimId = historicalClaimId !== zero ? historicalClaimId
       : hasAccount ? incidentValues[1] : zero;
     if (hasAccount && historicalClaimId === zero) queryClient.setQueryData(claimIdKey, claimId);
-    const [tokenAddress, , , openBlock, phaseDeadline, root, unresolvedClaims] = incidentState;
+    const [tokenAddress, , referenceBlock, openBlock, phaseDeadline, root, unresolvedClaims] = incidentState;
     const facts = await incidentStaticFacts({ client, network, incidentId: displayedIncidentId, openBlock, signal, onIncidentHoldingWindowError });
     const tokenId = Object.entries(contracts.insuredTokens)
       .find(([, address]) => address.toLowerCase() === tokenAddress.toLowerCase())?.[0] || '';
@@ -942,6 +942,7 @@ async function readIncident({ client, network, account, hasAccount, activeIncide
       id: displayedIncidentId.toString(),
       tokenId,
       tokenAddress: tokenAddress.toLowerCase(),
+      referenceBlock: referenceBlock?.toString(),
       minHoldingRequiredBlocks: facts.minHoldingRequiredBlocks,
       phaseDeadlineMilliseconds: Number(phaseDeadline) * 1_000,
       phaseWindowMilliseconds: Number(facts.phaseWindowSeconds) * 1_000,
@@ -991,7 +992,15 @@ async function readIncident({ client, network, account, hasAccount, activeIncide
       (total, log) => total + boostedScore(log.args.scoreToSpend, log.args.boosterAmount, boosterBoostBps),
       zero,
     );
-    incident = { ...incident, totalScoreCommitted: claimLogs.length ? formatUnits(totalScoreCommitted, 18) : UNKNOWN_VALUE };
+    // One claim per user per incident, so each registration is one claimer.
+    const claimerScores = activeRegistrations.map((log) => formatUnits(
+      boostedScore(log.args.scoreToSpend, log.args.boosterAmount, boosterBoostBps), 18,
+    ));
+    incident = {
+      ...incident,
+      totalScoreCommitted: claimLogs.length ? formatUnits(totalScoreCommitted, 18) : UNKNOWN_VALUE,
+      claimerScores: claimLogs.length ? claimerScores : [],
+    };
     if (claim) {
       const scoreToSpend = activeRegistrations.find(log => log.args.claimId === claimId)?.args.scoreToSpend;
       claim = { ...claim, scoreToSpend: scoreToSpend === undefined ? UNKNOWN_VALUE : formatted(scoreToSpend),
