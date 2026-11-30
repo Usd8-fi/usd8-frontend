@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "理賠金超過承保池剩餘的可給付額度，請重新整理理賠金明細後再試一次。"
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "請在錢包中授權USD8。",
+    "confirmDeposit": "請在錢包中確認存入sUSD8。",
+    "confirmWithdraw": "請在錢包中確認從sUSD8提領。",
+    "balanceChanged": "你的{token}餘額已變動，請重新載入金額後再試一次。",
+    "priceFailed": "無法載入sUSD8份額價格，請關閉視窗後重新開啟再試一次。"
   }
 }

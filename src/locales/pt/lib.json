@@ -49,21 +49,24 @@
       "startCooldown": "Você não tem {token} disponível para solicitar saque.",
       "mint": "Você não tem {token} disponível para emitir USD8.",
       "redeem": "Você não tem {token} disponível para resgatar USD8.",
-      "generic": "Você não tem {token} disponível para {action}."
+      "generic": "Você não tem {token} disponível para {action}.",
+      "withdraw": "Você não tem {token} disponível para sacar."
     },
     "invalid": {
       "deposit": "Informe uma quantidade válida de {token} para depositar.",
       "startCooldown": "Informe uma quantidade válida de {token} para solicitar saque.",
       "mint": "Informe uma quantidade válida de {token} para emitir USD8.",
       "redeem": "Informe uma quantidade válida de {token} para resgatar USD8.",
-      "generic": "Informe uma quantidade válida de {token} para {action}."
+      "generic": "Informe uma quantidade válida de {token} para {action}.",
+      "withdraw": "Informe uma quantidade válida de {token} para sacar."
     },
     "zero": {
       "deposit": "Informe uma quantidade de {token} maior que zero para depositar.",
       "startCooldown": "Informe uma quantidade de {token} maior que zero para solicitar saque.",
       "mint": "Informe uma quantidade de {token} maior que zero para emitir USD8.",
       "redeem": "Informe uma quantidade de {token} maior que zero para resgatar USD8.",
-      "generic": "Informe uma quantidade de {token} maior que zero para {action}."
+      "generic": "Informe uma quantidade de {token} maior que zero para {action}.",
+      "withdraw": "Informe uma quantidade de {token} maior que zero para sacar."
     },
     "exceedsBalance": "A quantidade de {token} excede seu saldo disponível."
   },

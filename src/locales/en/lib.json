@@ -34,21 +34,24 @@
       "startCooldown": "You do not have any {token} available to start cooldown.",
       "mint": "You do not have any {token} available to mint USD8.",
       "redeem": "You do not have any {token} available to redeem USD8.",
-      "generic": "You do not have any {token} available to {action}."
+      "generic": "You do not have any {token} available to {action}.",
+      "withdraw": "You do not have any {token} available to withdraw."
     },
     "invalid": {
       "deposit": "Enter a valid {token} amount to deposit.",
       "startCooldown": "Enter a valid {token} amount to start cooldown.",
       "mint": "Enter a valid {token} amount to mint USD8.",
       "redeem": "Enter a valid {token} amount to redeem USD8.",
-      "generic": "Enter a valid {token} amount to {action}."
+      "generic": "Enter a valid {token} amount to {action}.",
+      "withdraw": "Enter a valid {token} amount to withdraw."
     },
     "zero": {
       "deposit": "Enter a {token} amount greater than zero to deposit.",
       "startCooldown": "Enter a {token} amount greater than zero to start cooldown.",
       "mint": "Enter a {token} amount greater than zero to mint USD8.",
       "redeem": "Enter a {token} amount greater than zero to redeem USD8.",
-      "generic": "Enter a {token} amount greater than zero to {action}."
+      "generic": "Enter a {token} amount greater than zero to {action}.",
+      "withdraw": "Enter a {token} amount greater than zero to withdraw."
     },
     "exceedsBalance": "The {token} amount exceeds your available balance."
   },

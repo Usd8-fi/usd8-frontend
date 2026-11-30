@@ -49,21 +49,24 @@
       "startCooldown": "Non hai {token} disponibili per avviare il periodo di attesa.",
       "mint": "Non hai {token} disponibili per coniare USD8.",
       "redeem": "Non hai {token} disponibili per riscattare USD8.",
-      "generic": "Non hai {token} disponibili per {action}."
+      "generic": "Non hai {token} disponibili per {action}.",
+      "withdraw": "Non hai {token} disponibili da prelevare."
     },
     "invalid": {
       "deposit": "Inserisci un importo valido di {token} da depositare.",
       "startCooldown": "Inserisci un importo valido di {token} per avviare il periodo di attesa.",
       "mint": "Inserisci un importo valido di {token} per coniare USD8.",
       "redeem": "Inserisci un importo valido di {token} per riscattare USD8.",
-      "generic": "Inserisci un importo valido di {token} per {action}."
+      "generic": "Inserisci un importo valido di {token} per {action}.",
+      "withdraw": "Inserisci un importo valido di {token} da prelevare."
     },
     "zero": {
       "deposit": "Per depositare, inserisci un importo di {token} maggiore di zero.",
       "startCooldown": "Per avviare il periodo di attesa, inserisci un importo di {token} maggiore di zero.",
       "mint": "Per coniare USD8, inserisci un importo di {token} maggiore di zero.",
       "redeem": "Per riscattare USD8, inserisci un importo di {token} maggiore di zero.",
-      "generic": "Per {action}, inserisci un importo di {token} maggiore di zero."
+      "generic": "Per {action}, inserisci un importo di {token} maggiore di zero.",
+      "withdraw": "Per prelevare, inserisci un importo di {token} maggiore di zero."
     },
     "exceedsBalance": "L’importo di {token} supera il tuo saldo disponibile."
   },

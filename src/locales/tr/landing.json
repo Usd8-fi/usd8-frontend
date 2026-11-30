@@ -59,11 +59,13 @@
     "redeem": "İtfa Et"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8 (Morpho)",
+    "title": "sUSD8 Savings USD8",
     "balance": "Yatırımınız (USD8)",
     "apyHelp": "Getiri, USD8 hazinesinin kazancından USD8 olarak ödenir: USD8'in karşılığı olan USDC DeFi'de getiri elde eder ve bunun bir kısmı sUSD8 kasasına aktarılır.",
     "yieldTarget": "sUSD8 kasası",
-    "comingSoon": "Çok Yakında"
+    "comingSoon": "Çok Yakında",
+    "deposit": "Yatır",
+    "withdraw": "Çek"
   },
   "claims": {
     "title": "Sigorta Tazminatı Talep Edin",

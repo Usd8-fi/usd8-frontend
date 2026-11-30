@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "The payout exceeds the pool’s remaining payout allowance. Refresh payout details before trying again."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Approve USD8 in your wallet.",
+    "confirmDeposit": "Confirm the sUSD8 deposit in your wallet.",
+    "confirmWithdraw": "Confirm the sUSD8 withdrawal in your wallet.",
+    "balanceChanged": "Your {token} balance has changed. Refresh the amount and try again.",
+    "priceFailed": "Could not load the sUSD8 share price. Reopen the dialog to retry."
   }
 }

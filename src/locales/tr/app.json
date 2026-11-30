@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "Ödeme, havuzun kalan ödeme limitini aşıyor. Tekrar denemeden önce ödeme ayrıntılarını yenileyin."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Cüzdanınızda USD8 için harcama onayı verin.",
+    "confirmDeposit": "sUSD8'e yatırma işlemini cüzdanınızda onaylayın.",
+    "confirmWithdraw": "sUSD8'den çekme işlemini cüzdanınızda onaylayın.",
+    "balanceChanged": "{token} bakiyeniz değişti. Tutarı yenileyip tekrar deneyin.",
+    "priceFailed": "sUSD8 pay fiyatı yüklenemedi. Tekrar denemek için pencereyi kapatıp yeniden açın."
   }
 }

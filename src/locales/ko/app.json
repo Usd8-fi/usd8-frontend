@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "보상금이 풀의 남은 지급 한도를 초과합니다. 보상금 정보를 새로고침한 후 다시 시도하세요."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "지갑에서 USD8 사용을 승인하세요.",
+    "confirmDeposit": "지갑에서 sUSD8 예치를 확인하세요.",
+    "confirmWithdraw": "지갑에서 sUSD8 출금을 확인하세요.",
+    "balanceChanged": "{token} 잔액이 변경되었습니다. 수량을 새로고침한 후 다시 시도하세요.",
+    "priceFailed": "sUSD8 지분 가격을 불러오지 못했습니다. 창을 닫았다가 다시 열어 주세요."
   }
 }

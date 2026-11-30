@@ -59,11 +59,13 @@
     "redeem": "상환"
   },
   "susd8": {
-    "title": "sUSD8 저축형 USD8 (Morpho)",
+    "title": "sUSD8 저축형 USD8",
     "balance": "내 예치금 (USD8)",
     "apyHelp": "USD8 트레저리 수익에서 USD8로 지급됩니다. USD8을 뒷받침하는 USDC가 DeFi에서 수익을 내고, 그중 일부가 sUSD8 볼트로 배분됩니다.",
     "yieldTarget": "sUSD8 볼트",
-    "comingSoon": "출시 예정"
+    "comingSoon": "출시 예정",
+    "deposit": "예치",
+    "withdraw": "출금"
   },
   "claims": {
     "title": "보험 청구하기",

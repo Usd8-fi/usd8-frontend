@@ -49,21 +49,24 @@
       "startCooldown": "No tienes {token} disponible para iniciar el período de espera.",
       "mint": "No tienes {token} disponible para acuñar USD8.",
       "redeem": "No tienes {token} disponible para canjear USD8.",
-      "generic": "No tienes {token} disponible para {action}."
+      "generic": "No tienes {token} disponible para {action}.",
+      "withdraw": "No tienes {token} disponible para retirar."
     },
     "invalid": {
       "deposit": "Introduce una cantidad de {token} válida para depositar.",
       "startCooldown": "Introduce una cantidad de {token} válida para iniciar el período de espera.",
       "mint": "Introduce una cantidad de {token} válida para acuñar USD8.",
       "redeem": "Introduce una cantidad de {token} válida para canjear USD8.",
-      "generic": "Introduce una cantidad de {token} válida para {action}."
+      "generic": "Introduce una cantidad de {token} válida para {action}.",
+      "withdraw": "Introduce una cantidad de {token} válida para retirar."
     },
     "zero": {
       "deposit": "Introduce una cantidad de {token} mayor que cero para depositar.",
       "startCooldown": "Introduce una cantidad de {token} mayor que cero para iniciar el período de espera.",
       "mint": "Introduce una cantidad de {token} mayor que cero para acuñar USD8.",
       "redeem": "Introduce una cantidad de {token} mayor que cero para canjear USD8.",
-      "generic": "Introduce una cantidad de {token} mayor que cero para {action}."
+      "generic": "Introduce una cantidad de {token} mayor que cero para {action}.",
+      "withdraw": "Introduce una cantidad de {token} mayor que cero para retirar."
     },
     "exceedsBalance": "La cantidad de {token} supera tu saldo disponible."
   },

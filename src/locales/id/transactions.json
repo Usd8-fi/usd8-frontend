@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} dalam masa tunggu",
       "inCooldownWithTiming": "{amount} {symbol} dalam masa tunggu — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "Setor ke sUSD8",
+    "withdrawTitle": "Tarik dari sUSD8",
+    "closeDeposit": "Tutup setoran ke sUSD8",
+    "closeWithdraw": "Tutup penarikan dari sUSD8",
+    "waitingForPrice": "Menunggu harga share sUSD8."
   }
 }

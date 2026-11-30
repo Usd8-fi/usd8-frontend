@@ -59,11 +59,13 @@
     "redeem": "赎回"
   },
   "susd8": {
-    "title": "sUSD8（生息版USD8，Morpho）",
+    "title": "sUSD8（生息版USD8）",
     "balance": "你的存款（USD8）",
     "apyHelp": "以USD8发放，来自USD8金库收益：USD8的USDC储备投入DeFi赚取收益，其中一部分分配给sUSD8金库。",
     "yieldTarget": "sUSD8金库",
-    "comingSoon": "即将上线"
+    "comingSoon": "即将上线",
+    "deposit": "存入",
+    "withdraw": "提取"
   },
   "claims": {
     "title": "申请保险理赔",

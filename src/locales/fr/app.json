@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "L’indemnisation dépasse le plafond d’indemnisation restant du pool. Actualisez les détails d’indemnisation avant de réessayer."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Approuvez l’USD8 dans votre portefeuille.",
+    "confirmDeposit": "Confirmez le dépôt dans sUSD8 depuis votre portefeuille.",
+    "confirmWithdraw": "Confirmez le retrait de sUSD8 depuis votre portefeuille.",
+    "balanceChanged": "Votre solde de {token} a changé. Actualisez le montant, puis réessayez.",
+    "priceFailed": "Impossible de charger le prix de la part sUSD8. Rouvrez la fenêtre pour réessayer."
   }
 }

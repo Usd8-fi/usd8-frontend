@@ -27,21 +27,24 @@
       "startCooldown": "쿨다운을 시작할 수 있는 {token} 잔액이 없습니다.",
       "mint": "USD8 발행에 사용할 {token} 잔액이 없습니다.",
       "redeem": "USD8 상환에 사용할 {token} 잔액이 없습니다.",
-      "generic": "{action}에 사용할 {token} 잔액이 없습니다."
+      "generic": "{action}에 사용할 {token} 잔액이 없습니다.",
+      "withdraw": "출금할 수 있는 {token} 잔액이 없습니다."
     },
     "invalid": {
       "deposit": "예치할 {token} 수량을 올바르게 입력하세요.",
       "startCooldown": "쿨다운을 시작할 {token} 수량을 올바르게 입력하세요.",
       "mint": "USD8 발행에 사용할 {token} 수량을 올바르게 입력하세요.",
       "redeem": "USD8 상환에 사용할 {token} 수량을 올바르게 입력하세요.",
-      "generic": "{action}에 사용할 {token} 수량을 올바르게 입력하세요."
+      "generic": "{action}에 사용할 {token} 수량을 올바르게 입력하세요.",
+      "withdraw": "출금할 {token} 수량을 올바르게 입력하세요."
     },
     "zero": {
       "deposit": "예치할 {token} 수량을 0보다 크게 입력하세요.",
       "startCooldown": "쿨다운을 시작할 {token} 수량을 0보다 크게 입력하세요.",
       "mint": "USD8 발행에 사용할 {token} 수량을 0보다 크게 입력하세요.",
       "redeem": "USD8 상환에 사용할 {token} 수량을 0보다 크게 입력하세요.",
-      "generic": "{action}에 사용할 {token} 수량을 0보다 크게 입력하세요."
+      "generic": "{action}에 사용할 {token} 수량을 0보다 크게 입력하세요.",
+      "withdraw": "출금할 {token} 수량을 0보다 크게 입력하세요."
     },
     "exceedsBalance": "{token} 수량이 사용 가능한 잔액을 초과합니다."
   },

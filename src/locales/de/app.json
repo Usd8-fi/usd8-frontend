@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "Die Auszahlung übersteigt das verbleibende Auszahlungslimit des Pools. Aktualisieren Sie die Auszahlungsdetails und versuchen Sie es dann erneut."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Geben Sie USD8 in Ihrer Wallet frei.",
+    "confirmDeposit": "Bestätigen Sie die sUSD8-Einzahlung in Ihrer Wallet.",
+    "confirmWithdraw": "Bestätigen Sie die sUSD8-Abhebung in Ihrer Wallet.",
+    "balanceChanged": "Ihr {token}-Bestand hat sich geändert. Aktualisieren Sie den Betrag und versuchen Sie es erneut.",
+    "priceFailed": "Der sUSD8-Anteilspreis konnte nicht geladen werden. Öffnen Sie den Dialog erneut, um es noch einmal zu versuchen."
   }
 }

@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
   chainId: 11155111,
   fetchInsuranceScore: vi.fn(),
   fetchLandingChainData: vi.fn(),
-  fetchMorphoVault: vi.fn(),
+  fetchSavingsVault: vi.fn(),
   prepareIncidentOpen: vi.fn(),
   checkIncidentOpen: vi.fn(),
   prepareSettlement: vi.fn(),
@@ -82,9 +82,8 @@ vi.mock('./lib/claimApi.js', () => ({
   prepareSettlement: mocks.prepareSettlement,
 }));
 vi.mock('./lib/walletConnector.js', () => ({ walletConnectorConfigured: false }));
-vi.mock('./lib/morphoApi.js', () => ({
-  fetchMorphoVault: mocks.fetchMorphoVault,
-  MORPHO_VAULT_URL: 'https://app.morpho.org/ethereum/vault/0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB',
+vi.mock('./lib/savingsVault.js', () => ({
+  fetchSavingsVault: mocks.fetchSavingsVault,
 }));
 
 function availabilityTooltip(button) {
@@ -230,11 +229,9 @@ describe('App', () => {
       activeIncidentId: '0',
       insurance: { tokens: LISTED_INSURANCE_TOKENS, claimBond: '10' },
     });
-    mocks.fetchMorphoVault.mockReset();
-    mocks.fetchMorphoVault.mockResolvedValue({
-      address: '0xBEEF01735c132Ada46AA9aA4c54623cAA92A64CB',
-      name: 'Steakhouse USDC',
-      balance: '$76.94M',
+    mocks.fetchSavingsVault.mockReset();
+    mocks.fetchSavingsVault.mockResolvedValue({
+      address: '0x79b1c5b1e024a4346d3c2f297e213118d26972f7',
       apy: '3.24%',
     });
     mocks.checkIncidentOpen.mockReset();
@@ -451,14 +448,13 @@ describe('App', () => {
     expect(mocks.writeContractAsync).not.toHaveBeenCalled();
   });
 
-  it('loads the configured Morpho placeholder APY without replacing the disconnected wallet savings balance', async () => {
+  it('loads the sUSD8 APY without replacing the disconnected wallet savings balance', async () => {
     render(<App />);
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8 (Morpho)' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
     expect(within(savingsCard).getByText('Your Deposit (USD8)').nextElementSibling).toHaveTextContent('0');
-    expect(within(savingsCard).queryByText('$76.94M')).not.toBeInTheDocument();
     await waitFor(() => expect(within(savingsCard).getByText('3.24%')).toBeInTheDocument());
-    expect(mocks.fetchMorphoVault).toHaveBeenCalledTimes(1);
+    expect(mocks.fetchSavingsVault).toHaveBeenCalledTimes(1);
   });
 
   it('shows zero wallet-specific values while disconnected', () => {
@@ -471,7 +467,7 @@ describe('App', () => {
     expect(within(usd8Card).getByText('Your Balance').nextElementSibling).toHaveTextContent('0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
 
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8 (Morpho)' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
     expect(mocks.fetchInsuranceScore).not.toHaveBeenCalled();
   });
@@ -600,7 +596,7 @@ describe('App', () => {
     expect(screen.getAllByRole('status', { name: 'Loading insurance score' })).toHaveLength(4);
     expect(screen.getAllByRole('status', { name: 'Loading wallet balance' })).toHaveLength(2);
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8 (Morpho)' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
     expect(within(usd8Card).getByText('Your Balance').nextElementSibling).not.toHaveTextContent('0');
     expect(within(usd8Card).getByText('Score Earned').nextElementSibling).not.toHaveTextContent('0.0');
     expect(within(savingsCard).getByText('Your Deposit (USD8)').nextElementSibling).not.toHaveTextContent('0');
@@ -1493,7 +1489,7 @@ describe('App', () => {
     render(<App />);
 
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
-    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8 (Morpho)' }).closest('article');
+    const savingsCard = screen.getByRole('heading', { name: 'sUSD8 Savings USD8' }).closest('article');
     await waitFor(() => expect(within(usd8Card).getByText('Score Earned').nextElementSibling).toHaveTextContent('8.0'));
     // This deployment has no sUSD8 vault, so a score row for another token is not attributed to it.
     expect(within(savingsCard).getByText('Score Earned').nextElementSibling).toHaveTextContent('0.0');
@@ -1773,7 +1769,7 @@ describe('App', () => {
     mocks.chainId = 1;
     render(<App />);
 
-    await waitFor(() => expect(mocks.fetchMorphoVault).toHaveBeenCalled());
+    await waitFor(() => expect(mocks.fetchSavingsVault).toHaveBeenCalled());
     expect(mocks.fetchInsuranceScore).not.toHaveBeenCalled();
     expect(mocks.fetchLandingChainData).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /manage wallet/i })).toHaveTextContent('Ethereum');

@@ -48,6 +48,9 @@ describe('network configuration', () => {
     const contracts = getNetwork(1).contracts;
     expect(contracts.registry).toBe('0x9bff24a44bb20f8d1f1de86eca56295c5bb46430');
     expect(contracts.usdc).toBe('0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48');
+    // sUSD8 (plan 52, Registry.savingsVault() since plan 53).
+    expect(contracts.savingsVault).toBe('0x79b1c5b1e024a4346d3c2f297e213118d26972f7');
+    expect(contracts.savingsVaultDeployBlock).toBe(26513261);
     expect(contracts.coverPools[0]).toMatchObject({
       asset: '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0',
       usdOracle: '0x164b276057258d81941e97b0a900d4c7b358bce0',

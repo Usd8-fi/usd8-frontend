@@ -10,7 +10,7 @@ vi.mock('./lib/chainData.js', () => ({
   fetchLandingChainData: mocks.read,
   fetchLandingAnalytics: vi.fn().mockResolvedValue({ pools: [] }),
 }));
-vi.mock('./lib/morphoApi.js', async (importOriginal) => ({ ...(await importOriginal()), fetchMorphoVault: vi.fn().mockResolvedValue({}) }));
+vi.mock('./lib/savingsVault.js', async (importOriginal) => ({ ...(await importOriginal()), fetchSavingsVault: vi.fn().mockResolvedValue({ address: null, apy: null }) }));
 vi.mock('./lib/foregroundRefresh.js', () => ({ onForegroundRefresh: () => () => {} }));
 
 beforeEach(() => { queryClient.clear(); mocks.read.mockReset(); });

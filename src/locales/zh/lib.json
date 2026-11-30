@@ -27,21 +27,24 @@
       "startCooldown": "你没有可用于开始冷却的{token}。",
       "mint": "你没有可用于铸造USD8的{token}。",
       "redeem": "你没有可用于赎回USD8的{token}。",
-      "generic": "你没有可用于{action}的{token}。"
+      "generic": "你没有可用于{action}的{token}。",
+      "withdraw": "你没有可提取的{token}。"
     },
     "invalid": {
       "deposit": "请输入有效的{token}存入数量。",
       "startCooldown": "请输入有效的{token}数量以开始冷却。",
       "mint": "请输入有效的{token}数量以铸造USD8。",
       "redeem": "请输入有效的{token}数量以赎回USD8。",
-      "generic": "请输入有效的{token}数量以{action}。"
+      "generic": "请输入有效的{token}数量以{action}。",
+      "withdraw": "请输入有效的{token}提取数量。"
     },
     "zero": {
       "deposit": "请输入大于零的{token}存入数量。",
       "startCooldown": "请输入大于零的{token}数量以开始冷却。",
       "mint": "请输入大于零的{token}数量以铸造USD8。",
       "redeem": "请输入大于零的{token}数量以赎回USD8。",
-      "generic": "请输入大于零的{token}数量以{action}。"
+      "generic": "请输入大于零的{token}数量以{action}。",
+      "withdraw": "请输入大于零的{token}提取数量。"
     },
     "exceedsBalance": "{token}数量超过了你的可用余额。"
   },

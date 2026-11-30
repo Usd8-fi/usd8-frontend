@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} đang chờ rút",
       "inCooldownWithTiming": "{amount} {symbol} đang chờ rút — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "Nạp vào sUSD8",
+    "withdrawTitle": "Rút khỏi sUSD8",
+    "closeDeposit": "Đóng cửa sổ nạp vào sUSD8",
+    "closeWithdraw": "Đóng cửa sổ rút khỏi sUSD8",
+    "waitingForPrice": "Đang chờ giá share sUSD8."
   }
 }

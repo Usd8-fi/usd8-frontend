@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} در دوره‌ی انتظار",
       "inCooldownWithTiming": "{amount} {symbol} در دوره‌ی انتظار — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "واریز به sUSD8",
+    "withdrawTitle": "برداشت از sUSD8",
+    "closeDeposit": "بستن پنجره‌ی واریز به sUSD8",
+    "closeWithdraw": "بستن پنجره‌ی برداشت از sUSD8",
+    "waitingForPrice": "در انتظار قیمت سهم sUSD8."
   }
 }

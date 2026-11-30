@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol}がクールダウン中",
       "inCooldownWithTiming": "{amount} {symbol}がクールダウン中（{timing}）"
     }
+  },
+  "savings": {
+    "depositTitle": "sUSD8に預け入れ",
+    "withdrawTitle": "sUSD8から引き出し",
+    "closeDeposit": "sUSD8への預け入れ画面を閉じる",
+    "closeWithdraw": "sUSD8からの引き出し画面を閉じる",
+    "waitingForPrice": "sUSD8のシェア価格を待っています。"
   }
 }

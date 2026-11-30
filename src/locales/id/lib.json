@@ -34,21 +34,24 @@
       "startCooldown": "Anda tidak memiliki {token} untuk memulai masa tunggu.",
       "mint": "Anda tidak memiliki {token} untuk mint USD8.",
       "redeem": "Anda tidak memiliki {token} untuk menebus USD8.",
-      "generic": "Anda tidak memiliki {token} yang tersedia untuk {action}."
+      "generic": "Anda tidak memiliki {token} yang tersedia untuk {action}.",
+      "withdraw": "Anda tidak memiliki {token} yang bisa ditarik."
     },
     "invalid": {
       "deposit": "Masukkan jumlah {token} yang valid untuk disetor.",
       "startCooldown": "Masukkan jumlah {token} yang valid untuk memulai masa tunggu.",
       "mint": "Masukkan jumlah {token} yang valid untuk mint USD8.",
       "redeem": "Masukkan jumlah {token} yang valid untuk menebus USD8.",
-      "generic": "Masukkan jumlah {token} yang valid untuk {action}."
+      "generic": "Masukkan jumlah {token} yang valid untuk {action}.",
+      "withdraw": "Masukkan jumlah {token} yang valid untuk ditarik."
     },
     "zero": {
       "deposit": "Masukkan jumlah {token} lebih dari nol untuk disetor.",
       "startCooldown": "Masukkan jumlah {token} lebih dari nol untuk memulai masa tunggu.",
       "mint": "Masukkan jumlah {token} lebih dari nol untuk mint USD8.",
       "redeem": "Masukkan jumlah {token} lebih dari nol untuk menebus USD8.",
-      "generic": "Masukkan jumlah {token} lebih dari nol untuk {action}."
+      "generic": "Masukkan jumlah {token} lebih dari nol untuk {action}.",
+      "withdraw": "Masukkan jumlah {token} lebih dari nol untuk ditarik."
     },
     "exceedsBalance": "Jumlah {token} melebihi saldo Anda yang tersedia."
   },

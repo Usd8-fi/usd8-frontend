@@ -67,7 +67,12 @@ const MAINNET_CONTRACTS = Object.freeze({
   treasury: '0x0eae2d44dfeb2154f60cd702dc2c9c5abb090f05',
   // First Treasury block; bounds the reserve-history log scan.
   treasuryDeployBlock: 26211029,
-  savingsVault: null,
+  // sUSD8: Morpho Vault V2 over USD8, created by USD8SavingsBootstrap (usd8-core
+  // deployments/mainnet/52-deploy-susd8-plan.json, nonces 130-132) and registered by
+  // plan 53 (Registry.setSavingsVault + setScoredToken at 0.1 score per sUSD8 per day).
+  savingsVault: '0x79b1c5b1e024a4346d3c2f297e213118d26972f7',
+  // Block of the bootstrap run(); lower bound of the share-price APY window.
+  savingsVaultDeployBlock: 26513261,
   coverPools: Object.freeze([
     Object.freeze({
       id: 'wsteth',

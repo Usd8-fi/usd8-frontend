@@ -4,7 +4,8 @@ import { zeroAddress } from './lib/viemLite.js';
 import USD8Landing from './components/USD8Landing.jsx';
 import { fetchLandingChainData, fetchLandingAnalytics } from './lib/chainData.js';
 import { cachedData } from './lib/dataCache.js';
-import { fetchMorphoVault } from './lib/morphoApi.js';
+import { fetchSavingsVault } from './lib/savingsVault.js';
+import { UNKNOWN_VALUE } from './lib/units.js';
 import { getProtocolNetwork, PROTOCOL_CHAIN_ID } from './lib/networkConfig.js';
 import { mergeSnapshot } from './lib/mergeSnapshot.js';
 import { readErrorMessage, resourceErrorMessage } from './lib/readErrorMessage.js';
@@ -15,7 +16,7 @@ export default function PublicApp({ onConnect, connecting = false, connectError 
   const { t } = useTranslation();
   const network = getProtocolNetwork(PROTOCOL_CHAIN_ID);
   const [data, setData] = useState({ pools: network.contracts.coverPools.map(pool => ({ ...pool, tvl: null, apy: null, capacityPercent: null })) });
-  const [vault, setVault] = useState({});
+  const [vault, setVault] = useState({ apy: UNKNOWN_VALUE });
   const [error, setError] = useState('');
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -40,9 +41,9 @@ export default function PublicApp({ onConnect, connecting = false, connectError 
       finally { loading = false; }
     };
     refresh();
-    cachedData(['morpho-vault'], ({ signal }) => fetchMorphoVault({ signal }), { signal: controller.signal, staleTime: 300_000 }).then(next => {
+    cachedData(['savings-vault', network.id], ({ signal }) => fetchSavingsVault({ chainId: network.id, signal }), { signal: controller.signal, staleTime: 300_000 }).then(next => {
       if (!controller.signal.aborted) setVault(next);
-    }).catch(() => {});
+    }).catch(() => { if (!controller.signal.aborted) setVault({ apy: null }); });
     const stopRefreshing = onForegroundRefresh(refresh);
     return () => { controller.abort(); stopRefreshing(); };
   }, [retry]);
@@ -53,5 +54,6 @@ export default function PublicApp({ onConnect, connecting = false, connectError 
     scoreMaturitySeconds={data.insurance?.scoreMaturitySeconds}
     scoreRatesPerTokenPerDay={data.scoreRatesPerTokenPerDay}
     scoreRatesLoading={!data.scoreRatesPerTokenPerDay && !error}
-    incident={data.incident} fileClaimUnavailableReason={CONNECT_WALLET_REASON} />;
+    incident={data.incident} fileClaimUnavailableReason={CONNECT_WALLET_REASON}
+    savingsAvailable={Boolean(network.contracts.savingsVault)} />;
 }

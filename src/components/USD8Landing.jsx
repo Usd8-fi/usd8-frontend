@@ -339,12 +339,11 @@ function simulatorPools(pools = []) {
   });
 }
 
-// The sUSD8 Morpho vault is not deployed or registered yet, so there is no
-// on-chain rate to read. Show the planned rate until it is; then pass
-// scoreRatesPerTokenPerDay?.savings again (and its loading flag).
+// Networks without an sUSD8 vault (savingsAvailable false) have no on-chain rate
+// to read, so the card shows the planned rate and a Coming Soon button there.
 const SUSD8_PLANNED_SCORE_RATE_PER_DAY = '0.1';
 
-function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, balances, balancesLoading, savingsVault, pools, poolLoading, incident, insuredTokenStates, scoreMaturitySeconds, scoreRatesPerTokenPerDay, scoreRatesLoading, onFileClaim, onPoolAction, onUsd8Action, fileClaimUnavailableReason }) {
+function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, balances, balancesLoading, savingsVault, pools, poolLoading, incident, insuredTokenStates, scoreMaturitySeconds, scoreRatesPerTokenPerDay, scoreRatesLoading, onFileClaim, onPoolAction, onUsd8Action, onSavingsAction, savingsAvailable = false, fileClaimUnavailableReason }) {
   // Docs link to /#cover-pools. The page renders after load, so the browser's own
   // jump to the anchor misses it: scroll once the section exists.
   const { t, tRich } = useTranslation();
@@ -418,8 +417,8 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
           scoreKey="sUsd8Score"
           scoreRateKey="sUsd8ScorePerSecond"
           scoreLoading={scoreLoading}
-          scoreRatePerDay={SUSD8_PLANNED_SCORE_RATE_PER_DAY}
-          scoreRateLoading={false}
+          scoreRatePerDay={savingsAvailable ? scoreRatesPerTokenPerDay?.savings : SUSD8_PLANNED_SCORE_RATE_PER_DAY}
+          scoreRateLoading={savingsAvailable ? scoreRatesLoading : false}
           scoreRateUnit="sUSD8"
           apy={savingsVault.apy}
           apyHelp={(
@@ -431,10 +430,20 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
             </>
           )}
         >
-          {/* Unlinked until the USD8 Morpho vault is deployed; then link MORPHO_VAULT_URL again. */}
-          <button type="button" className="landing-gold-button">
-            {t('landing.susd8.comingSoon')}
-          </button>
+          {savingsAvailable ? (
+            <>
+              <AvailabilityAction type="button" className="insurance-asset-action-fit" onClick={() => onSavingsAction?.('deposit')} unavailableReason={walletUnavailableReason}>
+                {t('landing.susd8.deposit')}
+              </AvailabilityAction>
+              <AvailabilityAction type="button" onClick={() => onSavingsAction?.('withdraw')} unavailableReason={walletUnavailableReason}>
+                {t('landing.susd8.withdraw')}
+              </AvailabilityAction>
+            </>
+          ) : (
+            <button type="button" className="landing-gold-button">
+              {t('landing.susd8.comingSoon')}
+            </button>
+          )}
         </AssetCard>
       </section>
 
@@ -705,6 +714,9 @@ export default function USD8Landing({
   fileClaimUnavailableReason = '',
   onPoolAction,
   onUsd8Action,
+  onSavingsAction,
+  // True when the protocol network has an sUSD8 vault (Deposit/Withdraw instead of Coming Soon).
+  savingsAvailable = false,
 }) {
   const { t } = useTranslation();
   return (
@@ -746,6 +758,8 @@ export default function USD8Landing({
         fileClaimUnavailableReason={fileClaimUnavailableReason}
         onPoolAction={onPoolAction}
         onUsd8Action={onUsd8Action}
+        onSavingsAction={onSavingsAction}
+        savingsAvailable={savingsAvailable}
       />
 
       <SiteFooter updatedAt={updatedAt} />

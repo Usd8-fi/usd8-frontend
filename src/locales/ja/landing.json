@@ -59,11 +59,13 @@
     "redeem": "償還"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8（Morpho）",
+    "title": "sUSD8 Savings USD8",
     "balance": "あなたの預け入れ（USD8）",
     "apyHelp": "USD8のトレジャリー利回りからUSD8で支払われます。USD8を裏付けるUSDCをDeFiで運用して利回りを得て、その一部をsUSD8ボールトに分配します。",
     "yieldTarget": "sUSD8ボールト",
-    "comingSoon": "近日公開"
+    "comingSoon": "近日公開",
+    "deposit": "預け入れ",
+    "withdraw": "引き出し"
   },
   "claims": {
     "title": "保険金の請求",

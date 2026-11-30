@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} in cooldown",
       "inCooldownWithTiming": "{amount} {symbol} in cooldown — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "Deposit to sUSD8",
+    "withdrawTitle": "Withdraw from sUSD8",
+    "closeDeposit": "Close deposit to sUSD8",
+    "closeWithdraw": "Close withdraw from sUSD8",
+    "waitingForPrice": "Waiting for the sUSD8 share price."
   }
 }

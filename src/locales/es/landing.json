@@ -59,11 +59,13 @@
     "redeem": "Canjear"
   },
   "susd8": {
-    "title": "sUSD8 Savings USD8 (Morpho)",
+    "title": "sUSD8 Savings USD8",
     "balance": "Tu depósito (USD8)",
     "apyHelp": "Se paga en USD8 con el rendimiento de la tesorería de USD8: el USDC que respalda USD8 genera rendimiento en DeFi y una parte va al vault de sUSD8.",
     "yieldTarget": "vault de sUSD8",
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "deposit": "Depositar",
+    "withdraw": "Retirar"
   },
   "claims": {
     "title": "Presentar reclamaciones de seguro",

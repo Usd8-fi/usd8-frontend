@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "Pembayaran melebihi sisa batas pembayaran pool. Muat ulang detail pembayaran sebelum mencoba lagi."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Setujui USD8 di dompet Anda.",
+    "confirmDeposit": "Konfirmasi setoran ke sUSD8 di dompet Anda.",
+    "confirmWithdraw": "Konfirmasi penarikan dari sUSD8 di dompet Anda.",
+    "balanceChanged": "Saldo {token} Anda berubah. Perbarui jumlahnya, lalu coba lagi.",
+    "priceFailed": "Harga share sUSD8 gagal dimuat. Buka ulang dialog untuk mencoba lagi."
   }
 }

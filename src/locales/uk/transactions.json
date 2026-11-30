@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} у періоді очікування",
       "inCooldownWithTiming": "{amount} {symbol} у періоді очікування — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "Депозит у sUSD8",
+    "withdrawTitle": "Виведення з sUSD8",
+    "closeDeposit": "Закрити депозит у sUSD8",
+    "closeWithdraw": "Закрити виведення з sUSD8",
+    "waitingForPrice": "Очікуємо ціну частки sUSD8."
   }
 }

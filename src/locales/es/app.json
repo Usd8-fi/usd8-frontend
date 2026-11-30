@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "La indemnización supera el límite de indemnización que le queda al pool. Actualiza los detalles de la indemnización antes de volver a intentarlo."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Aprueba USD8 en tu billetera.",
+    "confirmDeposit": "Confirma en tu billetera el depósito en sUSD8.",
+    "confirmWithdraw": "Confirma en tu billetera el retiro de sUSD8.",
+    "balanceChanged": "Tu saldo de {token} ha cambiado. Actualiza la cantidad e inténtalo de nuevo.",
+    "priceFailed": "No se pudo cargar el precio de la participación de sUSD8. Cierra y vuelve a abrir la ventana para reintentarlo."
   }
 }

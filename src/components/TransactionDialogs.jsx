@@ -12,7 +12,7 @@ import { cooldownProgressPercent, fetchExitRequestedAt } from '../lib/exitReques
 import { useLivePoolEarnings } from '../lib/livePoolEarnings.js';
 import { poolRedemptionQuote } from '../lib/poolWithdrawal.js';
 import { redemptionQuote } from '../lib/quote.js';
-import { groupDecimalString, UNKNOWN_VALUE } from '../lib/units.js';
+import { formatWad, groupDecimalString, UNKNOWN_VALUE, WAD, wadUnits } from '../lib/units.js';
 import { parseUnits } from '../lib/viemLite.js';
 
 function DialogCloseButton({ label, onClose }) {
@@ -82,6 +82,87 @@ export function Usd8ActionDialog({ quoteRate, mode, usdcBalance, usd8Balance, on
               warningResetKey={`${mode}:${amount}`}
             >
               {minting ? t('transactions.usd8.mint') : t('transactions.usd8.redeem')}
+            </AvailabilityAction>
+          </div>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+/// sUSD8 preview from the vault's share price (USD8 per sUSD8, 18 decimals):
+/// deposit converts USD8 to sUSD8, withdraw sUSD8 to USD8. Truncated, never rounded up.
+export function savingsQuote(mode, amount, sharePrice) {
+  if (typeof sharePrice !== 'bigint' || sharePrice <= 0n) return null;
+  const normalized = String(amount ?? '').trim();
+  if (!/^(?:\d+\.?\d*|\.\d+)$/.test(normalized) || (normalized.split('.')[1] || '').length > 18) return null;
+  const units = wadUnits(normalized);
+  const out = mode === 'deposit' ? units * WAD / sharePrice : units * sharePrice / WAD;
+  return formatWad(out, 6, { trim: true });
+}
+
+// sUSD8 deposit/withdraw. Closes only with the × button (an outside click must
+// not lose the amount being entered).
+export function SavingsActionDialog({ mode, sharePrice, usd8Balance, shareBalance, onInputChange, onClose, onSubmit, submitUnavailableReason = '' }) {
+  const { t } = useTranslation();
+  const depositing = mode === 'deposit';
+  const dialogTitle = depositing ? t('transactions.savings.depositTitle') : t('transactions.savings.withdrawTitle');
+  const closeLabel = depositing ? t('transactions.savings.closeDeposit') : t('transactions.savings.closeWithdraw');
+  const inputToken = depositing ? 'USD8' : 'sUSD8';
+  const outputToken = depositing ? 'sUSD8' : 'USD8';
+  const availableBalance = depositing ? usd8Balance : shareBalance;
+  const [amount, setAmount] = useState(() => defaultTokenAmount(availableBalance));
+  const quote = savingsQuote(mode, amount, sharePrice);
+  const amountUnavailableReason = submitUnavailableReason
+    || tokenAmountValidationReason(amount, availableBalance, inputToken, depositing ? 'deposit' : 'withdraw', 18)
+    || (quote === null ? t('transactions.savings.waitingForPrice') : '');
+  // No Escape close either: only the × button closes this dialog.
+  const dialogRef = useDialogFocus(() => {});
+
+  return (
+    <div className="usd8-dialog-backdrop">
+      <section className="usd8-dialog" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={dialogTitle}>
+        <DialogCloseButton label={closeLabel} onClose={onClose} />
+        <h2 className="usd8-dialog-title">{dialogTitle}</h2>
+
+        <form className="usd8-dialog-form" onSubmit={(event) => {
+          event.preventDefault();
+          if (!amountUnavailableReason) onSubmit(mode, amount);
+        }}>
+          <div className="usd8-dialog-flow">
+            <label className="usd8-dialog-amount">
+              <span>{inputToken}</span>
+              <input
+                aria-label={t('transactions.usd8.amountInput', { token: inputToken })}
+                inputMode="decimal"
+                min="0"
+                step="any"
+                type="text"
+                value={amount}
+                onChange={(event) => {
+                  setAmount(decimalInputValue(event.target.value));
+                  onInputChange?.();
+                }}
+              />
+              <small>{t('transactions.available', { amount: displayAvailableBalance(availableBalance) })}</small>
+            </label>
+
+            <span className="usd8-dialog-arrow" aria-hidden="true">→</span>
+
+            <div className="usd8-dialog-output">
+              <span>{outputToken}</span>
+              <output aria-label={t('transactions.usd8.output', { token: outputToken })}>{quote ?? UNKNOWN_VALUE}</output>
+            </div>
+          </div>
+
+          <div className="usd8-dialog-submit-row">
+            <AvailabilityAction
+              className="usd8-dialog-submit"
+              type="submit"
+              unavailableReason={amountUnavailableReason}
+              warningResetKey={`${mode}:${amount}`}
+            >
+              {depositing ? t('landing.susd8.deposit') : t('landing.susd8.withdraw')}
             </AvailabilityAction>
           </div>
         </form>

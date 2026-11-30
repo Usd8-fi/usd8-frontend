@@ -12,11 +12,11 @@ import { transactionClientFor } from './lib/transactionClient.js';
 import { mergeSnapshot } from './lib/mergeSnapshot.js';
 import { readErrorMessage, resourceErrorMessage } from './lib/readErrorMessage.js';
 import { cachedData } from './lib/dataCache.js';
-import { poolWriteAbi, treasuryWriteAbi, claimWriteAbi } from './lib/writeAbis.js';
+import { poolWriteAbi, savingsWriteAbi, treasuryWriteAbi, claimWriteAbi } from './lib/writeAbis.js';
 import { erc1155Abi, erc20Abi, registryBoosterAbi } from './lib/abis.js';
 import { formatUsdWad, formatWad, groupDecimalString, percentOfWad, UNKNOWN_VALUE } from './lib/units.js';
 import { poolHasEarnings } from './lib/livePoolEarnings.js';
-import { fetchMorphoVault } from './lib/morphoApi.js';
+import { fetchSavingsVault } from './lib/savingsVault.js';
 import { getNetwork, getProtocolNetwork, PROTOCOL_CHAIN_ID } from './lib/networkConfig.js';
 import { onForegroundRefresh } from './lib/foregroundRefresh.js';
 import { claimApiConfigured, matchesSettlementContext } from './lib/claimContext.js';
@@ -37,7 +37,7 @@ import {
   liveAvailableScore,
 } from './lib/scoreRules.js';
 import { matchesSettlementTopology, normalizedAddressOrder, settlementPayoutDetails } from './lib/settlement.js';
-import { PoolActionDialog, Usd8ActionDialog } from './components/TransactionDialogs.jsx';
+import { PoolActionDialog, SavingsActionDialog, Usd8ActionDialog } from './components/TransactionDialogs.jsx';
 import { walletConnectorConfigured } from './lib/walletConnector.js';
 import { reportError } from './lib/errorReporting.js';
 import TermsAcceptanceDialog from './components/TermsAcceptanceDialog.jsx';
@@ -136,6 +136,8 @@ export default function App({ autoConnect = false }) {
   const [savingsVault, setSavingsVault] = useState(EMPTY_SAVINGS_VAULT);
   const [usd8Action, setUsd8Action] = useState(null);
   const [poolAction, setPoolAction] = useState(null);
+  const [savingsAction, setSavingsAction] = useState(null);
+  const [savingsSharePrice, setSavingsSharePrice] = useState(null);
   const [poolActionId, setPoolActionId] = useState('');
   const [claimSelection, setClaimToken] = useState(null);
   const claimToken = claimSelection?.walletScopeKey === walletScopeKey
@@ -150,6 +152,7 @@ export default function App({ autoConnect = false }) {
   const inCurrentWalletScope = () => walletScopeRef.current === walletScopeKey;
   const [usd8Status, usd8StatusLine] = useActionStatus(inCurrentWalletScope);
   const [poolStatus, poolStatusLine] = useActionStatus(inCurrentWalletScope);
+  const [savingsStatus, savingsStatusLine] = useActionStatus(inCurrentWalletScope);
   // Claim flows check wallet scope and abort state themselves at each step.
   const [claimStatus, claimStatusLine] = useActionStatus();
   const claimContextKey = [
@@ -188,14 +191,18 @@ export default function App({ autoConnect = false }) {
     usd8StatusLine.clear();
     setPoolAction(null);
     poolStatusLine.clear();
+    setSavingsAction(null);
+    setSavingsSharePrice(null);
+    savingsStatusLine.clear();
   }, [walletScopeKey]);
 
   useEffect(() => {
     const controller = new AbortController();
-    cachedData(['morpho-vault'], ({ signal }) => fetchMorphoVault({ signal }), { signal: controller.signal, staleTime: 300_000 })
+    cachedData(['savings-vault', PROTOCOL_CHAIN_ID], ({ signal }) => fetchSavingsVault({ signal }), { signal: controller.signal, staleTime: 300_000 })
       .then(setSavingsVault)
       .catch((error) => {
-        if (error.name !== 'AbortError') setSavingsVault(EMPTY_SAVINGS_VAULT);
+        // Fail closed: a static dash, never a spinner that never ends.
+        if (error.name !== 'AbortError') setSavingsVault({ balance: UNKNOWN_VALUE, apy: null });
       });
     return () => controller.abort();
   }, []);
@@ -529,8 +536,9 @@ export default function App({ autoConnect = false }) {
       setTransaction({ phase: 'confirmed', hash, chainId: network.id });
       if (!['approve', 'setApprovalForAll'].includes(request.functionName)) {
         const pool = network.contracts.coverPools.find(pool => pool.address.toLowerCase() === request.address.toLowerCase());
+        const savingsWrite = network.contracts.savingsVault?.toLowerCase() === request.address.toLowerCase();
         const resources = pool ? ['account-balances', `account-pool:${pool.id}`, `pool:${pool.id}`, 'head']
-          : ['mintUSD8', 'redeemUSD8'].includes(request.functionName) ? ['account-balances'] : undefined;
+          : savingsWrite || ['mintUSD8', 'redeemUSD8'].includes(request.functionName) ? ['account-balances'] : undefined;
         try { await refreshChainData(expectedWalletScope, { resources, minBlock: receipt.blockNumber }); }
         catch { if (walletScopeRef.current === expectedWalletScope) setTransaction({ phase: 'confirmed', hash, chainId: network.id, refreshError: true }); }
       }
@@ -1083,6 +1091,60 @@ export default function App({ autoConnect = false }) {
     }
   }
 
+  // sUSD8 deposit (USD8 in) and withdraw (sUSD8 shares redeemed for USD8, instant).
+  async function openSavingsAction(action) {
+    if (!connected || !protocolNetwork?.contracts.savingsVault) return;
+    savingsStatusLine.clear();
+    setSavingsAction(action);
+    setSavingsSharePrice(null);
+    try {
+      const price = await transactionClientFor(protocolNetwork.id).readContract({
+        address: protocolNetwork.contracts.savingsVault, abi: savingsWriteAbi, functionName: 'convertToAssets', args: [10n ** 18n],
+      });
+      if (walletScopeRef.current === walletScopeKey) setSavingsSharePrice(price);
+    } catch { savingsStatusLine.show(t('app.savings.priceFailed')); }
+  }
+
+  async function submitSavingsAction(action, raw) {
+    try {
+      savingsStatusLine.clear();
+      const network = requireProtocolNetwork();
+      const vault = network.contracts.savingsVault;
+      if (!vault) throw new Error(t('app.transaction.failed'));
+      const client = transactionClientFor(network.id);
+      const expectedWalletScope = walletScopeKey;
+      const amount = parseTokenAmount(raw, 18);
+      if (amount <= 0n) throw new Error(action === 'withdraw' ? t('app.pool.sharePositive') : t('app.pool.depositPositive'));
+      if (action === 'withdraw') {
+        const shares = await client.readContract({ address: vault, abi: erc20Abi, functionName: 'balanceOf', args: [address] });
+        assertCurrentWalletScope(expectedWalletScope);
+        if (amount > shares) throw new Error(t('app.savings.balanceChanged', { token: 'sUSD8' }));
+        await submitTransaction({
+          address: vault, abi: savingsWriteAbi, functionName: 'redeem', args: [amount, address, address],
+        }, waitingText('app.savings.confirmWithdraw'), savingsStatusLine.show);
+        savingsStatusLine.show(t('app.pool.withdrawalCompleted', { network: network.name }));
+        return;
+      }
+      const balance = await client.readContract({ address: network.contracts.usd8, abi: erc20Abi, functionName: 'balanceOf', args: [address] });
+      assertCurrentWalletScope(expectedWalletScope);
+      if (amount > balance) throw new Error(t('app.savings.balanceChanged', { token: 'USD8' }));
+      const allowance = await client.readContract({ address: network.contracts.usd8, abi: erc20Abi, functionName: 'allowance', args: [address, vault] });
+      assertCurrentWalletScope(expectedWalletScope);
+      if (allowance < amount) {
+        await submitTransaction({
+          address: network.contracts.usd8, abi: erc20Abi, functionName: 'approve', args: [vault, amount],
+        }, waitingText('app.savings.approveUsd8'), savingsStatusLine.show);
+      }
+      await submitTransaction({
+        address: vault, abi: savingsWriteAbi, functionName: 'deposit', args: [amount, address],
+      }, waitingText('app.savings.confirmDeposit'), savingsStatusLine.show);
+      savingsStatusLine.show(t('app.pool.depositConfirmed', { network: network.name }));
+    } catch (error) {
+      reportError(error, 'savings-action', { action });
+      savingsStatusLine.fail(error?.shortMessage || error?.message || t('app.transaction.failed'));
+    }
+  }
+
   async function openUsd8Action(action) {
     if (!connected || !protocolNetwork) return;
     usd8StatusLine.clear();
@@ -1306,7 +1368,7 @@ export default function App({ autoConnect = false }) {
     insuredTokenStates[row.id]?.enabled || row.id === actionableIncident?.tokenId
   ));
 
-  const statusMessage = claimStatus.message || usd8Status.message || poolStatus.message;
+  const statusMessage = claimStatus.message || usd8Status.message || poolStatus.message || savingsStatus.message;
 
   return (
     <WalletNoticeProvider key={walletScopeKey} wallet={{ connected, connecting, onConnect: connect, connectUnavailableReason: !walletConnectorConfigured ? t('app.wallet.connectUnavailable') : '' }}>
@@ -1324,7 +1386,7 @@ export default function App({ autoConnect = false }) {
         message={transaction?.refreshError ? t('app.transaction.confirmedRefreshFailed', { status: statusMessage || t('app.transaction.confirmed') }) : statusMessage || (transaction ? (transaction.phase === 'confirmed' ? t('app.transaction.confirmed') : transaction.message) : '')}
         actionLabel={transaction?.refreshError ? t('app.transaction.retryRefresh') : undefined}
         onAction={() => refreshChainData().then(() => setTransaction(previous => previous ? ({ ...previous, refreshError: false }) : previous)).catch(() => {})}
-        tone={transaction?.refreshError || claimStatus.failed || usd8Status.failed || poolStatus.failed || transaction?.phase === 'failed' ? 'error' : 'status'}
+        tone={transaction?.refreshError || claimStatus.failed || usd8Status.failed || poolStatus.failed || savingsStatus.failed || transaction?.phase === 'failed' ? 'error' : 'status'}
         label={claimStatus.message ? t('app.claim.statusLabel') : t('app.transaction.statusLabel')}
         busy={operationBusy && transaction?.phase !== 'confirmed' && transaction?.phase !== 'failed'}
         href={transaction?.hash ? `${getNetwork(transaction.chainId)?.chain.blockExplorers?.default.url || 'https://etherscan.io'}/tx/${transaction.hash}` : undefined}
@@ -1365,6 +1427,8 @@ export default function App({ autoConnect = false }) {
         fileClaimUnavailableReason={connected ? protocolUnavailableReason || (chainDataStatus === 'error' ? t('app.data.refreshUnavailable') : '') : CONNECT_WALLET_REASON}
         onPoolAction={openPoolAction}
         onUsd8Action={openUsd8Action}
+        onSavingsAction={openSavingsAction}
+        savingsAvailable={Boolean(getProtocolNetwork(PROTOCOL_CHAIN_ID)?.contracts.savingsVault)}
       />
       {connected && claimToken ? (
         <Suspense fallback={<div role="status">{t('app.claim.loadingDetails')}</div>}><FileClaimDialog
@@ -1424,6 +1488,21 @@ export default function App({ autoConnect = false }) {
           onCancelPayout={() => runOperation(() => finalizeCurrentClaim(false))}
           onSubmit={(...args) => runOperation(() => submitClaim(...args))}
         /></Suspense>
+      ) : null}
+      {connected && savingsAction ? (
+        <SavingsActionDialog
+          mode={savingsAction}
+          sharePrice={savingsSharePrice}
+          usd8Balance={chainData.balances.usd8}
+          shareBalance={chainData.balances.savings}
+          onInputChange={() => savingsStatusLine.clear()}
+          onClose={() => {
+            savingsStatusLine.clear();
+            setSavingsAction(null);
+          }}
+          onSubmit={(...args) => runOperation(() => submitSavingsAction(...args))}
+          submitUnavailableReason={protocolUnavailableReason || (operationBusy ? t('app.transaction.inProgress') : '') || dataUnavailableFor(['account-balances'])}
+        />
       ) : null}
       {connected && usd8Action ? (
         <Usd8ActionDialog

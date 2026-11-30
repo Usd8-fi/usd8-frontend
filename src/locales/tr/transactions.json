@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} bekleme süresinde",
       "inCooldownWithTiming": "{amount} {symbol} bekleme süresinde — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "sUSD8'e Yatır",
+    "withdrawTitle": "sUSD8'den Çek",
+    "closeDeposit": "sUSD8'e yatırma penceresini kapat",
+    "closeWithdraw": "sUSD8'den çekme penceresini kapat",
+    "waitingForPrice": "sUSD8 pay fiyatı bekleniyor."
   }
 }

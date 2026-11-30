@@ -59,11 +59,13 @@
     "redeem": "ไถ่ถอน"
   },
   "susd8": {
-    "title": "sUSD8 วอลต์ออมทรัพย์ USD8 (Morpho)",
+    "title": "sUSD8 วอลต์ออมทรัพย์ USD8",
     "balance": "ยอดฝากของคุณ (USD8)",
     "apyHelp": "จ่ายเป็น USD8 จากผลตอบแทนของคลัง USD8: USDC ที่หนุนหลัง USD8 สร้างผลตอบแทนใน DeFi และส่วนหนึ่งจะส่งต่อให้วอลต์ sUSD8",
     "yieldTarget": "วอลต์ sUSD8",
-    "comingSoon": "เร็วๆ นี้"
+    "comingSoon": "เร็วๆ นี้",
+    "deposit": "ฝาก",
+    "withdraw": "ถอน"
   },
   "claims": {
     "title": "ยื่นเคลมประกัน",

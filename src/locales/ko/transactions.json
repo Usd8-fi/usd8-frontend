@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} 쿨다운 중",
       "inCooldownWithTiming": "{amount} {symbol} 쿨다운 중 — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "sUSD8에 예치",
+    "withdrawTitle": "sUSD8에서 출금",
+    "closeDeposit": "sUSD8 예치 창 닫기",
+    "closeWithdraw": "sUSD8 출금 창 닫기",
+    "waitingForPrice": "sUSD8 지분 가격을 기다리는 중입니다."
   }
 }

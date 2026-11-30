@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "Khoản chi trả vượt quá hạn mức chi trả còn lại của pool. Hãy làm mới thông tin chi trả trước khi thử lại."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Hãy phê duyệt USD8 trong ví.",
+    "confirmDeposit": "Hãy xác nhận khoản nạp vào sUSD8 trong ví.",
+    "confirmWithdraw": "Hãy xác nhận khoản rút khỏi sUSD8 trong ví.",
+    "balanceChanged": "Số dư {token} của bạn đã thay đổi. Hãy cập nhật lại số lượng rồi thử lại.",
+    "priceFailed": "Không tải được giá share sUSD8. Hãy mở lại hộp thoại để thử lại."
   }
 }

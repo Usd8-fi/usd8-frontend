@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "赔付金额超过了承保池剩余的可赔付额度，请刷新赔付详情后重试。"
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "请在钱包中授权USD8。",
+    "confirmDeposit": "请在钱包中确认存入sUSD8。",
+    "confirmWithdraw": "请在钱包中确认从sUSD8提取。",
+    "balanceChanged": "你的{token}余额已变化，请刷新金额后重试。",
+    "priceFailed": "sUSD8份额价格加载失败，请关闭弹窗后重新打开以重试。"
   }
 }

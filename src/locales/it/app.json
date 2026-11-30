@@ -150,5 +150,12 @@
         "PayoutCapExceeded": "L’indennizzo supera il limite di indennizzo ancora disponibile nel pool. Aggiorna i dettagli dell’indennizzo prima di riprovare."
       }
     }
+  },
+  "savings": {
+    "approveUsd8": "Approva USD8 nel tuo wallet.",
+    "confirmDeposit": "Conferma nel tuo wallet il deposito in sUSD8.",
+    "confirmWithdraw": "Conferma nel tuo wallet il prelievo da sUSD8.",
+    "balanceChanged": "Il tuo saldo di {token} è cambiato. Aggiorna l’importo e riprova.",
+    "priceFailed": "Impossibile caricare il prezzo della quota sUSD8. Riapri la finestra per riprovare."
   }
 }

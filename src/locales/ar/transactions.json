@@ -49,5 +49,12 @@
       "inCooldown": "{amount} {symbol} في فترة الانتظار",
       "inCooldownWithTiming": "{amount} {symbol} في فترة الانتظار، {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "الإيداع في sUSD8",
+    "withdrawTitle": "السحب من sUSD8",
+    "closeDeposit": "إغلاق نافذة الإيداع في sUSD8",
+    "closeWithdraw": "إغلاق نافذة السحب من sUSD8",
+    "waitingForPrice": "في انتظار سعر حصة sUSD8."
   }
 }

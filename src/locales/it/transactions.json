@@ -49,5 +49,12 @@
       "inCooldown": "in periodo di attesa: {amount} {symbol}",
       "inCooldownWithTiming": "in periodo di attesa: {amount} {symbol} ({timing})"
     }
+  },
+  "savings": {
+    "depositTitle": "Deposita in sUSD8",
+    "withdrawTitle": "Preleva da sUSD8",
+    "closeDeposit": "Chiudi il deposito in sUSD8",
+    "closeWithdraw": "Chiudi il prelievo da sUSD8",
+    "waitingForPrice": "In attesa del prezzo della quota sUSD8."
   }
 }

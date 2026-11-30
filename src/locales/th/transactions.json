@@ -49,5 +49,12 @@
       "inCooldown": "อยู่ในคูลดาวน์ {amount} {symbol}",
       "inCooldownWithTiming": "อยู่ในคูลดาวน์ {amount} {symbol} — {timing}"
     }
+  },
+  "savings": {
+    "depositTitle": "ฝากเข้า sUSD8",
+    "withdrawTitle": "ถอนจาก sUSD8",
+    "closeDeposit": "ปิดหน้าฝากเข้า sUSD8",
+    "closeWithdraw": "ปิดหน้าถอนจาก sUSD8",
+    "waitingForPrice": "กำลังรอราคาแชร์ sUSD8"
   }
 }

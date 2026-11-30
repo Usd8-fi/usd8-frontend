@@ -38,21 +38,24 @@
       "startCooldown": "Bekleme süresini başlatmak için kullanılabilir {token} bakiyeniz yok.",
       "mint": "USD8 basmak için kullanılabilir {token} bakiyeniz yok.",
       "redeem": "USD8 itfası için kullanılabilir {token} bakiyeniz yok.",
-      "generic": "Bu işlem ({action}) için kullanılabilir {token} bakiyeniz yok."
+      "generic": "Bu işlem ({action}) için kullanılabilir {token} bakiyeniz yok.",
+      "withdraw": "Çekebileceğiniz {token} bakiyeniz yok."
     },
     "invalid": {
       "deposit": "Yatırmak için geçerli bir {token} tutarı girin.",
       "startCooldown": "Bekleme süresini başlatmak için geçerli bir {token} tutarı girin.",
       "mint": "USD8 basmak için geçerli bir {token} tutarı girin.",
       "redeem": "USD8 itfası için geçerli bir {token} tutarı girin.",
-      "generic": "Bu işlem ({action}) için geçerli bir {token} tutarı girin."
+      "generic": "Bu işlem ({action}) için geçerli bir {token} tutarı girin.",
+      "withdraw": "Çekmek için geçerli bir {token} tutarı girin."
     },
     "zero": {
       "deposit": "Yatırmak için sıfırdan büyük bir {token} tutarı girin.",
       "startCooldown": "Bekleme süresini başlatmak için sıfırdan büyük bir {token} tutarı girin.",
       "mint": "USD8 basmak için sıfırdan büyük bir {token} tutarı girin.",
       "redeem": "USD8 itfası için sıfırdan büyük bir {token} tutarı girin.",
-      "generic": "Bu işlem ({action}) için sıfırdan büyük bir {token} tutarı girin."
+      "generic": "Bu işlem ({action}) için sıfırdan büyük bir {token} tutarı girin.",
+      "withdraw": "Çekmek için sıfırdan büyük bir {token} tutarı girin."
     },
     "exceedsBalance": "{token} tutarı kullanılabilir bakiyenizi aşıyor."
   },

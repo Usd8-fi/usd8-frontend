@@ -34,21 +34,24 @@
       "startCooldown": "Kein {token} verfügbar, um die Wartezeit zu starten.",
       "mint": "Kein {token} verfügbar, um USD8 zu minten.",
       "redeem": "Kein {token} verfügbar, um USD8 einzulösen.",
-      "generic": "Kein {token} verfügbar für: {action}."
+      "generic": "Kein {token} verfügbar für: {action}.",
+      "withdraw": "Kein {token} zum Abheben verfügbar."
     },
     "invalid": {
       "deposit": "Geben Sie einen gültigen {token}-Betrag zum Einzahlen ein.",
       "startCooldown": "Geben Sie einen gültigen {token}-Betrag ein, um die Wartezeit zu starten.",
       "mint": "Geben Sie einen gültigen {token}-Betrag ein, um USD8 zu minten.",
       "redeem": "Geben Sie einen gültigen {token}-Betrag ein, um USD8 einzulösen.",
-      "generic": "Geben Sie einen gültigen {token}-Betrag ein für: {action}."
+      "generic": "Geben Sie einen gültigen {token}-Betrag ein für: {action}.",
+      "withdraw": "Geben Sie einen gültigen {token}-Betrag zum Abheben ein."
     },
     "zero": {
       "deposit": "Geben Sie zum Einzahlen einen {token}-Betrag größer als null ein.",
       "startCooldown": "Geben Sie einen {token}-Betrag größer als null ein, um die Wartezeit zu starten.",
       "mint": "Geben Sie einen {token}-Betrag größer als null ein, um USD8 zu minten.",
       "redeem": "Geben Sie einen {token}-Betrag größer als null ein, um USD8 einzulösen.",
-      "generic": "Geben Sie einen {token}-Betrag größer als null ein für: {action}."
+      "generic": "Geben Sie einen {token}-Betrag größer als null ein für: {action}.",
+      "withdraw": "Geben Sie zum Abheben einen {token}-Betrag größer als null ein."
     },
     "exceedsBalance": "Der {token}-Betrag übersteigt Ihr verfügbares Guthaben."
   },

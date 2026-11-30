@@ -49,5 +49,12 @@
       "inCooldown": "冷却中{amount} {symbol}",
       "inCooldownWithTiming": "冷却中{amount} {symbol}（{timing}）"
     }
+  },
+  "savings": {
+    "depositTitle": "存入sUSD8",
+    "withdrawTitle": "从sUSD8提取",
+    "closeDeposit": "关闭sUSD8存入窗口",
+    "closeWithdraw": "关闭sUSD8提取窗口",
+    "waitingForPrice": "正在等待sUSD8份额价格。"
   }
 }

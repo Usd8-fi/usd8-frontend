@@ -519,6 +519,11 @@ a:focus-visible {
   width: 72px;
 }
 
+/* sUSD8 Deposit: "Deposit" is wider than "Mint", so size to the label and keep the 19px side padding. */
+.insurance-asset-actions > .action-button-shell:first-child button.insurance-asset-action-fit {
+  width: auto;
+}
+
 .insurance-asset-actions > .action-button-shell:nth-child(2) button {
   width: 112px;
 }

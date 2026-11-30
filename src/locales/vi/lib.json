@@ -34,21 +34,24 @@
       "startCooldown": "Bạn không có {token} nào để bắt đầu chờ rút.",
       "mint": "Bạn không có {token} nào để đúc USD8.",
       "redeem": "Bạn không có {token} nào để quy đổi USD8.",
-      "generic": "Bạn không có {token} nào để {action}."
+      "generic": "Bạn không có {token} nào để {action}.",
+      "withdraw": "Bạn không có {token} nào để rút."
     },
     "invalid": {
       "deposit": "Hãy nhập số lượng {token} hợp lệ để nạp.",
       "startCooldown": "Hãy nhập số lượng {token} hợp lệ để bắt đầu chờ rút.",
       "mint": "Hãy nhập số lượng {token} hợp lệ để đúc USD8.",
       "redeem": "Hãy nhập số lượng {token} hợp lệ để quy đổi USD8.",
-      "generic": "Hãy nhập số lượng {token} hợp lệ để {action}."
+      "generic": "Hãy nhập số lượng {token} hợp lệ để {action}.",
+      "withdraw": "Hãy nhập số lượng {token} hợp lệ để rút."
     },
     "zero": {
       "deposit": "Hãy nhập số lượng {token} lớn hơn 0 để nạp.",
       "startCooldown": "Hãy nhập số lượng {token} lớn hơn 0 để bắt đầu chờ rút.",
       "mint": "Hãy nhập số lượng {token} lớn hơn 0 để đúc USD8.",
       "redeem": "Hãy nhập số lượng {token} lớn hơn 0 để quy đổi USD8.",
-      "generic": "Hãy nhập số lượng {token} lớn hơn 0 để {action}."
+      "generic": "Hãy nhập số lượng {token} lớn hơn 0 để {action}.",
+      "withdraw": "Hãy nhập số lượng {token} lớn hơn 0 để rút."
     },
     "exceedsBalance": "Số lượng {token} vượt quá số dư khả dụng của bạn."
   },

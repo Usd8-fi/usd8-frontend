@@ -34,21 +34,24 @@
       "startCooldown": "クールダウンを開始できる{token}がありません。",
       "mint": "USD8のミントに使える{token}がありません。",
       "redeem": "USD8の償還に使える{token}がありません。",
-      "generic": "{action}に使える{token}がありません。"
+      "generic": "{action}に使える{token}がありません。",
+      "withdraw": "引き出せる{token}がありません。"
     },
     "invalid": {
       "deposit": "預け入れる{token}の有効な数量を入力してください。",
       "startCooldown": "クールダウンを開始する{token}の有効な数量を入力してください。",
       "mint": "USD8をミントする{token}の有効な数量を入力してください。",
       "redeem": "USD8を償還する{token}の有効な数量を入力してください。",
-      "generic": "{action}する{token}の有効な数量を入力してください。"
+      "generic": "{action}する{token}の有効な数量を入力してください。",
+      "withdraw": "引き出す{token}の有効な数量を入力してください。"
     },
     "zero": {
       "deposit": "預け入れる{token}の数量は0より大きい値で入力してください。",
       "startCooldown": "クールダウンを開始する{token}の数量は0より大きい値で入力してください。",
       "mint": "USD8をミントする{token}の数量は0より大きい値で入力してください。",
       "redeem": "USD8を償還する{token}の数量は0より大きい値で入力してください。",
-      "generic": "{action}する{token}の数量は0より大きい値で入力してください。"
+      "generic": "{action}する{token}の数量は0より大きい値で入力してください。",
+      "withdraw": "引き出す{token}の数量は0より大きい値で入力してください。"
     },
     "exceedsBalance": "{token}の数量が利用可能な残高を超えています。"
   },

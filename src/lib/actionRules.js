@@ -53,6 +53,7 @@ const AMOUNT_ACTIONS = Object.freeze({
   'start cooldown': 'startCooldown',
   'mint USD8': 'mint',
   'redeem USD8': 'redeem',
+  withdraw: 'withdraw',
 });
 
 function amountReason(reason, token, action) {

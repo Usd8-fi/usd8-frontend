@@ -49,21 +49,24 @@
       "startCooldown": "Vous n’avez aucun {token} disponible pour lancer la période d’attente.",
       "mint": "Vous n’avez aucun {token} disponible pour émettre des USD8.",
       "redeem": "Vous n’avez aucun {token} disponible pour racheter des USD8.",
-      "generic": "Vous n’avez aucun {token} disponible pour cette action ({action})."
+      "generic": "Vous n’avez aucun {token} disponible pour cette action ({action}).",
+      "withdraw": "Vous n’avez aucun {token} disponible à retirer."
     },
     "invalid": {
       "deposit": "Saisissez un montant de {token} valide à déposer.",
       "startCooldown": "Saisissez un montant de {token} valide pour lancer la période d’attente.",
       "mint": "Saisissez un montant de {token} valide pour émettre des USD8.",
       "redeem": "Saisissez un montant de {token} valide pour racheter des USD8.",
-      "generic": "Saisissez un montant de {token} valide pour cette action ({action})."
+      "generic": "Saisissez un montant de {token} valide pour cette action ({action}).",
+      "withdraw": "Saisissez un montant de {token} valide à retirer."
     },
     "zero": {
       "deposit": "Pour déposer, saisissez un montant de {token} supérieur à zéro.",
       "startCooldown": "Pour lancer la période d’attente, saisissez un montant de {token} supérieur à zéro.",
       "mint": "Pour émettre des USD8, saisissez un montant de {token} supérieur à zéro.",
       "redeem": "Pour racheter des USD8, saisissez un montant de {token} supérieur à zéro.",
-      "generic": "Saisissez un montant de {token} supérieur à zéro pour cette action ({action})."
+      "generic": "Saisissez un montant de {token} supérieur à zéro pour cette action ({action}).",
+      "withdraw": "Pour retirer, saisissez un montant de {token} supérieur à zéro."
     },
     "exceedsBalance": "Le montant de {token} dépasse votre solde disponible."
   },

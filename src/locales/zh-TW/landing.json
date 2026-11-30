@@ -59,11 +59,13 @@
     "redeem": "贖回"
   },
   "susd8": {
-    "title": "sUSD8（USD8儲蓄版，Morpho）",
+    "title": "sUSD8（USD8儲蓄版）",
     "balance": "你的存款（USD8）",
     "apyHelp": "以USD8發放，來自USD8金庫收益：支撐USD8的USDC會投入DeFi賺取收益，其中一部分分配給sUSD8金庫。",
     "yieldTarget": "sUSD8金庫",
-    "comingSoon": "即將推出"
+    "comingSoon": "即將推出",
+    "deposit": "存入",
+    "withdraw": "提領"
   },
   "claims": {
     "title": "申請保險理賠",
