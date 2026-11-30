@@ -122,6 +122,8 @@
     "you": "You: {score} ({share})",
     "others_one": "{count} other claimer: {score} ({share})",
     "others_other": "{count} other claimers: {score} ({share})",
-    "none": "No other claimers yet"
+    "none": "No other claimers yet",
+    "youShare": "You ({share})",
+    "othersShare": "All other claimants ({share})"
   }
 }

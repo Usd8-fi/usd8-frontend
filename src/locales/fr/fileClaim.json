@@ -122,6 +122,8 @@
     "you": "Vous : {score} ({share})",
     "others_one": "{count} autre demandeur : {score} ({share})",
     "others_other": "{count} autres demandeurs : {score} ({share})",
-    "none": "Aucun autre demandeur pour l'instant"
+    "none": "Aucun autre demandeur pour l'instant",
+    "youShare": "Vous ({share})",
+    "othersShare": "Tous les autres demandeurs ({share})"
   }
 }

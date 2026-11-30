@@ -1442,6 +1442,9 @@ small a,
   display: flex;
   align-items: flex-start;
   gap: 12px;
+  color: #a8a8a8;
+  font-size: var(--font-small);
+  line-height: 1.4;
 }
 
 .claim-share-pie {
@@ -1451,11 +1454,16 @@ small a,
 .claim-share-empty { fill: #2a2a2a; }
 .claim-share-mine { fill: var(--gold); background: var(--gold); }
 .claim-share-other { fill: #6e6e6e; background: #6e6e6e; }
-.claim-share-pie path,
-.claim-share-pie circle:not(.claim-share-empty) {
-  stroke: #1a1a1a;
-  stroke-width: 1;
-  transition: d 160ms ease;
+.claim-share-slice {
+  fill: none;
+  transition: stroke-dasharray 180ms ease-out, stroke-dashoffset 180ms ease-out;
+}
+
+.claim-share-slice.claim-share-mine { fill: none; stroke: var(--gold); }
+.claim-share-slice.claim-share-other { fill: none; stroke: #6e6e6e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .claim-share-slice { transition: none; }
 }
 
 .claim-share-legend,

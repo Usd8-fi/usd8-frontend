@@ -122,6 +122,8 @@
     "you": "أنت: {score} ({share})",
     "others_one": "{count} مطالب آخر: {score} ({share})",
     "others_other": "{count} مطالبين آخرين: {score} ({share})",
-    "none": "لا يوجد مطالبون آخرون بعد"
+    "none": "لا يوجد مطالبون آخرون بعد",
+    "youShare": "أنت ({share})",
+    "othersShare": "جميع المطالبين الآخرين ({share})"
   }
 }

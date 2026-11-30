@@ -122,6 +122,8 @@
     "you": "Sie: {score} ({share})",
     "others_one": "{count} weiterer Antragsteller: {score} ({share})",
     "others_other": "{count} weitere Antragsteller: {score} ({share})",
-    "none": "Noch keine weiteren Antragsteller"
+    "none": "Noch keine weiteren Antragsteller",
+    "youShare": "Sie ({share})",
+    "othersShare": "Alle anderen Antragsteller ({share})"
   }
 }

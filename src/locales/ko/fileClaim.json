@@ -122,6 +122,8 @@
     "you": "나: {score} ({share})",
     "others_one": "다른 청구자 {count}명: {score} ({share})",
     "others_other": "다른 청구자 {count}명: {score} ({share})",
-    "none": "아직 다른 청구자가 없습니다"
+    "none": "아직 다른 청구자가 없습니다",
+    "youShare": "나 ({share})",
+    "othersShare": "다른 모든 청구자 ({share})"
   }
 }

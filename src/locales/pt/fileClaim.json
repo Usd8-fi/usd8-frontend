@@ -122,6 +122,8 @@
     "you": "Você: {score} ({share})",
     "others_one": "{count} outro reivindicante: {score} ({share})",
     "others_other": "{count} outros reivindicantes: {score} ({share})",
-    "none": "Ainda não há outros reivindicantes"
+    "none": "Ainda não há outros reivindicantes",
+    "youShare": "Você ({share})",
+    "othersShare": "Todos os outros reivindicantes ({share})"
   }
 }

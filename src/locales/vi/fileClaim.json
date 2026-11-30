@@ -122,6 +122,8 @@
     "you": "Bạn: {score} ({share})",
     "others_one": "{count} người yêu cầu khác: {score} ({share})",
     "others_other": "{count} người yêu cầu khác: {score} ({share})",
-    "none": "Chưa có người yêu cầu khác"
+    "none": "Chưa có người yêu cầu khác",
+    "youShare": "Bạn ({share})",
+    "othersShare": "Tất cả người yêu cầu khác ({share})"
   }
 }

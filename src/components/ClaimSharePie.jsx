@@ -2,19 +2,15 @@ import { useTranslation } from '../lib/i18n.js';
 import { formatWad, groupDecimalString } from '../lib/units.js';
 
 const SIZE = 64;
-const R = 30;
 const C = SIZE / 2;
-
-function point(fraction) {
-  const angle = 2 * Math.PI * fraction - Math.PI / 2;
-  return `${(C + R * Math.cos(angle)).toFixed(3)} ${(C + R * Math.sin(angle)).toFixed(3)}`;
-}
-
-function slicePath(start, end) {
-  if (end - start >= 0.9999) return null;
-  const large = end - start > 0.5 ? 1 : 0;
-  return `M ${C} ${C} L ${point(start)} A ${R} ${R} 0 ${large} 1 ${point(end)} Z`;
-}
+// Each slice is a stroke on a circle of radius R with width 2R, so it fills the
+// disc out to 2R. Its length and offset are plain numbers, which the browser
+// animates smoothly; animating an arc path's `d` instead makes the pie wobble
+// (endpoints move along chords, and the large-arc flag flips at 50%).
+const R = 15;
+const LENGTH = 2 * Math.PI * R;
+// Dark gap between neighbouring slices, in stroke length.
+const GAP = 1;
 
 function percent(part, total) {
   if (total === 0n) return '0%';
@@ -26,43 +22,58 @@ function scoreText(units) {
   return groupDecimalString(formatWad(units, 2, { trim: true }));
 }
 
-/// Score shares of an incident's claim: the user's booster-adjusted score (gold)
+/// Score shares of an incident's claim (`sharesOnly` prints just percentages, for
+/// the simulator where the split is a typed weight, not real claimers): the user's booster-adjusted score (gold)
 /// against each existing claimer's (grey). Payouts split by these shares, so the
 /// chart moves as the user changes score or boosters.
-export default function ClaimSharePie({ mine, others = [] }) {
+export default function ClaimSharePie({ mine, others = [], label, sharesOnly = false }) {
   const { t } = useTranslation();
   const othersTotal = others.reduce((sum, value) => sum + value, 0n);
   const total = mine + othersTotal;
+  // Keep every slice mounted (even at 0) so a change animates instead of popping.
+  const values = [mine, ...others];
+  const visible = values.filter((value) => value > 0n).length;
   const slices = [];
   let cursor = 0;
-  if (total > 0n) {
-    for (const [index, value] of [mine, ...others].entries()) {
-      if (value <= 0n) continue;
-      const span = Number((value * 1_000_000n) / total) / 1_000_000;
-      slices.push({ key: index, mine: index === 0, start: cursor, end: cursor + span });
-      cursor += span;
-    }
+  for (const [index, value] of values.entries()) {
+    const span = total > 0n && value > 0n ? Number((value * 1_000_000n) / total) / 1_000_000 : 0;
+    const length = Math.max(0, span * LENGTH - (visible > 1 ? GAP : 0));
+    slices.push({ key: index, mine: index === 0, length, offset: cursor * LENGTH });
+    cursor += span;
   }
   return (
     <div className="claim-share">
       <svg className="claim-share-pie" viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} aria-hidden="true" focusable="false">
-        <circle className="claim-share-empty" cx={C} cy={C} r={R} />
-        {slices.map((slice) => {
-          const d = slicePath(slice.start, slice.end);
-          const className = slice.mine ? 'claim-share-mine' : 'claim-share-other';
-          return d
-            ? <path key={slice.key} className={className} d={d} />
-            : <circle key={slice.key} className={className} cx={C} cy={C} r={R} />;
-        })}
+        {total > 0n ? null : <circle className="claim-share-empty" cx={C} cy={C} r={2 * R} />}
+        {slices.map((slice) => (
+          <circle
+            key={slice.key}
+            className={`claim-share-slice ${slice.mine ? 'claim-share-mine' : 'claim-share-other'}`}
+            cx={C}
+            cy={C}
+            r={R}
+            strokeWidth={2 * R}
+            strokeDasharray={`${slice.length.toFixed(3)} ${LENGTH.toFixed(3)}`}
+            strokeDashoffset={(-slice.offset).toFixed(3)}
+            transform={`rotate(-90 ${C} ${C})`}
+          />
+        ))}
       </svg>
       <div className="claim-share-legend">
-        <span className="claim-share-label">{t('fileClaim.share.label')}</span>
-        <span><i className="claim-share-swatch claim-share-mine" />{t('fileClaim.share.you', { score: scoreText(mine), share: percent(mine, total) })}</span>
+        {label === null ? null : <span className="claim-share-label">{label ?? t('fileClaim.share.label')}</span>}
+        <span>
+          <i className="claim-share-swatch claim-share-mine" />
+          {sharesOnly
+            ? t('fileClaim.share.youShare', { share: percent(mine, total) })
+            : t('fileClaim.share.you', { score: scoreText(mine), share: percent(mine, total) })}
+        </span>
         <span>
           <i className="claim-share-swatch claim-share-other" />
-          {others.length
-            ? t(`fileClaim.share.others_${others.length === 1 ? 'one' : 'other'}`, { count: others.length, score: scoreText(othersTotal), share: percent(othersTotal, total) })
-            : t('fileClaim.share.none')}
+          {sharesOnly
+            ? t('fileClaim.share.othersShare', { share: percent(othersTotal, total) })
+            : others.length
+              ? t(`fileClaim.share.others_${others.length === 1 ? 'one' : 'other'}`, { count: others.length, score: scoreText(othersTotal), share: percent(othersTotal, total) })
+              : t('fileClaim.share.none')}
         </span>
       </div>
     </div>

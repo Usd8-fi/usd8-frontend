@@ -122,6 +122,8 @@
     "you": "你：{score}（{share}）",
     "others_one": "其他 {count} 位理賠人：{score}（{share}）",
     "others_other": "其他 {count} 位理賠人：{score}（{share}）",
-    "none": "暫無其他理賠人"
+    "none": "暫無其他理賠人",
+    "youShare": "你（{share}）",
+    "othersShare": "其他所有理賠人（{share}）"
   }
 }

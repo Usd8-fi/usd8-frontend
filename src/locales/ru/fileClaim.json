@@ -122,6 +122,8 @@
     "you": "Вы: {score} ({share})",
     "others_one": "Другие заявители ({count}): {score} ({share})",
     "others_other": "Другие заявители ({count}): {score} ({share})",
-    "none": "Других заявителей пока нет"
+    "none": "Других заявителей пока нет",
+    "youShare": "Вы ({share})",
+    "othersShare": "Все остальные заявители ({share})"
   }
 }

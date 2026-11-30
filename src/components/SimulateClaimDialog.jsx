@@ -5,6 +5,7 @@ import { simulateClaimPayout } from '../lib/claimSimulation.js';
 import { PROTOCOL_CHAIN_ID, getProtocolNetwork } from '../lib/networkConfig.js';
 import { formatUnits, parseUnits } from '../lib/viemLite.js';
 import InfoTooltip from './InfoTooltip.jsx';
+import ClaimSharePie from './ClaimSharePie.jsx';
 import { useDialogFocus } from './useDialogFocus.js';
 
 const DEFAULT_PAYOUT_BPS = 5000;
@@ -186,6 +187,12 @@ export default function SimulateClaimDialog({
               max={100}
               step={0.1}
               suffix="%"
+            />
+            <ClaimSharePie
+              label={null}
+              mine={toWad(String(weightPercent))}
+              others={[toWad('100') - toWad(String(weightPercent))]}
+              sharesOnly
             />
           </div>
 

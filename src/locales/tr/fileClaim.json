@@ -122,6 +122,8 @@
     "you": "Siz: {score} ({share})",
     "others_one": "{count} diğer talep sahibi: {score} ({share})",
     "others_other": "{count} diğer talep sahibi: {score} ({share})",
-    "none": "Henüz başka talep sahibi yok"
+    "none": "Henüz başka talep sahibi yok",
+    "youShare": "Siz ({share})",
+    "othersShare": "Diğer tüm talep sahipleri ({share})"
   }
 }

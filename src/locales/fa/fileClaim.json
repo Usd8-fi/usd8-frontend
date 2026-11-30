@@ -122,6 +122,8 @@
     "you": "شما: {score} ({share})",
     "others_one": "{count} مدعی دیگر: {score} ({share})",
     "others_other": "{count} مدعی دیگر: {score} ({share})",
-    "none": "هنوز مدعی دیگری وجود ندارد"
+    "none": "هنوز مدعی دیگری وجود ندارد",
+    "youShare": "شما ({share})",
+    "othersShare": "همه مدعیان دیگر ({share})"
   }
 }

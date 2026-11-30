@@ -122,6 +122,8 @@
     "you": "Anda: {score} ({share})",
     "others_one": "{count} pengklaim lain: {score} ({share})",
     "others_other": "{count} pengklaim lain: {score} ({share})",
-    "none": "Belum ada pengklaim lain"
+    "none": "Belum ada pengklaim lain",
+    "youShare": "Anda ({share})",
+    "othersShare": "Semua pengklaim lain ({share})"
   }
 }
