@@ -10,7 +10,7 @@
   "title": {
     "yourClaimStatus": "Your Claim Status",
     "incidentStatus": "Incident Status",
-    "fileClaim": "File A Claim"
+    "fileClaim": "File a Claim"
   },
   "requirement": "{symbol} must lose more than 20% of its value against its underlying, measured between its TWAP price immediately before and after the drop. <link>Learn More</link>.",
   "noClaimInIncident": "You have no claim in this incident. Filing has closed, but settlement is permissionless — anyone can settle it.",
@@ -41,8 +41,8 @@
     "settlementOpenClaimant": "waiting for settlement",
     "settlementOpenAnyone": "waiting for settlement, anyone can settle.",
     "settlementExpired": "settlement window closed, please withdraw your escrow.",
-    "settlementPending": "settled, Window open for potential disputes",
-    "payoutOpen": "Payout window open, please finalised asap.",
+    "settlementPending": "settled, window open for potential disputes",
+    "payoutOpen": "Payout window open, please finalize ASAP.",
     "payoutExpired": "Payout window closed, please withdraw your escrow."
   },
   "statusLabel": {

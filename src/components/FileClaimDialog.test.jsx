@@ -75,7 +75,7 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    const title = screen.getByRole('heading', { name: 'File A Claim' });
+    const title = screen.getByRole('heading', { name: 'File a Claim' });
     expect(within(title).getByRole('img', { name: 'sGHO' })).toHaveAttribute('src', '/sgho.svg');
     expect(screen.queryByRole('combobox', { name: 'Insured token' })).not.toBeInTheDocument();
     expect(screen.getByText('sGHO Amount')).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    const title = screen.getByRole('heading', { name: 'File A Claim' });
+    const title = screen.getByRole('heading', { name: 'File a Claim' });
     const learnMore = screen.getByRole('link', { name: 'Learn More' });
     const requirement = learnMore.closest('.file-claim-requirement');
     expect(requirement).toHaveTextContent(
@@ -465,8 +465,8 @@ describe('FileClaimDialog', () => {
     ['claim-open', 1, `0x${'00'.repeat(32)}`, 'Status - waiting for others to join in the claim.'],
     ['settlement-open', -1, `0x${'00'.repeat(32)}`, 'Status - waiting for settlement'],
     ['settlement-expired', -2, `0x${'00'.repeat(32)}`, 'Status - settlement window closed, please withdraw your escrow.'],
-    ['settlement-pending', 1, `0x${'11'.repeat(32)}`, 'Status - settled, Window open for potential disputes'],
-    ['payout-open', -1, `0x${'11'.repeat(32)}`, 'Status - Payout window open, please finalised asap.'],
+    ['settlement-pending', 1, `0x${'11'.repeat(32)}`, 'Status - settled, window open for potential disputes'],
+    ['payout-open', -1, `0x${'11'.repeat(32)}`, 'Status - Payout window open, please finalize ASAP.'],
     ['payout-expired', -2, `0x${'11'.repeat(32)}`, 'Status - Payout window closed, please withdraw your escrow.'],
   ])('describes the %s lifecycle stage beside Status', (_state, deadlineOffset, root, expected) => {
     const phaseWindowMilliseconds = 3_600_000;
@@ -504,7 +504,7 @@ describe('FileClaimDialog', () => {
       onSubmit={vi.fn()}
     />);
 
-    expect(screen.getByRole('heading', { name: 'File A Claim' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'File a Claim' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Settle All Claims' })).not.toBeInTheDocument();
   });
 

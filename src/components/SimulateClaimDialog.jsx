@@ -90,7 +90,7 @@ export default function SimulateClaimDialog({
   pools = [],
 }) {
   const { t } = useTranslation();
-  const dialogRef = useDialogFocus(onClose);
+  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
   const [claimedValue, setClaimedValue] = useState('2000');
   const [weight, setWeight] = useState('85');
   const [tokenId, setTokenId] = useState(insuredTokens[0]?.id ?? '');
@@ -133,9 +133,7 @@ export default function SimulateClaimDialog({
   const claimedMax = Math.max(1_000, Math.ceil((claimantBudgetNumber * 1.2) / 100) * 100);
 
   return (
-    <div className="usd8-dialog-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <div className="usd8-dialog-backdrop">
       <section
         className="usd8-dialog claim-simulator-dialog"
         ref={dialogRef}

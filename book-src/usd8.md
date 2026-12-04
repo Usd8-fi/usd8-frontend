@@ -2,9 +2,9 @@
 
 <div class="docs-video" id="video-explainer"><video controls playsinline preload="metadata" poster="../assets/video/usd8-explainer-poster.jpg" aria-label="USD8 explained in one minute"><source src="../assets/video/usd8-explainer.mp4" type="video/mp4"></video></div>
 
-USD8 is a stable coin backed 1:1 by USDC. 
+USD8 is a stablecoin backed 1:1 by USDC. 
 
-It is designed to correct the mis-aligned incentive design in current Defi landscape with 2 major functions - [Free Defi Insurance](./defi-insurance.md) and [White Hat Economy](./white-hat-economy.md), you can read more about our [philosophical roots](./philosophy.md)
+It is designed to correct the misaligned incentive design in the current DeFi landscape with 2 major functions - [Free DeFi Insurance](./defi-insurance.md) and [White Hat Economy](./white-hat-economy.md). You can read more about our [philosophical roots](./philosophy.md)
 
 
 ## Why USD8
@@ -19,18 +19,18 @@ It is designed to correct the mis-aligned incentive design in current Defi lands
 
 ## How to use USD8
 
-Low risk defi users - hold or yield with USD8 to get free defi insurance for a range of Defi tokens and positions, including USD8 itself.   
+Low risk DeFi users - hold or yield with USD8 to get free DeFi insurance for a range of DeFi tokens and positions, including USD8 itself.   
 
-High apy seekers with high risk appetite - deposit into USD8's Cover Pools for high APY while backing the Defi insurance.
+High APY seekers with high risk appetite - deposit into USD8's Cover Pools for high APY while backing the DeFi insurance.
 
 ## Onchain + Open-sourced
-USD8 system has onchain and offchain two parts, all codes open-sourced. Onchain part follows general Defi practice with sensitive settings through a time lock. Offchain part uses a TEE with open-sourced algorithms for computation and results are verifiable by anyone. 
+The USD8 system has two parts, onchain and offchain, with all code open-sourced. Onchain part follows general DeFi practice with sensitive settings through a time lock. Offchain part uses a TEE with open-sourced algorithms for computation and results are verifiable by anyone. 
 
-This Doc aims to explain USD8 in simple terms. For technical details and code implementation, visit our [Github repo](https://github.com/Usd8-fi/usd8-core).
+This doc aims to explain USD8 in simple terms. For technical details and code implementation, visit our [GitHub repo](https://github.com/Usd8-fi/usd8-core).
 
 ## Contact
 You can reach us through the following channels
-- USD8 telegram [https://t.me/+e84i2oYk1ao1MTk1](https://t.me/+e84i2oYk1ao1MTk1)
+- USD8 Telegram [https://t.me/+e84i2oYk1ao1MTk1](https://t.me/+e84i2oYk1ao1MTk1)
 - X [@usd8\_fi](https://x.com/usd8_fi)
 - email info[at]usd8.fi
 

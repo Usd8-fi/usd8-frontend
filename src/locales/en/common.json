@@ -9,7 +9,7 @@
     "windowApy": "{window} APY"
   },
   "pools": {
-    "wsteth": "wstEth Cover Pool",
+    "wsteth": "wstETH Cover Pool",
     "usd8": "USD8 Cover Pool",
     "msloss": "msLOSS Cover Pool"
   }

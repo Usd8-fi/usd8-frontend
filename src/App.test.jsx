@@ -182,11 +182,11 @@ describe('matchesSettlementTopology', () => {
 });
 
 // Each pool renders its own card, so pool-scoped queries must name the card.
-const poolCard = (name = 'wstEth Cover Pool') => within(screen.getByRole('region', { name }));
+const poolCard = (name = 'wstETH Cover Pool') => within(screen.getByRole('region', { name }));
 
 const coverPoolFixture = (overrides = {}) => ({
   id: 'wsteth',
-  name: 'wstEth Cover Pool',
+  name: 'wstETH Cover Pool',
   address: '0x4bf47e25e8b42579c5cbaf84edaefb1a0f30c1b8',
   asset: '0x0539fcd774c5351da3c1d8efd64d4511f46662df',
   assetSymbol: 'wstETH',
@@ -924,12 +924,12 @@ describe('App', () => {
       .mockReturnValue(unexpectedSettlement.promise);
     const { rerender } = render(<App />);
 
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss/ }));
     await waitFor(() => expect(mocks.prepareSettlement).toHaveBeenCalledTimes(1));
 
     mocks.account.address = secondAccount;
     rerender(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss/ }));
     await waitFor(() => expect(mocks.prepareSettlement).toHaveBeenCalledTimes(2));
 
     await act(async () => secondSettlement.resolve({
@@ -1042,7 +1042,7 @@ describe('App', () => {
     mocks.writeContractAsync.mockImplementation(() => new Promise(() => {}));
     render(<App />);
 
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss/ }));
     const dialog = screen.getByRole('dialog', { name: 'Claim Status for msLOSS' });
     await waitFor(() => expect(within(dialog).getByText(`10 base units of ${payoutAsset}`)).toBeInTheDocument());
     fireEvent.click(within(dialog).getByRole('button', { name: 'Accept Payout' }));
@@ -1080,7 +1080,7 @@ describe('App', () => {
     mocks.prepareSettlement.mockResolvedValue({ root, poolAddrs: [payoutPool], poolOrder: [payoutAsset], rows: [row] });
     mocks.writeContractAsync.mockImplementation(() => new Promise(() => {}));
     render(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss/ }));
     const dialog = await screen.findByRole('dialog', { name: 'Claim Status for msLOSS' });
     if (eligibleBoosters <= 10n) {
       const expectedTakenIntoAccount = score > 0n ? eligibleBoosters : 0n;
@@ -1133,7 +1133,7 @@ describe('App', () => {
     });
     mocks.estimateContractGas.mockRejectedValueOnce({ shortMessage: 'Execution reverted.', cause: error });
     render(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.*for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.*for test-msloss/ }));
     const dialog = await screen.findByRole('dialog', { name: 'Claim Status for msLOSS' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Return Tokens' }));
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(message);
@@ -1175,7 +1175,7 @@ describe('App', () => {
       ],
     });
     render(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss$/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss$/ }));
     const dialog = await screen.findByRole('dialog', { name: 'Claim Status for msLOSS' });
     await within(dialog).findByText(`10 base units of ${payoutAsset}`);
     expect(within(dialog).getByText(
@@ -1234,7 +1234,7 @@ describe('App', () => {
     });
     render(<App />);
 
-    fireEvent.click(await screen.findByRole('button', { name: /Finalise Payout.* for test-msloss/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Finalize Payout.* for test-msloss/ }));
     const dialog = screen.getByRole('dialog', { name: 'Claim Status for msLOSS' });
     await waitFor(() => expect(within(dialog).getByText(`10 base units of ${payoutAsset}`)).toBeInTheDocument());
     fireEvent.click(within(dialog).getByRole('button', { name: 'Accept Payout' }));
@@ -1960,7 +1960,7 @@ describe('App', () => {
     expect(within(dialog).queryByRole('button', { name: /Use full wstETH balance/ })).not.toBeInTheDocument();
     expect(within(dialog).getByText(/3.25 available/)).toBeInTheDocument();
 
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Close deposit to wstEth Cover Pool' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close deposit to wstETH Cover Pool' }));
     fireEvent.click(poolCard().getByRole('button', { name: 'Withdraw' }));
     dialog = screen.getByRole('dialog', { name: 'Withdraw' });
     expect(within(dialog).getByLabelText('USD8-cp-wstETH amount')).toBeInTheDocument();
@@ -1979,7 +1979,7 @@ describe('App', () => {
       './docs/cover-pools.html',
     );
 
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Close withdraw from wstEth Cover Pool' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close withdraw from wstETH Cover Pool' }));
     fireEvent.click(poolCard().getByRole('button', { name: 'Withdraw Earnings' }));
     dialog = screen.getByRole('dialog', { name: 'Withdraw Earnings' });
     expect(within(dialog).getByText('7.50 USD8 available to withdraw')).toBeInTheDocument();
@@ -2198,7 +2198,7 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
-    fireEvent.click(poolCard('wstEth Cover Pool').getByRole('button', { name: 'Deposit' }));
+    fireEvent.click(poolCard('wstETH Cover Pool').getByRole('button', { name: 'Deposit' }));
     const dialog = screen.getByRole('dialog', { name: 'Deposit' });
     fireEvent.change(within(dialog).getByLabelText('wstETH amount'), { target: { value: '1.5' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Deposit' }));
@@ -2238,7 +2238,7 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
-    fireEvent.click(poolCard('wstEth Cover Pool').getByRole('button', { name: 'Withdraw' }));
+    fireEvent.click(poolCard('wstETH Cover Pool').getByRole('button', { name: 'Withdraw' }));
     const dialog = screen.getByRole('dialog', { name: 'Withdraw' });
     fireEvent.change(within(dialog).getByLabelText('USD8-cp-wstETH amount'), { target: { value: '2.1' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Start Cooldown' }));
@@ -2263,7 +2263,7 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
-    fireEvent.click(poolCard('wstEth Cover Pool').getByRole('button', { name: 'Withdraw' }));
+    fireEvent.click(poolCard('wstETH Cover Pool').getByRole('button', { name: 'Withdraw' }));
     const dialog = screen.getByRole('dialog', { name: 'Withdraw' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Withdraw' }));
 
@@ -2287,7 +2287,7 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
-    fireEvent.click(poolCard('wstEth Cover Pool').getByRole('button', { name: 'Withdraw Earnings' }));
+    fireEvent.click(poolCard('wstETH Cover Pool').getByRole('button', { name: 'Withdraw Earnings' }));
     const dialog = screen.getByRole('dialog', { name: 'Withdraw Earnings' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Withdraw Earnings' }));
 
@@ -2859,7 +2859,7 @@ describe('App', () => {
     const claim = screen.getByRole('button', { name: 'File claim for usd8' });
     fireEvent.click(claim);
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    expect(within(dialog).getByRole('heading', { name: 'File A Claim' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('heading', { name: 'File a Claim' })).toBeInTheDocument();
     expect(within(dialog).queryByRole('combobox', { name: 'Insured token' })).not.toBeInTheDocument();
     expect(within(dialog).getByLabelText('Insured USD8 amount')).toBeInTheDocument();
     expect(within(dialog).queryByRole('combobox', { name: 'Approximate incident age' })).not.toBeInTheDocument();
@@ -2961,7 +2961,7 @@ describe('App', () => {
     const secondClaim = await startClaim();
     await waitFor(() => expect(mocks.prepareIncidentOpen).toHaveBeenCalledTimes(2));
     expect(await within(secondClaim.dialog).findByText(
-      'Verifying incident in the TEE. First claim may take several minutes, please wait.',
+      'Verifying incident in the TEE. The first claim may take several minutes. Please wait.',
     )).toBeInTheDocument();
 
     await act(async () => firstTee.resolve({
@@ -2970,7 +2970,7 @@ describe('App', () => {
     }));
 
     expect(within(secondClaim.dialog).getByText(
-      'Verifying incident in the TEE. First claim may take several minutes, please wait.',
+      'Verifying incident in the TEE. The first claim may take several minutes. Please wait.',
     )).toBeInTheDocument();
     expect(secondClaim.dialog).not.toHaveTextContent('Wallet account or network changed.');
     expect(mocks.writeContractAsync).not.toHaveBeenCalled();
@@ -3406,7 +3406,11 @@ describe('App', () => {
     expect(within(dialog).getByRole('button', { name: 'Mint' })).toHaveFocus();
     fireEvent.keyDown(document.activeElement, { key: 'Tab' });
     expect(first).toHaveFocus();
+    // Only the × button closes: an outside click or Escape keeps the dialog open.
+    fireEvent.mouseDown(document.querySelector('.usd8-dialog-backdrop'));
     fireEvent.keyDown(first, { key: 'Escape' });
+    expect(screen.getByRole('dialog', { name: 'Mint USD8' })).toBeInTheDocument();
+    fireEvent.click(first);
     expect(opener).toHaveFocus();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });

@@ -159,3 +159,43 @@ describe('fetchActivity', () => {
     expect(fetchMock).toHaveBeenCalledTimes(3 + 2 * network.contracts.coverPools.length);
   });
 });
+
+describe('fetchActivity: sUSD8 savings vault', () => {
+  const vault = '0x79b1c5b1e024a4346d3c2f297e213118d26972f7';
+  const bundler = '0x00000000000000000000000000000000000b0d1e';
+  const net = { ...network, contracts: { ...network.contracts, savingsVault: vault } };
+  const usd8Transfer = (n, from, to, value, method) => ({
+    ...transfer(n, from, to, value), method, timestamp: `2026-10-15T0${n}:00:00.000000Z`, block_number: 1000 + n,
+    token: { symbol: 'USD8', decimals: '18', address_hash: usd8 },
+  });
+  const routes = () => ({
+    [`/addresses/${vault}/transactions`]: [tx(2, vault, 'deposit'), tx(3, vault, 'redeem')],
+    [`/addresses/${vault}/token-transfers`]: [
+      usd8Transfer(2, user, vault, '5000000000000000000', 'deposit'),
+      usd8Transfer(3, vault, user, '1000000000000000000', 'redeem'),
+      // Morpho app / bundler: the vault is not the transaction's target, so only the transfer shows it.
+      usd8Transfer(4, bundler, vault, '9503000000000000000000', 'multicall'),
+      usd8Transfer(5, vault, other, '2500000000000000000', 'multicall'),
+      usd8Transfer(6, '0xb2e999d531d45a9115da7706adfc651999f3c1f1', vault, '20000000000000000000', 'receiveProfitDistribution'),
+    ],
+  });
+  const line = item => [item.actor, item.action, item.amount, item.target].filter(Boolean).join(' ');
+
+  it('lists direct and bundler deposits and withdrawals with the USD8 amount', async () => {
+    mockIndex(routes());
+    const feed = await fetchActivity(net);
+    expect(line(feed.find(item => item.hash === hash(2)))).toBe('0x8ca7…83a7 saved 5 USD8 into sUSD8');
+    expect(line(feed.find(item => item.hash === hash(3)))).toBe('0x8ca7…83a7 withdrew 1 USD8 from sUSD8');
+    expect(line(feed.find(item => item.hash === hash(4)))).toBe('0x0000…0d1e saved 9503 USD8 into sUSD8');
+    expect(line(feed.find(item => item.hash === hash(5)))).toBe('0xB446…4176 withdrew 2.5 USD8 from sUSD8');
+    expect(feed.filter(item => item.hash === hash(2))).toHaveLength(1);
+  });
+
+  it('marks profit distribution into sUSD8 as admin and keeps it off the public feed', async () => {
+    mockIndex(routes());
+    const reward = (await fetchActivity(net)).find(item => item.hash === hash(6));
+    expect(reward).toMatchObject({ admin: true, actor: null });
+    expect(line(reward)).toBe('rewards added: 20 USD8 to sUSD8');
+    expect((await fetchActivity(net, { publicOnly: true })).some(item => item.hash === hash(6))).toBe(false);
+  });
+});

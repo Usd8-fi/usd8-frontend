@@ -6,7 +6,7 @@ const protectedPage = <p>Protected USD8 app</p>;
 
 function submitCode(code) {
   fireEvent.change(screen.getByLabelText('Private Beta Invitation Code'), { target: { value: code } });
-  fireEvent.click(screen.getByRole('button', { name: 'Access beta' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Access Beta' }));
 }
 
 // Test-only code; the real one lives only in the untracked .env.local as a hash.
@@ -82,7 +82,7 @@ describe('PrivateBetaGate', () => {
     expect(brand.querySelectorAll('img')).toHaveLength(2);
     expect(screen.queryByRole('heading', { name: 'USD8 Private Beta' })).not.toBeInTheDocument();
     expect(screen.getByLabelText('Private Beta Invitation Code')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Access beta' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Access Beta' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Access private beta' })).not.toBeInTheDocument();
     expect(screen.queryByText('Protected USD8 app')).not.toBeInTheDocument();
   });
@@ -92,7 +92,7 @@ describe('PrivateBetaGate', () => {
 
     const help = screen.getByText(/Get a code from our/).closest('p');
     expect(help).toHaveTextContent('Get a code from our Telegram or X DM');
-    const button = screen.getByRole('button', { name: 'Access beta' });
+    const button = screen.getByRole('button', { name: 'Access Beta' });
     expect(button.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const telegram = screen.getByRole('link', { name: 'Telegram' });
     expect(telegram).toHaveAttribute('href', 'https://t.me/+e84i2oYk1ao1MTk1');

@@ -24,7 +24,7 @@ function availabilityTooltip(button) {
 
 const POOLS = [{
   id: 'wsteth',
-  name: 'wstEth Cover Pool',
+  name: 'wstETH Cover Pool',
   assetSymbol: 'wstETH',
   shareSymbol: 'USD8-cp-wstETH',
   apy: '—',
@@ -79,7 +79,7 @@ describe('USD8 landing navigation', () => {
     const footerNav = within(footer).getByRole('navigation', { name: 'Footer' });
     for (const label of [
       'Docs',
-      'Github',
+      'GitHub',
       'Telegram',
       'X.com',
       'FAQs',
@@ -108,7 +108,7 @@ describe('USD8 landing navigation', () => {
     expect(videoDialog.querySelector('video')).toHaveAttribute('src', './assets/video/usd8-explainer.mp4');
     fireEvent.click(within(videoDialog).getByRole('button', { name: 'Close video' }));
     expect(screen.queryByRole('dialog', { name: '1-Min Video Explainer' })).not.toBeInTheDocument();
-    expect(within(footerNav).getByRole('link', { name: 'Github' })).toHaveAttribute('href', 'https://github.com/Usd8-fi/usd8-core');
+    expect(within(footerNav).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Usd8-fi/usd8-core');
     expect(within(footerNav).getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/+e84i2oYk1ao1MTk1');
     expect(within(footerNav).getByRole('link', { name: 'X.com' })).toHaveAttribute('href', 'https://x.com/usd8_fi');
     expect(within(footerNav).queryByRole('link', { name: 'DeFi Insurance' })).not.toBeInTheDocument();
@@ -152,7 +152,7 @@ describe('USD8 landing navigation', () => {
     expect(screen.getByRole('heading', { name: 'Cover Pools', level: 2 })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About Cover Pools' })).toBeInTheDocument();
     expect(screen.getByText(/the pool backs insured tokens: if one drops more than 20%/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'wstEth Cover Pool' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'wstETH Cover Pool' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'White Hat Economy', level: 2 })).toBeInTheDocument();
     expect(screen.getByText(/The White Hat Economy will launch once USD8 holds a meaningful amount of insured tokens acquired through the claim process\./)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Learn More' })).toHaveAttribute('href', './docs/white-hat-economy.html');
@@ -167,7 +167,7 @@ describe('USD8 landing navigation', () => {
         pools={POOLS}
         pools={[{
           id: 'wsteth',
-          name: 'wstEth Cover Pool',
+          name: 'wstETH Cover Pool',
           assetSymbol: 'wstETH',
           shareSymbol: 'USD8-cp-wstETH',
           earnings: '1',
@@ -197,7 +197,7 @@ describe('USD8 landing navigation', () => {
     expect(screen.getByRole('heading', { name: 'Cover Pools' })).toBeInTheDocument();
     expect(screen.getByText(/if an insured token suffers a loss, pool deposits may be used to pay claims/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'risks involved' })).toHaveAttribute('href', './docs/cover-pools.html');
-    expect(screen.getByText('wstEth Cover Pool')).toBeInTheDocument();
+    expect(screen.getByText('wstETH Cover Pool')).toBeInTheDocument();
   });
 
   it('renders a usd8-tinted cover pool as a yellow card with the USD8 logo', () => {
@@ -207,7 +207,7 @@ describe('USD8 landing navigation', () => {
     const card = screen.getByRole('region', { name: 'msLOSS Cover Pool' });
     expect(card).toHaveClass('cover-pool-card--usd8');
     expect(card.querySelector('header img')).toHaveAttribute('src', usd8Logo);
-    expect(screen.getByRole('region', { name: 'wstEth Cover Pool' })).not.toHaveClass('cover-pool-card--usd8');
+    expect(screen.getByRole('region', { name: 'wstETH Cover Pool' })).not.toHaveClass('cover-pool-card--usd8');
   });
 
   it('renders the USD8 cover pool with its logo and green tint', () => {
@@ -217,13 +217,13 @@ describe('USD8 landing navigation', () => {
     expect(usd8Pool).toHaveClass('cover-pool-card--green');
     expect(usd8Pool.querySelector('header img')).toHaveAttribute('src', usd8Logo);
     expect(within(usd8Pool).getByText('Uncapped')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'wstEth Cover Pool' })).not.toHaveClass('cover-pool-card--green');
+    expect(screen.getByRole('region', { name: 'wstETH Cover Pool' })).not.toHaveClass('cover-pool-card--green');
   });
 
   it('shows capacity as a whole percentage instead of a progress bar', () => {
     render(<USD8Landing wallet={wallet} pools={[{ ...POOLS[0], capacityPercent: 87.6 }]} />);
 
-    const pool = screen.getByRole('region', { name: 'wstEth Cover Pool' });
+    const pool = screen.getByRole('region', { name: 'wstETH Cover Pool' });
     expect(within(pool).getByLabelText('88% capacity filled')).toBeInTheDocument();
     expect(pool.querySelector('.landing-capacity')).toBeInTheDocument();
     expect(within(pool).getByText('88%')).toBeInTheDocument();
@@ -244,14 +244,14 @@ describe('USD8 landing navigation', () => {
   it('uses the wstETH artwork on the cover-pool card', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    const poolCard = screen.getByRole('heading', { name: 'wstEth Cover Pool' }).closest('section');
+    const poolCard = screen.getByRole('heading', { name: 'wstETH Cover Pool' }).closest('section');
     expect(poolCard.querySelector('img')).toHaveAttribute('src', coverWsteth);
   });
 
   it('lays the pool stats out in one row: APY, TVL, capacity, deposit, earnings', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    const poolCard = screen.getByRole('heading', { name: 'wstEth Cover Pool' }).closest('section');
+    const poolCard = screen.getByRole('heading', { name: 'wstETH Cover Pool' }).closest('section');
     const stats = poolCard.querySelector('.cover-pool-stats');
     expect(stats).not.toBeNull();
     expect([...stats.children].map((item) => item.querySelector('span').childNodes[0].textContent.trim()))
@@ -343,7 +343,7 @@ describe('USD8 landing navigation', () => {
     // USD8 reads as a whole number, exactly like the USD8 card balance.
     expect(deposit('USD8 Cover Pool')).toHaveTextContent(/^1235 USD8$/);
     // wstETH keeps a fixed two-decimal width so small positions stay visible.
-    expect(deposit('wstEth Cover Pool')).toHaveTextContent(/^0\.40 wstETH$/);
+    expect(deposit('wstETH Cover Pool')).toHaveTextContent(/^0\.40 wstETH$/);
   });
 
   it('shows a deposit too small for two decimals with its first significant digits', () => {
@@ -355,14 +355,14 @@ describe('USD8 landing navigation', () => {
     );
 
     const deposit = (name) => within(screen.getByRole('region', { name })).getByText('Your Deposit').nextElementSibling;
-    expect(deposit('wstEth Cover Pool')).toHaveTextContent(/^0\.00012 wstETH$/);
+    expect(deposit('wstETH Cover Pool')).toHaveTextContent(/^0\.00012 wstETH$/);
     expect(deposit('USD8 Cover Pool')).toHaveTextContent(/^0\.0042 USD8$/);
   });
 
   it('shows a spinner instead of a dash when the pool deposit is unavailable', () => {
     render(<USD8Landing wallet={{ ...wallet, connected: true }} pools={[{ ...POOLS[0], deposit: '—' }]} />);
 
-    const deposit = within(screen.getByRole('region', { name: 'wstEth Cover Pool' })).getByText('Your Deposit').nextElementSibling;
+    const deposit = within(screen.getByRole('region', { name: 'wstETH Cover Pool' })).getByText('Your Deposit').nextElementSibling;
     expect(within(deposit).getByRole('status', { name: 'Loading your deposit' })).toBeInTheDocument();
     expect(deposit).not.toHaveTextContent('—');
   });
@@ -639,13 +639,13 @@ describe('USD8 landing navigation', () => {
     expect(screen.getByRole('tooltip', { name: /score becomes available to use after 7 days, minus any score already spent on claims/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About available score' })).toHaveTextContent('?');
 
-    expect(screen.getByRole('button', { name: 'About 30-day APY for wstEth Cover Pool' })).toHaveTextContent('?');
+    expect(screen.getByRole('button', { name: 'About 30-day APY for wstETH Cover Pool' })).toHaveTextContent('?');
     expect(screen.getByRole('tooltip', { name: /treasury yield[\s\S]*kept small compared with USD8's supply/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'About your earnings in wstEth Cover Pool' })).toHaveTextContent('?');
+    expect(screen.getByRole('button', { name: 'About your earnings in wstETH Cover Pool' })).toHaveTextContent('?');
     expect(screen.getByRole('tooltip', {
       name: 'Earnings are paid in USD8, not wstETH. Earnings are not exposed to insurance claims and can be withdrawn at any time.',
     })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'About how full wstEth Cover Pool is' })).toHaveTextContent('?');
+    expect(screen.getByRole('button', { name: 'About how full wstETH Cover Pool is' })).toHaveTextContent('?');
   });
 
   it('does not say paid in USD8, not USD8 on the USD8 cover pool', () => {
@@ -761,7 +761,7 @@ describe('Free insurance table', () => {
   it('spins on the cover pool APY while its read is pending and shows a static dash only after it fails', () => {
     const pending = POOLS.map(pool => ({ ...pool, tvl: '$1000', apy: null, apy7d: null, apyPending: true }));
     const { rerender } = render(<USD8Landing wallet={wallet} pools={pending} poolLoading={false} />);
-    const poolCard = screen.getByRole('region', { name: 'wstEth Cover Pool' });
+    const poolCard = screen.getByRole('region', { name: 'wstETH Cover Pool' });
     expect(within(poolCard).getByRole('status', { name: 'Loading pool data' })).toBeInTheDocument();
     expect(within(poolCard).queryByText('—')).not.toBeInTheDocument();
     rerender(<USD8Landing wallet={wallet} pools={pending.map(pool => ({ ...pool, apyPending: false }))} poolLoading={false} />);
@@ -778,7 +778,7 @@ describe('Free insurance table', () => {
       />,
     );
 
-    const poolCard = screen.getByRole('region', { name: 'wstEth Cover Pool' });
+    const poolCard = screen.getByRole('region', { name: 'wstETH Cover Pool' });
     const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
     expect(within(poolCard).getAllByRole('status', { name: 'Loading pool data' })).toHaveLength(2);
     expect(within(savingsCard).getByRole('status', { name: 'Loading APY' })).toBeInTheDocument();
@@ -869,7 +869,7 @@ describe('Free insurance table', () => {
         }}
       />,
     );
-    expect(screen.getByRole('button', { name: 'Finalise Payout (2d 0h left) for test-msloss' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Finalize Payout (2d 0h left) for test-msloss' })).toBeInTheDocument();
   });
 
   it('omits Lido stETH from the insured-token list', () => {
@@ -887,14 +887,14 @@ describe('cover pool APY window', () => {
 
   it('defaults to the higher APY and lets the user switch windows', () => {
     renderPool();
-    expect(screen.getByRole('group', { name: 'APY window for wstEth Cover Pool' })).toHaveTextContent('7D 30D APY');
+    expect(screen.getByRole('group', { name: 'APY window for wstETH Cover Pool' })).toHaveTextContent('7D 30D APY');
     expect(screen.getByText('14.0%')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '7D' })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: '30D' }));
     expect(screen.getByRole('button', { name: '7D' })).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByText('10.0%')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '30D' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'About 30-day APY for wstEth Cover Pool' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'About 30-day APY for wstETH Cover Pool' })).toBeInTheDocument();
   });
 
   it('defaults to 30D when it is higher, and keeps the 30D label on a tie', () => {

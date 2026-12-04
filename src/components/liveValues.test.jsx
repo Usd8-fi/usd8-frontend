@@ -28,7 +28,7 @@ const score = {
 };
 const pools = [{
   id: 'wsteth',
-  name: 'wstEth Cover Pool',
+  name: 'wstETH Cover Pool',
   assetSymbol: 'wstETH',
   shareSymbol: 'USD8-cp-wstETH',
   earnings: '1',

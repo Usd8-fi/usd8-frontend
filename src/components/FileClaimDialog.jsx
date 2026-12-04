@@ -266,12 +266,10 @@ export default function FileClaimDialog({
     return () => window.clearInterval(timer);
   }, [claimIncident]);
 
-  const dialogRef = useDialogFocus(onClose);
+  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
 
   return (
-    <div className="usd8-dialog-backdrop file-claim-dialog-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <div className="usd8-dialog-backdrop file-claim-dialog-backdrop">
       <section
         className={`usd8-dialog file-claim-dialog${showStatus ? ' file-claim-dialog--status' : ''}`}
         ref={dialogRef} tabIndex={-1} role="dialog"

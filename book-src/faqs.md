@@ -2,7 +2,7 @@
 
 ## So I get free insurance from USD8 & sUSD8?
 
-Yes, that's the benefit of USD8 comparing to other stable coins. You get Insurance Score every block, the more and longer you hold USD8/sUSD8, the more score you get.
+Yes, that's the benefit of USD8 compared to other stablecoins. You get Insurance Score every block; the more and longer you hold USD8/sUSD8, the more score you get.
 
 The rate of accumulating score differs, currently 1 USD8 gets you 1 score per day, while 1 sUSD8 gets you 0.1 score per day.
 
@@ -20,19 +20,19 @@ Insurance score becomes available 7 days after you earn it, and only available s
   
 ## I had USD8 before but not now, am I still insured?
 
-Yes. You should have some insurance score accumulated, it does not expire. You can file claims as long as your score is 7 days old.
+Yes. You should have some insurance score accumulated; it does not expire. You can file claims as long as your score is 7 days old.
 
 ## How much payout do I get?
 
-Depends on 1.your insurance score vs others' claiming at the same time 2.cover pool size limit.
+Depends on 1. your insurance score vs others claiming at the same time 2. Cover Pool size limit.
 
-The more Insurance Score, the higher your claim weights. Max payout amount is 80%, you might get less than that if you have a low score - however you can always choose to not accept the final payout if it is too low and keep your Insurance Score for future use.
+The more Insurance Score, the higher your claim weight. The max payout amount is 80%; you might get less than that if you have a low score - however you can always choose to not accept the final payout if it is too low and keep your Insurance Score for future use.
 
 
 
 ## What's needed when filing a claim?
 
-- the insured token you are claim against
+- the insured token you are claiming against
 - insurance score
 - 10 USD8 bond, refunded after the claim if you were eligible
 - boosters (optional)
@@ -42,31 +42,31 @@ The more Insurance Score, the higher your claim weights. Max payout amount is 80
 
 ## How do you reduce the Cover Pool LP risk?
 
-Cover Pool assets might be deployed to cover claims, which makes it riskier that's why it comes with a higher APY. To reduce Cover Pool risk, our team 
+Cover Pool assets might be deployed to cover claims, which makes it riskier; that's why it comes with a higher APY. To reduce Cover Pool risk, our team 
 - independently vets every protocol before offering insurance
-- review third party audits for each protocol
-- adjust/revoke coverage for each protocol based on ongoing monitoring
+- reviews third-party audits for each protocol
+- adjusts/revokes coverage for each protocol based on ongoing monitoring
 
 Claims are not expected to occur often, but there is always a possibility.
 
 
 
 ## What's different in beta?
-Beta has a few safety training wheels which we plan to remove afterwards, during beta admin/Timelock has special rights and privileges.
+Beta has a few safety training wheels which we plan to remove afterwards. During beta admin/Timelock has special rights and privileges.
 - Admin or Timelock can dispute an incident payout settlement by submitting a new settlement root. This also adds a 3 day dispute window to the claim process, which will be removed after beta.
-- Timelock can upgrade Registry, USD8, Treasury, and DefiInsurance, we plan to remove upgradability after beta.
+- Timelock can upgrade Registry, USD8, Treasury, and DefiInsurance; we plan to remove upgradability after beta.
 
 
-## Does USD8 has a governance token?
+## Does USD8 have a governance token?
 Not at the moment.
 
-## Show all the risk involved in USD8?
+## Show all the risks involved in USD8?
 Sure, see [Transparency](./transparency.md)
 
 ## How does USD8 make money?
 USD8 has several revenue models, 
 - partial USD8 treasury yield
-- 20% from payout left over - because claimers only get max 80% coverage, the left over 20% is USD8's fees.
+- 20% from payout left over - because claimers only get max 80% coverage, the leftover 20% is USD8's fees.
 - partial loss recovered through [White Hat Economy](white-hat-economy.md)
 
 
@@ -79,6 +79,6 @@ We welcome community contributions across mechanism design, partnerships, market
 
 ## Who is behind USD8?
 
-USD8 is built by [@codephobic](https://x.com/codephobic) - a Security Researcher with over 7 years experience auditing top Defi protocols and L2s. 
+USD8 is built by [@codephobic](https://x.com/codephobic) - a Security Researcher with over 7 years of experience auditing top DeFi protocols and L2s. 
   
 

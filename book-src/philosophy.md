@@ -3,9 +3,9 @@
 
 ## The Broken Dream
 
-As we embrace decentralized dream to resist the abuses of centralized power, we also give up the enforcement mechanisms that deal with wrongdoing. Without safeguards, crypto is slowly turning into a dystopia where bad actors like hackers and malicious founders are heavily incentivized and rewarded to hack and steal in broad daylight with little consequence.
+As we embrace the decentralized dream to resist the abuses of centralized power, we also give up the enforcement mechanisms that deal with wrongdoing. Without safeguards, crypto is slowly turning into a dystopia where bad actors like hackers and malicious founders are heavily incentivized and rewarded to hack and steal in broad daylight with little consequence.
 
-This dystopia is slowly killing the decentralized industry following [Gresham's Law](https://en.wikipedia.org/wiki/Gresham%27s_law), where good actors are gradually driven out till only bad actors left.
+This dystopia is slowly killing the decentralized industry following [Gresham's Law](https://en.wikipedia.org/wiki/Gresham%27s_law), where good actors are gradually driven out till only bad actors are left.
 
 <img src="../assets/thomas_gresham.jpg" width="500" height="265" loading="lazy" decoding="async" alt="Portrait of Sir Thomas Gresham" />
 
@@ -27,15 +27,15 @@ Now that the crypto space is flawed, we didn't come up with a new solution but i
 
 ## A Crypto-Native Alternative
 
-We need a new solution, one without centralized power while still be able to deter malicious actors. USD8 is our attempt at this, our mission is to restore the missing layer of order enforcement in DeFi security.
+We need a new solution, one without centralized power while still being able to deter malicious actors. USD8 is our attempt at this; our mission is to restore the missing layer of order enforcement in DeFi security.
 
 <img src="../assets/murrayRothbard.jpg" width="800" height="444" loading="lazy" decoding="async" alt="Portrait of Murray Rothbard" />
 
 Murray Rothbard (1926–1995), founder and primary theoretician of anarcho-capitalism.
 
-USD8 is rooted in the philosophical proposal of [anarcho-capitalism](https://en.wikipedia.org/wiki/Anarcho-capitalism) where a voluntary society would use insurance companies and private agencies to replace essential services provided by centralized state system. Incentives are carefully aligned in this system using capitalism and game theory to achieve a functional society without central government presents.
+USD8 is rooted in the philosophical proposal of [anarcho-capitalism](https://en.wikipedia.org/wiki/Anarcho-capitalism) where a voluntary society would use insurance companies and private agencies to replace essential services provided by a centralized state system. Incentives are carefully aligned in this system using capitalism and game theory to achieve a functional society without central government presence.
 
-We adapted this model and made it crypto native, to provide the last missing piece for Defi and the whole crypto system. USD8 will be serving two major purposes - as insurance to cover users' losses and as an order-enforcing mechanism to recover hacked assets.
+We adapted this model and made it crypto-native, to provide the last missing piece for DeFi and the whole crypto system. USD8 will be serving two major purposes - as insurance to cover users' losses and as an order-enforcing mechanism to recover hacked assets.
 
   
   
@@ -44,16 +44,16 @@ We adapted this model and made it crypto native, to provide the last missing pie
 
 ## The Insurance
 
-USD8 offers [free insurance](./defi-insurance.md) to DeFi users according to their insurance score based on USD8 usage history, covering a range of DeFi tokens vetted by our team and third party security partners. The more you use USD8, the more you are covered. If any insured Defi token drops significantly(currently 20%), users can claim up to 80% value back.
+USD8 offers [free insurance](./defi-insurance.md) to DeFi users according to their insurance score based on USD8 usage history, covering a range of DeFi tokens vetted by our team and third party security partners. The more you use USD8, the more you are covered. If any insured DeFi token drops significantly (currently 20%), users can claim up to 80% value back.
 
-The actual payout depends the user's USD8 history vs other claimers, and the Cover Pool size.
+The actual payout depends on the user's USD8 history vs other claimers, and the Cover Pool size.
 
-Payouts come from USD8's [Cover Pools](cover-pools.md) which are public vaults with different asset types, incentivized by USD8's treasury revenue. Any LPs depositing into Cover Pools will get stable coin yield in USD8, however assets in the Cover Pool might be deployed to cover any potential losses.
+Payouts come from USD8's [Cover Pools](cover-pools.md) which are public vaults with different asset types, incentivized by USD8's treasury revenue. Any LPs depositing into Cover Pools will get stablecoin yield in USD8; however, assets in the Cover Pool might be deployed to cover any potential losses.
 
 This insurance system is exciting because:
 
 1.  It is a first-in-the-industry coverage, free for all USD8 users, past and present.
-2.  It offers a new stream of yield in stable coins for assets that traditionally lack yield sources, like wBTC, or even alts like AAVE, LINK, UNI... unlocking capital efficiency.
+2.  It offers a new stream of yield in stablecoins for assets that traditionally lack yield sources, like wBTC, or even alts like AAVE, LINK, UNI... unlocking capital efficiency.
 
   
   

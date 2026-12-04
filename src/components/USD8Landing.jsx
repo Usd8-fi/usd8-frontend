@@ -156,16 +156,14 @@ export const EXPLAINER_VIDEO_POST = 'https://x.com/usd8_fi/status/21234763547000
 // Plays the 1-minute explainer in place, so the footer link needs no second click.
 function ExplainerVideoDialog({ onClose }) {
   const { t } = useTranslation();
-  const dialogRef = useDialogFocus(onClose);
+  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
   const videoRef = useRef(null);
   useEffect(() => {
     const play = videoRef.current?.play?.();
     if (play?.catch) play.catch(() => {});
   }, []);
   return (
-    <div className="usd8-dialog-backdrop video-dialog-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <div className="usd8-dialog-backdrop video-dialog-backdrop">
       <section className="usd8-dialog video-dialog" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('landing.footer.videoExplainer')}>
         <button className="app-dialog-close" type="button" aria-label={t('landing.footer.closeVideo')} onClick={onClose}>×</button>
         <video ref={videoRef} src={EXPLAINER_VIDEO_URL} poster={EXPLAINER_VIDEO_POSTER} controls autoPlay playsInline />
@@ -191,7 +189,7 @@ function SiteFooter({ updatedAt }) {
             setVideoOpen(true);
           }}>{t('landing.footer.videoExplainer')}</a>
           <a className="site-nav-link" href={docsUrl()} target="_blank" rel="noreferrer">{t('landing.footer.docs')}</a>
-          <a className="site-nav-link" href="https://github.com/Usd8-fi/usd8-core" target="_blank" rel="noreferrer">Github</a>
+          <a className="site-nav-link" href="https://github.com/Usd8-fi/usd8-core" target="_blank" rel="noreferrer">GitHub</a>
           <a className="site-nav-link" href="https://t.me/+e84i2oYk1ao1MTk1" target="_blank" rel="noreferrer">Telegram</a>
           <a className="site-nav-link" href="https://x.com/usd8_fi" target="_blank" rel="noreferrer">X.com</a>
         </div>

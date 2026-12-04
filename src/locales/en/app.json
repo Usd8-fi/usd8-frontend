@@ -21,7 +21,7 @@
   },
   "data": {
     "someUnavailable": "Some data is unavailable. Retry to update it.",
-    "someBalancesUnavailable": "Some balances or protocol data could not be updated. Retry to update it.",
+    "someBalancesUnavailable": "Some balances or protocol data could not be updated. Retry to update them.",
     "refreshUnavailable": "Refresh unavailable data before continuing."
   },
   "transaction": {
@@ -83,7 +83,7 @@
     "incidentChanged": "The active incident changed. Refresh its details before filing a claim.",
     "insufficientUsd8ForAmountAndBond": "Insufficient USD8 balance for the insured amount and claim bond.",
     "insufficientUsd8ForBond": "Insufficient USD8 balance for the claim bond.",
-    "verifyingIncident": "Verifying incident in the TEE. First claim may take several minutes, please wait.",
+    "verifyingIncident": "Verifying incident in the TEE. The first claim may take several minutes. Please wait.",
     "checkingPriceDrop": "Checking for a qualifying price drop.",
     "approveToken": "Approve token in your wallet.",
     "boostersDisabled": "Boosters are not enabled for claims.",

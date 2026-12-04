@@ -10,7 +10,7 @@
   },
   "lossValue": {
     "label": "Loss Value (USD)",
-    "helpLabel": "About loss value (usd)",
+    "helpLabel": "About loss value (USD)",
     "help": "Value of the insured tokens you claim for, at the 7-day average price before the drop. The loss cap is a percentage of this value."
   },
   "scoreWeight": {

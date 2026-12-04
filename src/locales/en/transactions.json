@@ -41,7 +41,7 @@
     "withdrawEarnings": "Withdraw Earnings",
     "deposit": "Deposit",
     "balances": {
-      "summary": "{withdrawable},  {cooldown}.",
+      "summary": "{withdrawable}, {cooldown}.",
       "readyToWithdraw": "{amount} {symbol} ready to withdraw",
       "readyToWithdrawAfterClaims": "{amount} {symbol} ready to withdraw after claims are finalized",
       "estimatedForWithdrawal": "{amount} {symbol} estimated for withdrawal",

@@ -34,12 +34,10 @@ export function Usd8ActionDialog({ quoteRate, mode, usdcBalance, usd8Balance, on
     || tokenAmountValidationReason(amount, availableBalance, inputToken, minting ? 'mint USD8' : 'redeem USD8', minting ? 6 : 18)
     || (!minting && redemptionQuote(amount, quoteRate) === null ? t('transactions.usd8.waitingForQuote') : '');
 
-  const dialogRef = useDialogFocus(onClose);
+  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
 
   return (
-    <div className="usd8-dialog-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <div className="usd8-dialog-backdrop">
       <section className="usd8-dialog" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={dialogTitle}>
         <DialogCloseButton label={closeLabel} onClose={onClose} />
         <h2 className="usd8-dialog-title">{dialogTitle}</h2>
@@ -319,12 +317,10 @@ export function PoolActionDialog({
     return () => window.clearInterval(timer);
   }, [cooldownEndsAtMilliseconds, cooldownTiming, cooldownReady]);
 
-  const dialogRef = useDialogFocus(onClose);
+  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
 
   return (
-    <div className="usd8-dialog-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
+    <div className="usd8-dialog-backdrop">
       <section className="usd8-dialog" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={dialogTitle}>
         <DialogCloseButton label={closeLabel} onClose={onClose} />
         <h2 className="usd8-dialog-title">{dialogTitle}</h2>

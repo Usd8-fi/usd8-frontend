@@ -10,7 +10,7 @@ describe('network configuration', () => {
     expect(network.contracts.coverPools.map((pool) => pool.id)).toEqual(['wsteth', 'msloss']);
     expect(network.contracts.coverPools[0]).toEqual({
       id: 'wsteth',
-      name: 'wstEth Cover Pool',
+      name: 'wstETH Cover Pool',
       address: '0x4bf47e25e8b42579c5cbaf84edaefb1a0f30c1b8',
       asset: '0x0539fcd774c5351da3c1d8efd64d4511f46662df',
       assetSymbol: 'wstETH',

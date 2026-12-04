@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8698b21a.js";
+            window.path_to_searchindex_js = "searchindex-c31513e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-89371170.js"></script>
@@ -625,10 +625,10 @@
 <li><strong>Treasury:</strong> holds idle USDC and may allocate reserves to strategies approved by the timelock. Strategy assets and idle USDC are counted toward reserves. Strategy returns may fund protocol revenue, sUSD8, Cover Pool rewards, or other configured receivers.</li>
 <li><strong>sUSD8:</strong> an optional Morpho Vault V2 savings share token. Users deposit USD8 and receive vault shares. Under the current design, USD8 remains idle in the savings adapter, and returns depend on Treasury-funded revenue released subject to the vault’s configured rate limit. Returns are variable and are not guaranteed.</li>
 <li><strong>Insurance Score:</strong> a non-transferable accounting value derived from eligible USD8 and sUSD8 holdings. Score is computed from public blockchain history using off-chain services and may be subject to maturity, rate, availability, and spending rules.</li>
-<li><strong>DeFi Insurance mechanism:</strong> an on-chain, rules-based mechanism through which eligible users may submit claims involving configured insured tokens. Claims depend on configured conditions, score, historical holdings, pricing data, deadlines, settlement, available Cover Pool capital, and claimant acceptance.</li>
+<li><strong>DeFi Insurance mechanism:</strong> an onchain, rules-based mechanism through which eligible users may submit claims involving configured insured tokens. Claims depend on configured conditions, score, historical holdings, pricing data, deadlines, settlement, available Cover Pool capital, and claimant acceptance.</li>
 <li><strong>Cover Pools:</strong> separate ERC-4626 vaults whose depositors retain exposure to a designated asset, may receive variable USD8 rewards, and intentionally place principal at risk to fund eligible claim payouts.</li>
 </ul>
-<p>The current mechanics, parameters, supported assets, roles, contract addresses, and deployment status may change. The smart-contract code and on-chain state control in the event of any conflict with explanatory content on the website or in the documentation.</p>
+<p>The current mechanics, parameters, supported assets, roles, contract addresses, and deployment status may change. The smart-contract code and onchain state control in the event of any conflict with explanatory content on the website or in the documentation.</p>
 <h3 id="4-non-custodial-operation-and-blockchain-transactions"><a class="header" href="#4-non-custodial-operation-and-blockchain-transactions">4. Non-custodial operation and blockchain transactions</a></h3>
 <p>The interface is designed to be non-custodial. We do not request or possess your private keys or seed phrase and cannot initiate transactions from your wallet without your authorization. Wallet software, RPC providers, blockchain networks, smart contracts, and other infrastructure are provided or operated by third parties or decentralized networks.</p>
 <p>You are solely responsible for:</p>
@@ -647,7 +647,7 @@
 <p>No communication, documentation, interface display, contribution, administrative action, or support response creates a fiduciary, advisory, brokerage, agency, partnership, trust, insurer-policyholder, or other special relationship between you and us.</p>
 <h3 id="6-the-defi-insurance-mechanism-is-not-traditional-insurance"><a class="header" href="#6-the-defi-insurance-mechanism-is-not-traditional-insurance">6. The DeFi Insurance mechanism is not traditional insurance</a></h3>
 <p>The terms <strong>insurance</strong>, <strong>insured</strong>, <strong>coverage</strong>, and <strong>claim</strong> describe protocol mechanics. They do not mean that USD8, a contributor, a Cover Pool, or an interface operator is a licensed insurer, insurance intermediary, guarantor, surety, or underwriter. Using or holding USD8 or sUSD8 does not create an insurance policy or a contract requiring anyone to indemnify you.</p>
-<p>The DeFi Insurance mechanism is an experimental on-chain primitive. Although aspects of its operation or economic outcome may resemble traditional insurance, it is inherently different: it is governed by smart-contract rules, configured parameters, limited Cover Pool capital, off-chain computation, and user actions rather than a conventional insurance policy, regulated insurer, underwriting process, or guaranteed contractual indemnity.</p>
+<p>The DeFi Insurance mechanism is an experimental onchain primitive. Although aspects of its operation or economic outcome may resemble traditional insurance, it is inherently different: it is governed by smart-contract rules, configured parameters, limited Cover Pool capital, off-chain computation, and user actions rather than a conventional insurance policy, regulated insurer, underwriting process, or guaranteed contractual indemnity.</p>
 <p>The protocol does not guarantee that:</p>
 <ul>
 <li>any token, protocol, position, incident, exploit, depeg, loss, or event will be covered;</li>
@@ -781,7 +781,7 @@
 <li>The DeFi Insurance mechanism is not a traditional insurance policy and does not guarantee compensation.</li>
 <li>Token eligibility, score rates, maturity periods, claim bonds, price-drop thresholds, holding requirements, coverage percentages, pool limits, fees, oracles, phase durations, and other parameters may change.</li>
 <li>A real economic loss may not satisfy the protocol’s technical incident definition. In particular, loss in an underlying asset may not qualify as loss in a wrapper relative to that underlying.</li>
-<li>Claims depend on public historical data, finalized blocks, price samples, oracles, off-chain computation, TEE signatures, Merkle roots, proofs, relayers, and on-chain verification. Missing, incomplete, inconsistent, delayed, reorganized, or manipulated data may prevent or alter a claim.</li>
+<li>Claims depend on public historical data, finalized blocks, price samples, oracles, off-chain computation, TEE signatures, Merkle roots, proofs, relayers, and onchain verification. Missing, incomplete, inconsistent, delayed, reorganized, or manipulated data may prevent or alter a claim.</li>
 <li>During beta, authorized parties may correct or void settlement roots. A compromised, unavailable, misconfigured, or malicious administrator, timelock, signer, or TEE may cause delay, incorrect settlement, or loss.</li>
 <li>Claim windows and acceptance windows are time-limited. Congestion, unavailable infrastructure, insufficient gas, user error, or late action may prevent participation or payout.</li>
 <li>Payouts compete for limited Cover Pool capital and may be materially less than losses or displayed maximums. No claimant is entitled to a minimum payout.</li>
@@ -803,7 +803,7 @@
 <li>Smart contracts, websites, APIs, scripts, and cryptographic systems may contain known or unknown bugs, design defects, faulty assumptions, integration errors, upgrade errors, or vulnerabilities.</li>
 <li>Audits, tests, formal verification, code review, bug bounties, and open-source availability reduce some risks but cannot prove the absence of defects or guarantee safety.</li>
 <li>Upgradeable contracts or beacons may be changed, intentionally or accidentally, while upgrade authority remains. Even immutable code may depend on mutable configuration and external contracts.</li>
-<li>Frontend displays, simulations, estimates, balances, APYs, scores, transaction status, and documentation may be stale, rounded, incomplete, incorrect, or inconsistent with on-chain state.</li>
+<li>Frontend displays, simulations, estimates, balances, APYs, scores, transaction status, and documentation may be stale, rounded, incomplete, incorrect, or inconsistent with onchain state.</li>
 <li>Malicious websites, compromised DNS, dependencies, build systems, browser extensions, wallets, devices, or supply chains may cause users to sign harmful transactions or disclose information.</li>
 </ul>
 <h3 id="oracle-tee-infrastructure-and-third-party-risks"><a class="header" href="#oracle-tee-infrastructure-and-third-party-risks">Oracle, TEE, infrastructure, and third-party risks</a></h3>

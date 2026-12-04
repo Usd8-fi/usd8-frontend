@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c50110cd.js";
+            window.path_to_searchindex_js = "searchindex-81046d58.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-e35919d5.js"></script>
@@ -179,13 +179,13 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="transparency"><a class="header" href="#transparency">Transparency</a></h1>
-<p>Here are the trust assumptions and risks involved in USD8 protocol. Most of these are commonly found in Defi protocols, we choose to declare these up-front to our users.</p>
+<p>Here are the trust assumptions and risks involved in the USD8 protocol. Most of these are commonly found in DeFi protocols; we choose to declare these up-front to our users.</p>
 <h2 id="admin--timelock"><a class="header" href="#admin--timelock">Admin &amp; Timelock</a></h2>
-<p>Admin privileges was reduced as much as possible during the design, most critical actions are performed through the timelock, which allows extra time for users to react to any upcoming changes.</p>
+<p>Admin privileges were reduced as much as possible during the design; most critical actions are performed through the timelock, which allows extra time for users to react to any upcoming changes.</p>
 <p>Admin is allowed to perform system settings like</p>
 <ul>
 <li>Deploy USD8 treasury to pre-approved strategies, but can’t directly add strategies</li>
-<li>Manage pausing, revenue weights, protocol fee, cover pool deposit caps</li>
+<li>Manage pausing, revenue weights, protocol fee, Cover Pool deposit caps</li>
 </ul>
 <p>Timelock manages sensitive system settings</p>
 <ul>
@@ -195,7 +195,7 @@
 <li>Permanently call endBetaMode, disabling upgrades and beta settlement corrections</li>
 </ul>
 <h2 id="during-beta"><a class="header" href="#during-beta">During Beta</a></h2>
-<p>Beta has a few extra safety training wheels which gives admin and timelock extra privileges.</p>
+<p>Beta has a few extra safety training wheels that give admin and timelock extra privileges.</p>
 <ul>
 <li>
 <p>Admin or Timelock can correct settlement root, which also adds a 3 day dispute window to the claim process</p>
@@ -205,21 +205,21 @@
 </li>
 </ul>
 <p>Both will be removed once beta ends.</p>
-<h2 id="defi-insurance"><a class="header" href="#defi-insurance">Defi Insurance</a></h2>
-<p>Defi Insurance is free for all USD8/sUSD8 users, however the payout amount can vary based on claimers’ insurance scores and Cover Pool size limit.</p>
+<h2 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi Insurance</a></h2>
+<p>DeFi Insurance is free for all USD8/sUSD8 users, however the payout amount can vary based on claimers’ insurance scores and Cover Pool size limit.</p>
 <p>We designed a process to allow users the freedom to accept or reject the payout in case it’s not up to expectation.</p>
 <h2 id="cover-pool"><a class="header" href="#cover-pool">Cover Pool</a></h2>
-<p>Cover pools are more risky because they are used to cover claims. Our team carefully vets each individual token we insure to reduce the risk as much as possible, see <a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">How do you reduce the Cover Pool LP risk?</a>.</p>
+<p>Cover Pools are riskier because they are used to cover claims. Our team carefully vets each individual token we insure to reduce the risk as much as possible, see <a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">How do you reduce the Cover Pool LP risk?</a>.</p>
 <p>Cover Pool LPs should be aware of the risk.</p>
 <h2 id="tees"><a class="header" href="#tees">TEEs</a></h2>
-<p>USD8 system uses offchain TEEs to compute coverage, this means the current system relies on servers we operate. However we are planning to move to a trustless setup using zk-coprocessor networks in the future.</p>
+<p>USD8 system uses offchain TEEs to compute coverage. This means the current system relies on servers we operate. However we are planning to move to a trustless setup using zk-coprocessor networks in the future.</p>
 <h2 id="external-services"><a class="header" href="#external-services">External Services</a></h2>
 <p>USD8 relies on a few external services to function, such as</p>
 <ul>
 <li>Chainlink Oracles</li>
 <li>RPC providers</li>
 <li>Server/TEE providers (however we are planning to move to a trustless zk-coprocessor network in the future)</li>
-<li>Defi yield sources like Aave, Morpho etc</li>
+<li>DeFi yield sources like Aave, Morpho, etc.</li>
 </ul>
 <p>Any issues with these services might also impact USD8.</p>
 

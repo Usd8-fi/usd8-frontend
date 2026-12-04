@@ -79,12 +79,15 @@ function describe(kind, { pool, amount, symbol }) {
     case 'incidentSettled': return { action: 'incident settled', amount: null, target: null, anonymous: true };
     case 'save': return { action: 'saved', amount: quantity, target: 'into sUSD8' };
     case 'unsave': return { action: 'withdrew', amount: quantity, target: 'from sUSD8' };
+    // Profit distribution straight into the sUSD8 vault (raises the share price): admin, like rewardsAdded.
+    case 'savingsRewardsAdded': return { action: 'rewards added:', amount: quantity, target: 'to sUSD8', anonymous: true, admin: true };
     default: return null;
   }
 }
 
-function transferAmount(kind, transfers, pool, { actor, pools = [] } = {}) {
+function transferAmount(kind, transfers, pool, { actor, pools = [], vault } = {}) {
   const poolAddress = lower(pool?.address);
+  const vaultAddress = lower(vault);
   const poolAddresses = new Set(pools.map(item => lower(item.address)));
   const pick = {
     mint: item => item.type === 'token_minting',
@@ -97,8 +100,10 @@ function transferAmount(kind, transfers, pool, { actor, pools = [] } = {}) {
     rewardsAdded: item => lower(item.to) === poolAddress && lower(item.from) !== ZERO,
     // The claimant's own payout; the fee receiver's share is a separate transfer.
     claimPaid: item => poolAddresses.has(lower(item.from)) && lower(item.to) === lower(actor) && item.type === 'token_transfer',
-    save: item => item.type === 'token_transfer',
-    unsave: item => item.type === 'token_transfer',
+    // sUSD8 (Morpho Vault V2 over USD8): the USD8 moved into or out of the vault, not the share mint/burn.
+    save: item => lower(item.to) === vaultAddress && item.type === 'token_transfer',
+    unsave: item => lower(item.from) === vaultAddress && item.type === 'token_transfer',
+    savingsRewardsAdded: item => lower(item.to) === vaultAddress && item.type === 'token_transfer',
   }[kind];
   const match = pick ? transfers.find(pick) : null;
   const amount = match ? formatTokenAmount(match.value, match.decimals) : null;
@@ -112,7 +117,8 @@ function parseTransfers(payload) {
     if (!hash) continue;
     const decimals = Number(item?.total?.decimals ?? item?.token?.decimals);
     const entry = {
-      type: item.type, from: item.from?.hash, to: item.to?.hash,
+      type: item.type, from: item.from?.hash, to: item.to?.hash, method: item.method, at: Date.parse(item.timestamp),
+      block: Number.isSafeInteger(item.block_number) ? item.block_number : null,
       value: item.total?.value, decimals, symbol: item.token?.symbol,
       token: lower(item.token?.address_hash || item.token?.address),
     };
@@ -169,6 +175,23 @@ export async function fetchActivity(network, { signal, publicOnly = false } = {}
       parseTransfers(result.value).forEach((list, hash) => transfers.set(hash, [...(transfers.get(hash) || []), ...list]));
     } else rows.push(...parseTransactions(result.value, source.address, source.role, { pool: source.pool }));
   });
+  // sUSD8 actions that do not call the vault directly (Morpho app / bundler deposits and
+  // withdrawals, profit distribution via the distributor) never appear in the vault's
+  // transaction list; derive them from the vault's USD8 transfers instead.
+  const vault = lower(contracts.savingsVault);
+  if (vault) {
+    const direct = new Set(rows.map(row => row.hash));
+    transfers.forEach((list, hash) => {
+      if (direct.has(hash)) return;
+      const usd8 = list.filter(item => item.type === 'token_transfer' && item.token === lower(contracts.usd8));
+      const into = usd8.find(item => lower(item.to) === vault);
+      const out = usd8.find(item => lower(item.from) === vault);
+      const pick = into || out;
+      if (!pick || !Number.isFinite(pick.at)) return;
+      const kind = into ? (/profitdistribution/i.test(into.method || '') ? 'savingsRewardsAdded' : 'save') : 'unsave';
+      rows.push({ hash, at: pick.at, block: pick.block, actor: into ? into.from : out.to, action: { kind } });
+    });
+  }
   const seen = new Set();
   return rows
     .sort((a, b) => b.at - a.at)
@@ -176,7 +199,7 @@ export async function fetchActivity(network, { signal, publicOnly = false } = {}
       const id = `${row.hash}:${row.action.kind}`;
       if (seen.has(id)) return [];
       seen.add(id);
-      const text = describe(row.action.kind, { pool: row.pool, ...transferAmount(row.action.kind, transfers.get(row.hash) || [], row.pool, { actor: row.actor, pools: contracts.coverPools }) });
+      const text = describe(row.action.kind, { pool: row.pool, ...transferAmount(row.action.kind, transfers.get(row.hash) || [], row.pool, { actor: row.actor, pools: contracts.coverPools, vault: contracts.savingsVault }) });
       if (!text || (publicOnly && text.admin)) return [];
       return [{ id, hash: row.hash, at: row.at, block: row.block, actor: text.anonymous ? null : shortAddress(row.actor), ...text }];
     })

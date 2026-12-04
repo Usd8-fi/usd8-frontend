@@ -19,7 +19,7 @@
     "claimOpen": "Claim Open",
     "settleClaims": "Settle Claims",
     "settleAndDispute": "Settle & Dispute",
-    "finalisePayout": "Finalise Payout",
+    "finalisePayout": "Finalize Payout",
     "minutesLeft": "{label} ({minutes}m left)",
     "daysHoursLeft": "{label} ({days}d {hours}h left)"
   },
