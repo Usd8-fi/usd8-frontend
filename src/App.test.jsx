@@ -12,6 +12,7 @@ import { getProtocolNetwork, PROTOCOL_CHAIN_ID } from './lib/networkConfig.js';
 const WAD = 10n ** 18n;
 
 const mocks = vi.hoisted(() => ({
+  reportError: vi.fn(),
   fetchClaimEstimateInputs: vi.fn(() => Promise.reject(new Error('offline'))),
   account: { address: '', isConnected: false },
   chainId: 11155111,
@@ -70,6 +71,7 @@ vi.mock('./lib/transactionClient.js', () => ({
 }));
 
 vi.mock('./lib/scoreApi.js', () => ({ fetchInsuranceScore: mocks.fetchInsuranceScore }));
+vi.mock('./lib/errorReporting.js', async (importOriginal) => ({ ...(await importOriginal()), reportError: mocks.reportError }));
 vi.mock('./lib/exitRequest.js', async (importOriginal) => ({
   ...(await importOriginal()),
   fetchExitRequestedAt: vi.fn(async () => null),
@@ -595,6 +597,29 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalled());
     expect(screen.queryByRole('alertdialog', { name: 'Notice' })).not.toBeInTheDocument();
     expect(document.querySelector('.landing-error')).not.toBeInTheDocument();
+  });
+
+  it('reports a score-load failure only when the retry also fails', async () => {
+    mocks.account.address = '0x0000000000000000000000000000000000000001';
+    mocks.account.isConnected = true;
+    mocks.reportError.mockClear();
+    mocks.fetchInsuranceScore.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    mocks.fetchLandingChainData.mockResolvedValue({
+      balances: { usdc: '10', usd8: '25', savings: '0', savingsAssets: '0', coverAsset: '0', poolShares: '0', boosters: '0', insuredTokens: { 'test-msloss': '10' } },
+      pools: [coverPoolFixture()],
+      activeIncidentId: '1',
+      incident: { id: '1', tokenId: 'test-msloss', phaseDeadlineMilliseconds: Date.now() + 86_400_000, phaseWindowMilliseconds: 3 * 86_400_000, root: `0x${'00'.repeat(32)}` },
+      claim: null,
+      insurance: { tokens: LISTED_INSURANCE_TOKENS, claimBond: '10', minHoldingRequiredBlocks: '300' },
+    });
+    render(<App />);
+    const retry = await screen.findByRole('button', { name: 'Retry Score' });
+    expect(mocks.reportError).not.toHaveBeenCalledWith(expect.anything(), 'score-load');
+
+    mocks.fetchInsuranceScore.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    fireEvent.click(retry);
+    await waitFor(() => expect(mocks.reportError).toHaveBeenCalledWith(expect.any(TypeError), 'score-load'));
+    expect(mocks.reportError.mock.calls.filter(([, area]) => area === 'score-load')).toHaveLength(1);
   });
 
   it('uses loading icons for score and balance values while fetching', () => {

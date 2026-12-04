@@ -122,6 +122,9 @@ export default function App({ autoConnect = false }) {
   const [scoreError, setScoreError] = useState('');
   const [scoreRetry, setScoreRetry] = useState(0);
   const scoreRetryForcesRefresh = useRef(false);
+  // Consecutive score-load failures for the current wallet: a single failed fetch that the
+  // automatic retry fixes (dropped request while the wallet app was in front) is not reported.
+  const scoreFailures = useRef({ scope: '', count: 0 });
   const scoreRefreshAttempt = useRef('');
   const [scoreRefreshCompletedKey, setScoreRefreshCompletedKey] = useState('');
   const [chainData, setChainData] = useState(EMPTY_CHAIN_DATA);
@@ -233,12 +236,15 @@ export default function App({ autoConnect = false }) {
     cachedInsuranceScore(address, { chainId: activeNetwork.id, signal: controller.signal, refresh: scoreRetryForcesRefresh.current })
       .then(nextScore => {
         if (controller.signal.aborted || walletScopeRef.current !== requestedWalletScope) return;
+        scoreFailures.current = { scope: requestedWalletScope, count: 0 };
         setScore(scoreWithTokenBreakdown(nextScore, activeNetwork.contracts));
         setScoreStatus('ready');
       })
       .catch(error => {
         if (controller.signal.aborted || walletScopeRef.current !== requestedWalletScope || error.name === 'AbortError') return;
-        reportError(error, 'score-load');
+        const failures = scoreFailures.current.scope === requestedWalletScope ? scoreFailures.current.count + 1 : 1;
+        scoreFailures.current = { scope: requestedWalletScope, count: failures };
+        if (failures >= 2) reportError(error, 'score-load');
         setScoreStatus('error');
         setScoreError(t('app.score.loadFailed'));
       });
