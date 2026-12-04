@@ -38,7 +38,9 @@ export const COVERED_PROTOCOL_ROWS = [
   {
     id: 'susd8',
     symbol: 'sUSD8',
-    // No `underlying`, so no "?" note: its underlying, USD8, is covered as its own row.
+    underlying: 'USD8',
+    // USD8 is covered (as its own row), so the "?" omits the "not covered" note.
+    underlyingCovered: true,
     iconSrc: sUsd8Logo,
     name: 'USD8 Protected Savings',
     address: '0x79B1c5b1e024a4346D3c2F297E213118D26972f7',
@@ -275,7 +277,7 @@ export default function CoveredProtocolsTable({
                 ) : row.symbol}
                 {row.underlying ? (
                   <InfoTooltip ariaLabel={t('coveredProtocols.coverageHelpLabel', { symbol: row.symbol })} className="dashboard-help--table">
-                    {t('coveredProtocols.coverageHelp', { symbol: row.symbol, underlying: row.underlying })}
+                    {t(row.underlyingCovered ? 'coveredProtocols.coverageHelpUnderlyingCovered' : 'coveredProtocols.coverageHelp', { symbol: row.symbol, underlying: row.underlying })}
                   </InfoTooltip>
                 ) : null}
               </TableTokenCell>

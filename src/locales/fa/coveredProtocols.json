@@ -12,6 +12,7 @@
   "openTokenSite": "باز کردن سایت {token}",
   "coverageHelpLabel": "دامنه‌ی پوشش {symbol}",
   "coverageHelp": "این پوشش نرخ تبدیل {symbol} به {underlying} را در بر می‌گیرد. اگر مقدار {underlying} دریافتی شما به ازای هر {symbol} بیش از 20% کم شود، می‌توانید درخواست خسارت ثبت کنید. توجه: خودِ {underlying} پوشش داده نمی‌شود.",
+  "coverageHelpUnderlyingCovered": "این پوشش نرخ تبدیل {symbol} به {underlying} را در بر می‌گیرد. اگر مقدار {underlying} دریافتی شما به ازای هر {symbol} بیش از 20% کم شود، می‌توانید درخواست خسارت ثبت کنید.",
   "actions": {
     "fileClaim": "ثبت درخواست",
     "fileClaimFor": "ثبت درخواست خسارت برای {token}",

@@ -12,6 +12,7 @@
   "openTokenSite": "Apri {token} sul suo sito",
   "coverageHelpLabel": "Cosa include la copertura di {symbol}",
   "coverageHelp": "Copre la conversione di {symbol} in {underlying}. Se la quantità di {underlying} che ottieni per ogni {symbol} cala di oltre il 20%, puoi presentare una richiesta di risarcimento. Nota: {underlying} in sé non è coperto.",
+  "coverageHelpUnderlyingCovered": "Copre la conversione di {symbol} in {underlying}. Se la quantità di {underlying} che ottieni per ogni {symbol} cala di oltre il 20%, puoi presentare una richiesta di risarcimento.",
   "actions": {
     "fileClaim": "Presenta richiesta",
     "fileClaimFor": "Presenta richiesta per {token}",
