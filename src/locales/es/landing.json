@@ -36,6 +36,7 @@
     "totalHelpLabel": "Acerca de la puntuación de seguro total",
     "totalHelp": "Tu puntuación de seguro total, sumando todos tus activos. Las actualizaciones pueden retrasarse unos 13–19 minutos mientras se finalizan los bloques de Ethereum.",
     "loading": "Cargando la puntuación de seguro",
+    "loadingNote": "Puede tardar un poco…",
     "cooldownIn": "+{amount} de puntuación disponible en {duration}",
     "cooldownAfterHolding": "+{amount} de puntuación disponible tras el período de tenencia",
     "holdingPeriod": "el período de tenencia"

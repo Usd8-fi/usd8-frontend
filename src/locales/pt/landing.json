@@ -36,6 +36,7 @@
     "totalHelpLabel": "Sobre o score de seguro total",
     "totalHelp": "Seu score de seguro total, somando tudo o que você mantém. A atualização pode atrasar cerca de 13–19 minutos enquanto os blocos do Ethereum são finalizados.",
     "loading": "Carregando o score de seguro",
+    "loadingNote": "Pode demorar um pouco…",
     "cooldownIn": "+{amount} disponível em {duration}",
     "cooldownAfterHolding": "+{amount} disponível após o período de carência",
     "holdingPeriod": "o período de carência"

@@ -36,6 +36,7 @@
     "totalHelpLabel": "Informazioni sul punteggio assicurativo totale",
     "totalHelp": "Il punteggio assicurativo totale maturato con tutte le tue posizioni. Gli aggiornamenti possono arrivare con circa 13–19 minuti di ritardo, il tempo necessario alla finalizzazione dei blocchi di Ethereum.",
     "loading": "Caricamento del punteggio assicurativo",
+    "loadingNote": "Potrebbe volerci un po'…",
     "cooldownIn": "+{amount} disponibili tra {duration}",
     "cooldownAfterHolding": "+{amount} disponibili dopo il periodo di detenzione",
     "holdingPeriod": "il periodo di detenzione"

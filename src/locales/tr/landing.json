@@ -36,6 +36,7 @@
     "totalHelpLabel": "Toplam sigorta puanı hakkında",
     "totalHelp": "Tüm varlıklarınızdan kazandığınız toplam sigorta puanı. Ethereum blokları kesinleşirken puan güncellemeleri yaklaşık 13–19 dakika gecikebilir.",
     "loading": "Sigorta puanı yükleniyor",
+    "loadingNote": "Biraz sürebilir…",
     "cooldownIn": "+{amount} puan {duration} sonra kullanılabilir",
     "cooldownAfterHolding": "+{amount} puan elde tutma süresi dolunca kullanılabilir",
     "holdingPeriod": "elde tutma süresinden"

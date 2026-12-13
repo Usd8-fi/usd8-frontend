@@ -36,6 +36,7 @@
     "totalHelpLabel": "Về tổng điểm bảo hiểm",
     "totalHelp": "Tổng điểm bảo hiểm bạn tích lũy được từ mọi khoản nắm giữ. Điểm có thể cập nhật chậm khoảng 13–19 phút trong lúc chờ các block Ethereum được chốt.",
     "loading": "Đang tải điểm bảo hiểm",
+    "loadingNote": "Có thể mất một lúc…",
     "cooldownIn": "+{amount} khả dụng sau {duration}",
     "cooldownAfterHolding": "+{amount} khả dụng sau thời gian nắm giữ",
     "holdingPeriod": "thời gian nắm giữ"

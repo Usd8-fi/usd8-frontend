@@ -36,6 +36,7 @@
     "totalHelpLabel": "關於保險積分總額",
     "totalHelp": "你所有持有的資產累計獲得的保險積分總額。由於需要等待以太坊區塊最終確認，積分更新可能會延遲約13–19分鐘。",
     "loading": "正在載入保險積分",
+    "loadingNote": "可能需要一些時間…",
     "cooldownIn": "+{amount}將於{duration}後可用",
     "cooldownAfterHolding": "+{amount}將於持有期結束後可用",
     "holdingPeriod": "持有期"

@@ -36,6 +36,7 @@
     "totalHelpLabel": "Info zum gesamten Versicherungsscore",
     "totalHelp": "Ihr insgesamt erworbener Versicherungsscore über alle Bestände. Aktualisierungen können sich um etwa 13–19 Minuten verzögern, bis die Ethereum-Blöcke finalisiert sind.",
     "loading": "Versicherungsscore wird geladen",
+    "loadingNote": "Kann etwas dauern…",
     "cooldownIn": "+{amount} verfügbar in {duration}",
     "cooldownAfterHolding": "+{amount} verfügbar nach der Haltedauer",
     "holdingPeriod": "der Haltedauer"

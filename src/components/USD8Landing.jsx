@@ -62,7 +62,13 @@ function scoreSnapshotMilliseconds(score) {
 function ScoreValue({ loading, value, decimals = 1 }) {
   const { t } = useTranslation();
   if (loading) {
-    return <LoadingSpinner label={t('landing.score.loading')} />;
+    // Fresh scores replay chain history and can take ~10-20s; say so.
+    return (
+      <span className="score-loading">
+        <LoadingSpinner label={t('landing.score.loading')} />
+        <span className="score-loading-note">{t('landing.score.loadingNote')}</span>
+      </span>
+    );
   }
   // translate="no": see MetricValue (browser translation vs. a ticking text node).
   return <span translate="no">{value === null || value === undefined || value === '' ? displayValue(value) : formatScore(value, decimals)}</span>;

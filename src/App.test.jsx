@@ -1564,6 +1564,7 @@ describe('App', () => {
     const total = screen.getByText('Your Insurance Score').parentElement;
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalled());
     expect(within(total).getByRole('status', { name: 'Loading insurance score' })).toBeInTheDocument();
+    expect(total).toHaveTextContent('May take a while…');
     expect(total).not.toHaveTextContent('100.0');
 
     chainData.resolve({

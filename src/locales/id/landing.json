@@ -36,6 +36,7 @@
     "totalHelpLabel": "Tentang total skor asuransi",
     "totalHelp": "Total skor asuransi yang Anda kumpulkan dari semua aset yang Anda pegang. Pembaruan skor bisa tertunda sekitar 13–19 menit selama blok Ethereum menunggu finalitas.",
     "loading": "Memuat skor asuransi",
+    "loadingNote": "Mungkin perlu waktu…",
     "cooldownIn": "+{amount} tersedia dalam {duration}",
     "cooldownAfterHolding": "+{amount} tersedia setelah periode kepemilikan",
     "holdingPeriod": "periode kepemilikan"

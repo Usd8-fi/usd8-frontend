@@ -389,6 +389,20 @@ a:focus-visible {
   animation: usd8-spin 700ms linear infinite;
 }
 
+.score-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-loading-note {
+  color: var(--text);
+  opacity: 0.6;
+  font-size: var(--font-small);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 @keyframes usd8-spin {
   to { transform: rotate(360deg); }
 }

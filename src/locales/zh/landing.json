@@ -36,6 +36,7 @@
     "totalHelpLabel": "关于保险积分总额",
     "totalHelp": "你通过所有持仓累计获得的保险积分总额。以太坊区块需要等待最终确认，因此积分更新可能有约13–19分钟的延迟。",
     "loading": "正在加载保险积分",
+    "loadingNote": "可能需要一些时间…",
     "cooldownIn": "+{amount}将于{duration}后可用",
     "cooldownAfterHolding": "+{amount}将在持有期结束后可用",
     "holdingPeriod": "持有期"

@@ -36,6 +36,7 @@
     "totalHelpLabel": "À propos de votre score d’assurance total",
     "totalHelp": "Votre score d’assurance total, cumulé sur l’ensemble de vos avoirs. Sa mise à jour peut prendre environ 13 à 19 minutes, le temps que les blocs Ethereum soient finalisés.",
     "loading": "Chargement du score d’assurance",
+    "loadingNote": "Peut prendre un moment…",
     "cooldownIn": "Disponible dans {duration} : +{amount}",
     "cooldownAfterHolding": "Disponible après la période de détention : +{amount}",
     "holdingPeriod": "la période de détention"

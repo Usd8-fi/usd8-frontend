@@ -36,6 +36,7 @@
     "totalHelpLabel": "총 보험 점수 안내",
     "totalHelp": "보유한 모든 자산으로 적립한 총 보험 점수입니다. Ethereum 블록이 확정되기까지 점수 반영이 13~19분 정도 늦어질 수 있습니다.",
     "loading": "보험 점수를 불러오는 중",
+    "loadingNote": "시간이 걸릴 수 있습니다…",
     "cooldownIn": "{duration} 후 +{amount} 사용 가능",
     "cooldownAfterHolding": "보유 기간이 지나면 +{amount} 사용 가능",
     "holdingPeriod": "보유 기간"

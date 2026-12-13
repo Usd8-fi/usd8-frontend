@@ -36,6 +36,7 @@
     "totalHelpLabel": "About total insurance score",
     "totalHelp": "Your total insurance score earned across all holdings. Score updates may be delayed by around 13–19 minutes while Ethereum blocks finalize.",
     "loading": "Loading insurance score",
+    "loadingNote": "May take a while…",
     "cooldownIn": "+{amount} available in {duration}",
     "cooldownAfterHolding": "+{amount} available after the holding period",
     "holdingPeriod": "the holding period"
