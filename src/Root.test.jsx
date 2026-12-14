@@ -28,6 +28,12 @@ describe('wallet startup', () => {
     expect(mocks.prepare).not.toHaveBeenCalled();
     await waitFor(() => expect(mocks.prepare).toHaveBeenCalledTimes(1));
   });
+  it('restores a session wagmi cleared after a late wallet missed the last restore', async () => {
+    localStorage.setItem('wagmi.store', JSON.stringify({ state: { current: null } }));
+    localStorage.setItem('usd8.walletSession', 'io.ambire');
+    render(<Root />);
+    await waitFor(() => expect(mocks.prepare).toHaveBeenCalledTimes(1));
+  });
   it('does not serve the system dashboard on the public site (local-only now)', async () => {
     window.location.hash = '#system-dashboard';
     render(<Root />);

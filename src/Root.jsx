@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PublicApp from './PublicApp.jsx';
 import ActivityTicker from './components/ActivityTicker.jsx';
 import { t } from './lib/i18n.js';
+import { hasSavedSession } from './lib/walletSession.js';
 
 export default function Root() {
   const [runtime, setRuntime] = useState(null);
@@ -25,9 +26,7 @@ export default function Root() {
   }
   useEffect(() => {
     // Restore an existing Wagmi session after the public page has painted.
-    let saved;
-    try { saved = JSON.parse(localStorage.getItem('wagmi.store')); } catch { return; }
-    if (!saved?.state?.current) return;
+    if (!hasSavedSession()) return;
     const timer = setTimeout(() => connect(false), 100);
     return () => clearTimeout(timer);
   }, []);
