@@ -32,6 +32,7 @@
   },
   "amount": {
     "invalidNumber": "Lütfen geçerli bir sayı girin.",
+    "ambiguousSeparator": "Belirsiz tutar. {thousands} veya {decimal} yazın.",
     "tooManyDecimals": "En fazla {decimals} ondalık basamak kullanın.",
     "noBalance": {
       "deposit": "Yatırabileceğiniz {token} bakiyeniz yok.",

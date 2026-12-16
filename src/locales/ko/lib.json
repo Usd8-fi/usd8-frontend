@@ -21,6 +21,7 @@
   },
   "amount": {
     "invalidNumber": "올바른 숫자를 입력하세요.",
+    "ambiguousSeparator": "금액이 모호합니다. {thousands} 또는 {decimal}(으)로 입력하세요.",
     "tooManyDecimals": "소수점 이하는 최대 {decimals}자리까지 사용할 수 있습니다.",
     "noBalance": {
       "deposit": "예치할 수 있는 {token} 잔액이 없습니다.",

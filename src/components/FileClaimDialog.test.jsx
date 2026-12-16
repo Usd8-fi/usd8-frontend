@@ -209,8 +209,40 @@ describe('FileClaimDialog', () => {
     const score = screen.getByLabelText('Insurance Score to Spend');
     expect(score).toHaveAttribute('type', 'text');
     expect(score).toHaveValue('131239.80');
-    fireEvent.change(score, { target: { value: '131,239.8999' } });
+    fireEvent.change(score, { target: { value: '131239.8999' } });
     expect(score).toHaveValue('131239.89');
+    fireEvent.change(score, { target: { value: '131 239.8999' } });
+    expect(score).toHaveValue('131239.89');
+  });
+
+  it('reads spaces and thousands commas in claim inputs and refuses to guess 1,000', () => {
+    const onSubmit = vi.fn();
+    render(
+      <FileClaimDialog
+        token="aave-sgho"
+        insuredTokens={[{ id: 'aave-sgho', symbol: 'sGHO', balance: '5000' }]}
+        availableScore="200000"
+        availableBoosters="0"
+        onClose={vi.fn()}
+        onSubmit={onSubmit}
+      />,
+    );
+
+    const amount = screen.getByLabelText('Insured sGHO amount');
+    const score = screen.getByLabelText('Insurance Score to Spend');
+    const submit = screen.getByRole('button', { name: 'File Claim' });
+    fireEvent.change(amount, { target: { value: '1,000' } });
+    expect(amount).toHaveValue('1,000');
+    fireEvent.click(submit);
+    expect(document.getElementById(submit.getAttribute('aria-describedby')))
+      .toHaveTextContent('Unclear amount. Type 1000 or 1.000.');
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    fireEvent.change(amount, { target: { value: '1 000,5' } });
+    fireEvent.change(score, { target: { value: '131,239.8999' } });
+    expect(score).toHaveValue('131,239.8999');
+    fireEvent.submit(submit.closest('form'));
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ amount: '1000.5', scoreToSpend: '131239.89' }));
   });
 
   it('explains that an ineligible claimant loses the anti-spam claim bond', () => {

@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "有効な数値を入力してください。",
+    "ambiguousSeparator": "金額があいまいです。{thousands} または {decimal} と入力してください。",
     "tooManyDecimals": "小数点以下は{decimals}桁までで入力してください。",
     "noBalance": {
       "deposit": "預け入れできる{token}がありません。",

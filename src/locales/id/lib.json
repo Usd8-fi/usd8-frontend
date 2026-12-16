@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "Masukkan angka yang valid.",
+    "ambiguousSeparator": "Jumlah tidak jelas. Ketik {thousands} atau {decimal}.",
     "tooManyDecimals": "Gunakan maksimal {decimals} angka desimal.",
     "noBalance": {
       "deposit": "Anda tidak memiliki {token} yang bisa disetor.",

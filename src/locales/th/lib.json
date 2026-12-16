@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "โปรดใส่ตัวเลขที่ถูกต้อง",
+    "ambiguousSeparator": "จำนวนไม่ชัดเจน พิมพ์ {thousands} หรือ {decimal}",
     "tooManyDecimals": "ใส่ทศนิยมได้ไม่เกิน {decimals} ตำแหน่ง",
     "noBalance": {
       "deposit": "คุณไม่มี {token} ที่ฝากได้",

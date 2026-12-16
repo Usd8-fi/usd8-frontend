@@ -2543,6 +2543,41 @@ describe('App', () => {
     expect(await screen.findByText('Redemption confirmed on Sepolia.')).toBeInTheDocument();
   });
 
+  it('redeems a pasted amount with spaces or a decimal comma and refuses to guess 12,500', async () => {
+    mocks.account.address = '0x0000000000000000000000000000000000000001';
+    mocks.account.isConnected = true;
+    mocks.readContract.mockResolvedValue(1_000_000_000_000_000_000n);
+    mocks.writeContractAsync.mockResolvedValueOnce(
+      '0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc',
+    );
+    render(<App />);
+
+    await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', { name: 'Redeem' }));
+    const dialog = screen.getByRole('dialog', { name: 'Redeem USD8' });
+    const input = within(dialog).getByLabelText('USD8 amount');
+    const submit = within(dialog).getByRole('button', { name: 'Redeem' });
+
+    fireEvent.change(input, { target: { value: '12,500' } });
+    expect(input).toHaveValue('12,500');
+    fireEvent.click(submit);
+    expect(availabilityTooltip(submit)).toHaveTextContent('Unclear amount. Type 12500 or 12.500.');
+    expect(mocks.writeContractAsync).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: '1,5' } });
+    await waitFor(() => expect(within(dialog).getByLabelText('USDC output')).toHaveTextContent('1.5'));
+    fireEvent.change(input, { target: { value: ' 1\u00a0.5 ' } });
+    expect(input).toHaveValue(' 1\u00a0.5 ');
+    await waitFor(() => expect(within(dialog).getByLabelText('USDC output')).toHaveTextContent('1.5'));
+    fireEvent.click(submit);
+
+    await waitFor(() => expect(mocks.writeContractAsync).toHaveBeenCalledOnce());
+    expect(mocks.writeContractAsync).toHaveBeenCalledWith(expect.objectContaining({
+      functionName: 'redeemUSD8',
+      args: [1_500_000_000_000_000_000n, 1_500_000n],
+    }));
+  });
+
   it('shows transaction progress and success in the shared toast', async () => {
     mocks.account.address = '0x0000000000000000000000000000000000000001';
     mocks.account.isConnected = true;

@@ -54,6 +54,7 @@
   },
   "amount": {
     "invalidNumber": "Введите корректное число.",
+    "ambiguousSeparator": "Неоднозначная сумма. Введите {thousands} или {decimal}.",
     "tooManyDecimals": "Максимум знаков после точки: {decimals}.",
     "noBalance": {
       "deposit": "У вас нет {token}, которые можно внести.",

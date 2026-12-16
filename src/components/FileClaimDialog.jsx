@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from '../lib/i18n.js';
 import { claimLifecycle } from '../lib/claimLifecycle.js';
 import { docsUrl } from '../lib/docsLinks.js';
-import { decimalInputValue, displayAvailableBalance } from '../lib/displayAvailableBalance.js';
+import { displayAvailableBalance } from '../lib/displayAvailableBalance.js';
+import { parseAmountInput } from '../lib/amountInput.js';
 import { tokenAmountExceedsBalance } from '../lib/tokenAmount.js';
 import AvailabilityAction from './AvailabilityAction.jsx';
 import InfoTooltip from './InfoTooltip.jsx';
@@ -27,6 +28,13 @@ function insuranceScoreInputValue(value) {
   const decimalIndex = normalized.indexOf('.');
   if (decimalIndex < 0) return normalized;
   return `${normalized.slice(0, decimalIndex)}.${normalized.slice(decimalIndex + 1, decimalIndex + 3)}`;
+}
+
+// The score box keeps what was typed (commas are judged on the whole entry),
+// but a plain decimal is still cut to two places as the user types.
+function scoreInputText(value) {
+  const plain = String(value ?? '').replace(/[\s\u00a0\u2007\u2009\u202f_'\u2019]/g, '');
+  return /^(?:\d+\.?\d*|\.\d+)$/.test(plain) ? insuranceScoreInputValue(plain) : String(value ?? '');
 }
 
 function isPositiveDecimal(value) {
@@ -142,13 +150,21 @@ export default function FileClaimDialog({
     ? insuredTokens
     : [{ id: token, symbol: token, balance: '0' }];
   const selectedToken = tokenOptions.find((option) => option.id === token || option.symbol === token) || tokenOptions[0];
-  const [amount, setAmount] = useState(() => defaultTokenAmount(selectedToken.balance));
-  const [scoreToSpend, setScoreToSpend] = useState(() => insuranceScoreInputValue(availableScore));
+  const [amountText, setAmountText] = useState(() => defaultTokenAmount(selectedToken.balance));
+  const [scoreText, setScoreText] = useState(() => insuranceScoreInputValue(availableScore));
+  const parsedAmount = parseAmountInput(amountText);
+  const parsedScore = parseAmountInput(scoreText);
+  const { amount } = parsedAmount;
+  const scoreToSpend = insuranceScoreInputValue(parsedScore.amount);
   const [boosterAmount, setBoosterAmount] = useState(() => defaultBoosterAmount(availableBoosters));
   const availableScoreValue = normalizedDecimal(availableScore);
   const hasAvailableScore = isPositiveDecimal(availableScoreValue);
+  const ambiguousInput = [parsedAmount, parsedScore].find((parsed) => parsed.ambiguous);
   const claimUnavailableReason = submitUnavailableReason
     || (!hasAvailableScore ? t('fileClaim.validation.noAvailableScore') : '')
+    || (ambiguousInput
+      ? t('lib.amount.ambiguousSeparator', { thousands: ambiguousInput.thousands, decimal: ambiguousInput.decimal })
+      : '')
     || (tokenAmountExceedsBalance(amount, selectedToken.balance)
       ? t('fileClaim.validation.amountExceedsBalance', { symbol: selectedToken.symbol })
       : '')
@@ -255,7 +271,7 @@ export default function FileClaimDialog({
     : liveClaimStatus?.state === 'settlement-open' ? [['settleAllClaims', onSettle]] : [];
 
   useEffect(() => {
-    setScoreToSpend(insuranceScoreInputValue(availableScoreValue));
+    setScoreText(insuranceScoreInputValue(availableScoreValue));
   }, [availableScoreValue]);
 
   useEffect(() => {
@@ -456,10 +472,10 @@ export default function FileClaimDialog({
                   min="0"
                   step="any"
                   type="text"
-                  value={amount}
+                  value={amountText}
                   onChange={(event) => {
                     onClearStatus?.();
-                    setAmount(decimalInputValue(event.target.value));
+                    setAmountText(event.target.value);
                   }}
                 />
                 <small>
@@ -489,12 +505,11 @@ export default function FileClaimDialog({
                   id="file-claim-score"
                   aria-label={t('fileClaim.form.scoreLabel')}
                   inputMode="decimal"
-                  pattern="[0-9,]*[.]?[0-9]*"
                   type="text"
-                  value={scoreToSpend}
+                  value={scoreText}
                   onChange={(event) => {
                     onClearStatus?.();
-                    setScoreToSpend(insuranceScoreInputValue(decimalInputValue(event.target.value)));
+                    setScoreText(scoreInputText(event.target.value));
                   }}
                 />
                 <small>{t('fileClaim.form.available', { amount: displayAvailableBalance(availableScore) })}</small>

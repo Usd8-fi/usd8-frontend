@@ -21,6 +21,7 @@
   },
   "amount": {
     "invalidNumber": "請輸入有效的數字。",
+    "ambiguousSeparator": "金額不明確。請輸入 {thousands} 或 {decimal}。",
     "tooManyDecimals": "最多只能輸入{decimals}位小數。",
     "noBalance": {
       "deposit": "你沒有可存入的{token}。",

@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "Bitte geben Sie eine gültige Zahl ein.",
+    "ambiguousSeparator": "Unklarer Betrag. Gib {thousands} oder {decimal} ein.",
     "tooManyDecimals": "Höchstens {decimals} Nachkommastellen erlaubt.",
     "noBalance": {
       "deposit": "Kein {token} zum Einzahlen verfügbar.",

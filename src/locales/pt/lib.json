@@ -43,6 +43,7 @@
   },
   "amount": {
     "invalidNumber": "Informe um número válido.",
+    "ambiguousSeparator": "Valor ambíguo. Digite {thousands} ou {decimal}.",
     "tooManyDecimals": "Use no máximo {decimals} casas decimais.",
     "noBalance": {
       "deposit": "Você não tem {token} disponível para depositar.",

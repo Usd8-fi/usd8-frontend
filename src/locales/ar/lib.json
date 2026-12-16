@@ -76,6 +76,7 @@
   },
   "amount": {
     "invalidNumber": "يُرجى إدخال رقم صحيح.",
+    "ambiguousSeparator": "المبلغ غير واضح. اكتب {thousands} أو {decimal}.",
     "tooManyDecimals": "الحد الأقصى للخانات العشرية: {decimals}.",
     "noBalance": {
       "deposit": "ليس لديك أي رصيد {token} متاح للإيداع.",

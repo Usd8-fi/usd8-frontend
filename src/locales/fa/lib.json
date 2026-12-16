@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "لطفاً یک عدد معتبر وارد کنید.",
+    "ambiguousSeparator": "مبلغ مبهم است. {thousands} یا {decimal} را وارد کنید.",
     "tooManyDecimals": "حداکثر {decimals} رقم اعشار مجاز است.",
     "noBalance": {
       "deposit": "هیچ {token} قابل استفاده‌ای برای واریز ندارید.",

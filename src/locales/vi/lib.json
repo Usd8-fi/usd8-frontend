@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "Vui lòng nhập một số hợp lệ.",
+    "ambiguousSeparator": "Số tiền không rõ ràng. Nhập {thousands} hoặc {decimal}.",
     "tooManyDecimals": "Chỉ được nhập tối đa {decimals} chữ số thập phân.",
     "noBalance": {
       "deposit": "Bạn không có {token} nào để nạp.",

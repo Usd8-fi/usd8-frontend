@@ -54,6 +54,7 @@
   },
   "amount": {
     "invalidNumber": "Введіть коректне число.",
+    "ambiguousSeparator": "Неоднозначна сума. Введіть {thousands} або {decimal}.",
     "tooManyDecimals": "Забагато знаків після крапки (максимум — {decimals}).",
     "noBalance": {
       "deposit": "У вас немає доступних {token} для депозиту.",

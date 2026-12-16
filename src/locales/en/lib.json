@@ -28,6 +28,7 @@
   },
   "amount": {
     "invalidNumber": "Please enter a valid number.",
+    "ambiguousSeparator": "Unclear amount. Type {thousands} or {decimal}.",
     "tooManyDecimals": "Use at most {decimals} decimal places.",
     "noBalance": {
       "deposit": "You do not have any {token} available to deposit.",

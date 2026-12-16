@@ -5,7 +5,8 @@ import { useTranslation } from '../lib/i18n.js';
 import AvailabilityAction from './AvailabilityAction.jsx';
 import { useDialogFocus } from './useDialogFocus.js';
 import { defaultTokenAmount, poolActionState, tokenAmountValidationReason } from '../lib/actionRules.js';
-import { decimalInputValue, displayAvailableBalance } from '../lib/displayAvailableBalance.js';
+import { displayAvailableBalance } from '../lib/displayAvailableBalance.js';
+import { parseAmountInput } from '../lib/amountInput.js';
 import { docsUrl } from '../lib/docsLinks.js';
 import { durationAdjective } from '../lib/durations.js';
 import { cooldownProgressPercent, fetchExitRequestedAt } from '../lib/exitRequest.js';
@@ -21,6 +22,11 @@ function DialogCloseButton({ label, onClose }) {
   );
 }
 
+// Inline reason for an amount like 1,000 that reads as either a thousand or one.
+function ambiguousAmountReason(t, parsed) {
+  return parsed.ambiguous ? t('lib.amount.ambiguousSeparator', { thousands: parsed.thousands, decimal: parsed.decimal }) : '';
+}
+
 export function Usd8ActionDialog({ quoteRate, mode, usdcBalance, usd8Balance, onInputChange, onClose, onSubmit, submitUnavailableReason = '' }) {
   const { t } = useTranslation();
   const minting = mode === 'mint';
@@ -29,8 +35,11 @@ export function Usd8ActionDialog({ quoteRate, mode, usdcBalance, usd8Balance, on
   const inputToken = minting ? 'USDC' : 'USD8';
   const outputToken = minting ? 'USD8' : 'USDC';
   const availableBalance = minting ? usdcBalance : usd8Balance;
-  const [amount, setAmount] = useState(() => defaultTokenAmount(availableBalance));
+  const [amountText, setAmountText] = useState(() => defaultTokenAmount(availableBalance));
+  const parsedAmount = parseAmountInput(amountText);
+  const { amount } = parsedAmount;
   const amountUnavailableReason = submitUnavailableReason
+    || ambiguousAmountReason(t, parsedAmount)
     || tokenAmountValidationReason(amount, availableBalance, inputToken, minting ? 'mint USD8' : 'redeem USD8', minting ? 6 : 18)
     || (!minting && redemptionQuote(amount, quoteRate) === null ? t('transactions.usd8.waitingForQuote') : '');
 
@@ -55,9 +64,9 @@ export function Usd8ActionDialog({ quoteRate, mode, usdcBalance, usd8Balance, on
                 min="0"
                 step="any"
                 type="text"
-                value={amount}
+                value={amountText}
                 onChange={(event) => {
-                  setAmount(decimalInputValue(event.target.value));
+                  setAmountText(event.target.value);
                   onInputChange?.();
                 }}
               />
@@ -109,9 +118,12 @@ export function SavingsActionDialog({ mode, sharePrice, usd8Balance, shareBalanc
   const inputToken = depositing ? 'USD8' : 'sUSD8';
   const outputToken = depositing ? 'sUSD8' : 'USD8';
   const availableBalance = depositing ? usd8Balance : shareBalance;
-  const [amount, setAmount] = useState(() => defaultTokenAmount(availableBalance));
+  const [amountText, setAmountText] = useState(() => defaultTokenAmount(availableBalance));
+  const parsedAmount = parseAmountInput(amountText);
+  const { amount } = parsedAmount;
   const quote = savingsQuote(mode, amount, sharePrice);
   const amountUnavailableReason = submitUnavailableReason
+    || ambiguousAmountReason(t, parsedAmount)
     || tokenAmountValidationReason(amount, availableBalance, inputToken, depositing ? 'deposit' : 'withdraw', 18)
     || (quote === null ? t('transactions.savings.waitingForPrice') : '');
   // No Escape close either: only the × button closes this dialog.
@@ -136,9 +148,9 @@ export function SavingsActionDialog({ mode, sharePrice, usd8Balance, shareBalanc
                 min="0"
                 step="any"
                 type="text"
-                value={amount}
+                value={amountText}
                 onChange={(event) => {
-                  setAmount(decimalInputValue(event.target.value));
+                  setAmountText(event.target.value);
                   onInputChange?.();
                 }}
               />
@@ -271,7 +283,9 @@ export function PoolActionDialog({
   const inputToken = depositing ? assetSymbol : shareSymbol;
   const available = depositing ? coverAssetBalance : availableForCooldown ?? poolShareBalance;
 
-  const [amount, setAmount] = useState(() => defaultTokenAmount(available));
+  const [amountText, setAmountText] = useState(() => defaultTokenAmount(available));
+  const parsedAmount = parseAmountInput(amountText);
+  const { amount } = parsedAmount;
   const amountEdited = useRef(false);
   const estimatedAssets = poolRedemptionQuote(amount, withdrawalQuote, shareDecimals);
   const estimatedOutput = estimatedAssets === null ? UNKNOWN_VALUE
@@ -283,7 +297,7 @@ export function PoolActionDialog({
     cooldownTiming,
     cooldownReady,
     hasWithdrawAvailable,
-    amountUnavailableReason,
+    amountUnavailableReason: amountStateReason,
     withdrawUnavailableReason,
   } = poolActionState({
     mode,
@@ -304,11 +318,14 @@ export function PoolActionDialog({
     submitUnavailableReason,
     shareDecimals,
   });
+  const amountUnavailableReason = submitUnavailableReason
+    || (withdrawingEarnings ? '' : ambiguousAmountReason(t, parsedAmount))
+    || amountStateReason;
   const displayedWithdrawAvailable = (cooldownCompleteWaitingForClaims ? inCooldownAssets : availableForWithdrawAssets) ?? UNKNOWN_VALUE;
   const displayedCooldownBalance = cooldownCompleteWaitingForClaims ? '0' : inCooldownAssets ?? UNKNOWN_VALUE;
 
   useEffect(() => {
-    if (!amountEdited.current) setAmount(defaultTokenAmount(available));
+    if (!amountEdited.current) setAmountText(defaultTokenAmount(available));
   }, [available]);
 
   useEffect(() => {
@@ -346,10 +363,10 @@ export function PoolActionDialog({
                   min="0"
                   step="any"
                   type="text"
-                  value={amount}
+                  value={amountText}
                   onChange={(event) => {
                     amountEdited.current = true;
-                    setAmount(decimalInputValue(event.target.value));
+                    setAmountText(event.target.value);
                     onInputChange?.();
                   }}
                 />
