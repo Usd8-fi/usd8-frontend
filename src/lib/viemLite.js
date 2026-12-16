@@ -16,6 +16,7 @@ export { createClient } from 'viem-esm/clients/createClient.js';
 export { getBlock } from 'viem-esm/actions/public/getBlock.js';
 export { getBlockNumber } from 'viem-esm/actions/public/getBlockNumber.js';
 export { getLogs } from 'viem-esm/actions/public/getLogs.js';
+export { decodeEventLog } from 'viem-esm/utils/abi/decodeEventLog.js';
 export { multicall } from 'viem-esm/actions/public/multicall.js';
 export { readContract } from 'viem-esm/actions/public/readContract.js';
 export { call } from 'viem-esm/actions/public/call.js';

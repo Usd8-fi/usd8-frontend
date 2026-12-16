@@ -185,15 +185,17 @@ const NETWORKS = Object.freeze({
     rpcUrl: import.meta.env.VITE_MAINNET_RPC_URL || 'https://ethereum-rpc.publicnode.com',
     // Used in order, only when the one before fails (403, 429, 5xx, timeout).
     // PublicNode refuses state older than a few minutes and logs older than
-    // about a day, so every history read (cover pool APY and charts) lands here.
-    // MEV Blocker: archive state, full-range eth_getLogs and batches, and held
-    // up under burst load. Tenderly: same features but rate limits after ~15
-    // quick requests. Keyless dRPC: archive state only (logs capped on free).
+    // about a day, so every older read lands here. Since Dec 2026 the keyless
+    // endpoints cap eth_getLogs (MEV Blocker 10,000 blocks and rate-limited,
+    // Tenderly 1,500, dRPC 100) but still serve archive state.
     // All verified CORS-open for usd8.fi.
     rpcFallbackUrls: ['https://rpc.mevblocker.io', 'https://mainnet.gateway.tenderly.co', 'https://eth.drpc.org'],
-    // The fallbacks above answer eth_getLogs over the whole cover pool history
-    // in one request, so history reads try that before 10k-block chunks.
+    // History reads try one whole-range eth_getLogs before 10k-block chunks.
     wideLogQueries: true,
+    // Cover pool APY history: the score server's daily snapshot first, then
+    // Blockscout's log index, then RPC logs (see poolRewardWindow).
+    poolHistoryApi: true,
+    poolHistoryFromExplorer: true,
     explorerApiUrl: 'https://eth.blockscout.com/api/v2',
     contracts: MAINNET_CONTRACTS,
     payoutAssets: MAINNET_PAYOUT_ASSETS,

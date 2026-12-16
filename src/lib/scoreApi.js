@@ -2,12 +2,8 @@ import { formatUnits, getAddress, isAddress } from 'viem';
 import { sepolia } from './viemLite.js';
 import { getProtocolNetwork } from './networkConfig.js';
 
-export const DEFAULT_SCORE_API_URL = 'https://j9j79vdvkj.execute-api.eu-central-1.amazonaws.com';
-
-export function scoreApiBaseUrl(hostname = globalThis.location?.hostname, override = import.meta.env.VITE_SCORE_API_URL) {
-  if (override) return override.replace(/\/$/, '');
-  return ['localhost', '127.0.0.1', '[::1]', '::1'].includes(hostname) ? '/api' : DEFAULT_SCORE_API_URL;
-}
+import { scoreApiBaseUrl } from './scoreApiUrl.js';
+export { DEFAULT_SCORE_API_URL, scoreApiBaseUrl } from './scoreApiUrl.js';
 
 const SCORE_DECIMALS = 18;
 const LEGACY_SEPOLIA_CHAIN_ID = sepolia.id;

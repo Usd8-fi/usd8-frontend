@@ -103,6 +103,7 @@ export default defineConfig(({ mode }) => {
     hmr: false,
     proxy: {
       '/api/score': scoreProxy,
+      '/api/pools': scoreProxy,
       '/api/claims-mainnet': mainnetClaimProxy,
       '/api/claims': claimProxy,
       '/docs': {

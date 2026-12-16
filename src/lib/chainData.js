@@ -6,7 +6,8 @@ import { fetchJson } from './requestUtils.js';
 import { fetchLogsInChunks, incrementalLogs } from './history.js';
 export { fetchLogsInChunks } from './history.js';
 import { poolAbi, defiInsuranceAbi, priceOracleAbi, claimRegisteredEvent, claimCancelledEvent } from './readAbis.js';
-import { fallback, formatUnits, http, zeroAddress } from './viemLite.js';
+import { decodeEventLog, fallback, formatUnits, http, zeroAddress } from './viemLite.js';
+import { fetchPoolHistorySnapshot } from './poolHistoryApi.js';
 import { createReadClient } from './readClient.js';
 import { getNetwork, getProtocolNetwork, SEPOLIA_CONTRACTS } from './networkConfig.js';
 import { t } from './i18n.js';
@@ -389,73 +390,161 @@ async function readTrailingRewardApr(poolAddress, price, priceDecimals, chainId,
   const address = poolAddress.toLowerCase();
   const config = network.contracts.coverPools.find((pool) => pool.address.toLowerCase() === address);
   return cachedData(protocolKey(network, 'apr-rpc', address), async ({ signal: querySignal }) => {
-    const client = readClientFor(chainId);
-    const head = await client.getBlock({ blockTag: 'latest' });
-    checkAbort(querySignal);
-    const windowBlocks = BigInt(TRAILING_WINDOW_SECONDS) / BLOCK_SECONDS;
-    const earliest = head.number > windowBlocks ? head.number - windowBlocks : 0n;
-    const deployBlock = config?.deployBlock === undefined ? earliest : BigInt(config.deployBlock);
-    const startBlock = deployBlock > earliest ? deployBlock : earliest;
-    const read = (functionName) => client.readContract({ address, abi: rewardStateAbi, functionName, blockNumber: startBlock });
-    const [start, assets, rate, finish, supplyAtStart, escrowAtStart] = await Promise.all([
-      client.getBlock({ blockNumber: startBlock }), read('totalAssets'), read('rewardRate'), read('periodFinish'),
-      read('totalSupply'),
-      client.readContract({ address, abi: rewardStateAbi, functionName: 'balanceOf', args: [address], blockNumber: startBlock }),
-    ]);
-    const logs = await fetchLogsInChunks(client, { address, events: poolHistoryEvents }, startBlock + 1n, head.number, { signal: querySignal, wide: Boolean(network.wideLogQueries) });
-    const blockNumbers = [...new Set(logs.map((log) => log.blockNumber))];
-    const blocks = await Promise.all(blockNumbers.map((blockNumber) => client.getBlock({ blockNumber })));
-    const timeOf = new Map(blocks.map((block) => [block.number, Number(block.timestamp)]));
-    const startSeconds = Number(start.timestamp);
-    const events = [
-      { timestamp: startSeconds, logIndex: -2, type: 'deposit', assets, shares: supplyAtStart },
-      { timestamp: startSeconds, logIndex: -2, type: 'escrow', shares: escrowAtStart },
-      { timestamp: startSeconds, logIndex: -1, type: 'reward', rate, periodFinish: Number(finish) },
-      ...logs.flatMap((log) => {
-        const timestamp = timeOf.get(log.blockNumber);
-        const logIndex = Number(log.logIndex);
-        if (log.eventName === 'Deposit') return [{ timestamp, logIndex, type: 'deposit', assets: log.args.assets, shares: log.args.shares }];
-        if (log.eventName === 'RedeemRequested') return [{ timestamp, logIndex, type: 'escrow', shares: log.args.shares }];
-        if (log.eventName === 'ExitEpochSettled') return [{ timestamp, logIndex, type: 'exit', assets: log.args.assets, shares: log.args.shares }];
-        if (log.eventName === 'ClaimPaid') return [{ timestamp, logIndex, type: 'claim', assets: log.args.amount }];
-        if (log.eventName === 'RewardNotified') {
-          return [{ timestamp, logIndex, type: 'reward', rate: log.args.newRate, periodFinish: Number(log.args.newPeriodFinish) }];
-        }
-        return [];
-      }),
-    ];
-    // Measure from when rewards began, not from deployment: time before the
-    // first reward stream would only dilute the realized rate.
-    const nowSeconds = Number(head.timestamp);
-    const streamingAtStart = rate > 0n && Number(finish) > startSeconds;
-    const firstReward = events.find((event) => event.type === 'reward' && event.logIndex >= 0);
-    const rewardsSince = streamingAtStart ? startSeconds : firstReward?.timestamp;
-    if (rewardsSince === undefined) {
-      return { apy: '0.0%', windowSeconds: nowSeconds - startSeconds, apy7d: '0.0%', apy7dWindowSeconds: nowSeconds - startSeconds };
-    }
-    // Both windows replay the same events, so 7D costs no extra requests. A
-    // window is the shorter of its length and the time rewards have been paid.
-    const trailing = (limitSeconds) => {
-      const windowSeconds = Math.min(limitSeconds, nowSeconds - rewardsSince);
-      // Too little reward history for a stable figure yet.
-      if (windowSeconds < MIN_APY_WINDOW_SECONDS) return { apy: null, windowSeconds };
-      return {
-        apy: calculateTrailingRewardApr({
-          events,
-          nowSeconds,
-          windowSeconds: limitSeconds,
-          deploymentTimestamp: rewardsSince,
-          currentAssetUsdPrice: price,
-          priceDecimals,
-        }),
-        windowSeconds,
-      };
-    };
-    const month = trailing(TRAILING_WINDOW_SECONDS);
-    const week = trailing(SHORT_WINDOW_SECONDS);
-    // The replayed events let the system dashboard chart history without more requests.
-    return { ...month, apy7d: week.apy, apy7dWindowSeconds: week.windowSeconds, history: { events, nowSeconds, rewardsSince } };
+    const window = await poolRewardWindow(network, chainId, address, config, querySignal);
+    return trailingAprFromWindow(window, price, priceDecimals);
   }, { signal, staleTime: 5 * 60_000 });
+}
+
+/// The pool's state at the window start plus every later replay event, from the
+/// cheapest source that answers: the score server's daily snapshot (one request,
+/// paid dRPC behind it), else Blockscout + RPC, else RPC alone.
+async function poolRewardWindow(network, chainId, address, config, signal) {
+  if (network.poolHistoryApi) {
+    try {
+      const window = (await fetchPoolHistorySnapshot(chainId, { signal })).get(address);
+      if (window) return window;
+    } catch {
+      checkAbort(signal);
+    }
+  }
+  return poolWindowFromChain(network, chainId, address, config, signal);
+}
+
+async function poolWindowFromChain(network, chainId, address, config, signal) {
+  const client = readClientFor(chainId);
+  const head = await client.getBlock({ blockTag: 'latest' });
+  checkAbort(signal);
+  const windowBlocks = BigInt(TRAILING_WINDOW_SECONDS) / BLOCK_SECONDS;
+  const earliest = head.number > windowBlocks ? head.number - windowBlocks : 0n;
+  const deployBlock = config?.deployBlock === undefined ? earliest : BigInt(config.deployBlock);
+  const startBlock = deployBlock > earliest ? deployBlock : earliest;
+  const read = (functionName) => client.readContract({ address, abi: rewardStateAbi, functionName, blockNumber: startBlock });
+  const [start, assets, rate, finish, supplyAtStart, escrowAtStart] = await Promise.all([
+    client.getBlock({ blockNumber: startBlock }), read('totalAssets'), read('rewardRate'), read('periodFinish'),
+    read('totalSupply'),
+    client.readContract({ address, abi: rewardStateAbi, functionName: 'balanceOf', args: [address], blockNumber: startBlock }),
+  ]);
+  let logEvents = null;
+  if (network.poolHistoryFromExplorer && network.explorerApiUrl) {
+    try {
+      logEvents = await poolEventsFromExplorer(client, network, address, startBlock, head.number, signal);
+    } catch {
+      checkAbort(signal);
+    }
+  }
+  logEvents ??= await poolEventsFromRpc(client, network, address, startBlock + 1n, head.number, signal);
+  return {
+    startSeconds: Number(start.timestamp),
+    nowSeconds: Number(head.timestamp),
+    state: { assets, rate, finish, supplyAtStart, escrowAtStart },
+    logEvents,
+  };
+}
+
+function replayEventFromLog(log, timestamp) {
+  const logIndex = Number(log.logIndex);
+  if (log.eventName === 'Deposit') return { timestamp, logIndex, type: 'deposit', assets: log.args.assets, shares: log.args.shares };
+  if (log.eventName === 'RedeemRequested') return { timestamp, logIndex, type: 'escrow', shares: log.args.shares };
+  if (log.eventName === 'ExitEpochSettled') return { timestamp, logIndex, type: 'exit', assets: log.args.assets, shares: log.args.shares };
+  if (log.eventName === 'ClaimPaid') return { timestamp, logIndex, type: 'claim', assets: log.args.amount };
+  if (log.eventName === 'RewardNotified') {
+    return { timestamp, logIndex, type: 'reward', rate: log.args.newRate, periodFinish: Number(log.args.newPeriodFinish) };
+  }
+  return null;
+}
+
+async function poolEventsFromRpc(client, network, address, fromBlock, toBlock, signal) {
+  if (toBlock < fromBlock) return [];
+  const logs = await fetchLogsInChunks(client, { address, events: poolHistoryEvents }, fromBlock, toBlock, { signal, wide: Boolean(network.wideLogQueries) });
+  const blockNumbers = [...new Set(logs.map((log) => log.blockNumber))];
+  const blocks = await Promise.all(blockNumbers.map((blockNumber) => client.getBlock({ blockNumber })));
+  const timeOf = new Map(blocks.map((block) => [block.number, Number(block.timestamp)]));
+  return logs.map((log) => replayEventFromLog(log, timeOf.get(log.blockNumber))).filter(Boolean);
+}
+
+// Blockscout can trail the chain head by a few blocks, so the newest blocks come
+// from RPC; the keyless primary serves logs this recent in one request.
+const EXPLORER_TAIL_BLOCKS = 2_000n;
+const MAX_EXPLORER_POOL_PAGES = 50;
+
+/// Pool events from Blockscout's log index: the whole 30-day window in a page or
+/// two, timestamps included. Public RPCs now cap eth_getLogs at 100-10,000 blocks
+/// and rate-limit the ~22 requests per pool that a 30-day window would need.
+async function poolEventsFromExplorer(client, network, address, startBlock, headNumber, signal) {
+  const tailStart = headNumber > startBlock + EXPLORER_TAIL_BLOCKS ? headNumber - EXPLORER_TAIL_BLOCKS : startBlock;
+  const base = `${network.explorerApiUrl}/addresses/${address}/logs`;
+  const events = [];
+  let url = base;
+  for (let page = 0; url; page += 1) {
+    checkAbort(signal);
+    if (page >= MAX_EXPLORER_POOL_PAGES) throw new Error('Pool history is incomplete.');
+    const body = await fetchJson(url, { signal });
+    if (!Array.isArray(body?.items)) throw new Error('Invalid pool history response.');
+    let reachedStart = false;
+    for (const item of body.items) {
+      if (!Number.isSafeInteger(item?.block_number)) throw new Error('Invalid pool history response.');
+      const blockNumber = BigInt(item.block_number);
+      if (blockNumber <= startBlock) { reachedStart = true; continue; }
+      if (blockNumber > tailStart) continue;
+      let decoded;
+      try {
+        decoded = decodeEventLog({ abi: poolHistoryEvents, topics: (item.topics || []).filter(Boolean), data: item.data, strict: true });
+      } catch (error) {
+        // Share transfers, withdrawals and admin events do not change the replay.
+        if (error?.name === 'AbiEventSignatureNotFoundError') continue;
+        throw error;
+      }
+      const timestamp = Date.parse(item.block_timestamp) / 1_000;
+      if (!Number.isSafeInteger(timestamp) || !Number.isSafeInteger(item.index)) throw new Error('Invalid pool history response.');
+      events.push(replayEventFromLog({ ...decoded, logIndex: item.index }, timestamp));
+    }
+    if (reachedStart || !body.next_page_params) break;
+    const next = new URL(base);
+    Object.entries(body.next_page_params).forEach(([name, value]) => next.searchParams.set(name, value));
+    url = next.toString();
+  }
+  const tail = await poolEventsFromRpc(client, network, address, tailStart + 1n, headNumber, signal);
+  return [...events, ...tail].filter(Boolean).sort((a, b) => a.timestamp - b.timestamp || a.logIndex - b.logIndex);
+}
+
+function trailingAprFromWindow({ startSeconds, nowSeconds, state, logEvents }, price, priceDecimals) {
+  const { assets, rate, finish, supplyAtStart, escrowAtStart } = state;
+  const events = [
+    { timestamp: startSeconds, logIndex: -2, type: 'deposit', assets, shares: supplyAtStart },
+    { timestamp: startSeconds, logIndex: -2, type: 'escrow', shares: escrowAtStart },
+    { timestamp: startSeconds, logIndex: -1, type: 'reward', rate, periodFinish: Number(finish) },
+    ...logEvents,
+  ];
+  // Measure from when rewards began, not from deployment: time before the
+  // first reward stream would only dilute the realized rate.
+  const streamingAtStart = rate > 0n && Number(finish) > startSeconds;
+  const firstReward = events.find((event) => event.type === 'reward' && event.logIndex >= 0);
+  const rewardsSince = streamingAtStart ? startSeconds : firstReward?.timestamp;
+  if (rewardsSince === undefined) {
+    return { apy: '0.0%', windowSeconds: nowSeconds - startSeconds, apy7d: '0.0%', apy7dWindowSeconds: nowSeconds - startSeconds };
+  }
+  // Both windows replay the same events, so 7D costs no extra requests. A
+  // window is the shorter of its length and the time rewards have been paid.
+  const trailing = (limitSeconds) => {
+    const windowSeconds = Math.min(limitSeconds, nowSeconds - rewardsSince);
+    // Too little reward history for a stable figure yet.
+    if (windowSeconds < MIN_APY_WINDOW_SECONDS) return { apy: null, windowSeconds };
+    return {
+      apy: calculateTrailingRewardApr({
+        events,
+        nowSeconds,
+        windowSeconds: limitSeconds,
+        deploymentTimestamp: rewardsSince,
+        currentAssetUsdPrice: price,
+        priceDecimals,
+      }),
+      windowSeconds,
+    };
+  };
+  const month = trailing(TRAILING_WINDOW_SECONDS);
+  const week = trailing(SHORT_WINDOW_SECONDS);
+  // The replayed events let the system dashboard chart history without more requests.
+  return { ...month, apy7d: week.apy, apy7dWindowSeconds: week.windowSeconds, history: { events, nowSeconds, rewardsSince } };
 }
 
 /// Resolves the full snapshot, but invokes `onPartial` with balances and pool
