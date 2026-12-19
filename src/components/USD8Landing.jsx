@@ -258,6 +258,7 @@ function AssetCard({
   scoreRateLoading = false,
   scoreRateUnit,
   apy,
+  apyLabel,
   apyHelp,
   flag,
   children,
@@ -301,7 +302,7 @@ function AssetCard({
         {apy !== undefined ? (
           <div>
             <span className="metric-label-with-help">
-              {t('common.metrics.apy')}
+              {apyLabel ?? t('common.metrics.apy')}
               {apyHelp ? <InfoTooltip ariaLabel={t('landing.asset.apyHelpLabel', { title })}>{apyHelp}</InfoTooltip> : null}
             </span>
             <strong><MetricValue value={apy} label={t('landing.asset.apyLoading')} /></strong>
@@ -412,7 +413,8 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
           scoreRatePerDay={savingsAvailable ? scoreRatesPerTokenPerDay?.savings : SUSD8_PLANNED_SCORE_RATE_PER_DAY}
           scoreRateLoading={savingsAvailable ? scoreRatesLoading : false}
           scoreRateUnit="sUSD8"
-          apy={savingsVault.apy}
+          apy={savingsVault.apy7d !== undefined ? savingsVault.apy7d : savingsVault.apy}
+          apyLabel={savingsVault.apy7d !== undefined ? t('common.metrics.windowApy', { window: t('common.metrics.window7D') }) : undefined}
           apyHelp={(
             <>
               <span className="apy-help-section">
@@ -577,18 +579,20 @@ function apyNumber(value) {
 
 /// The choice is offered once both figures exist. While rewards are younger than
 /// the window, the tooltip says how much history the figure really uses.
+/// Defaults to 7D (Rick, 19 Dec 2026): profit is paid weekly, so a week holds one
+/// full distribution, and the same window is used in the daily rates report.
 function apyWindowChoice(pool) {
   const week = apyNumber(pool.apy7d);
   const month = apyNumber(pool.apy);
   const offered = week !== null && month !== null;
-  return { offered, preferred: offered && week > month ? '7D' : '30D' };
+  return { offered, preferred: offered ? '7D' : '30D' };
 }
 
 function CoverPoolCard({ pool, poolLoading, walletUnavailableReason, onPoolAction }) {
   const { t } = useTranslation();
   const [chosenWindow, setChosenWindow] = useState(null);
   const { offered: windowOffered, preferred: preferredWindow } = apyWindowChoice(pool);
-  // Starts on whichever average is higher; a click keeps the user's choice.
+  // Starts on 7D; a click keeps the user's choice.
   const apyWindow = windowOffered ? (chosenWindow ?? preferredWindow) : '30D';
   const apyDays = apyWindow === '7D' ? 7 : 30;
   const poolName = poolDisplayName(pool);

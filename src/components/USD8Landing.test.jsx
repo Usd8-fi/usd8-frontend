@@ -560,6 +560,19 @@ describe('USD8 landing navigation', () => {
     expect(savingsCard).not.toHaveTextContent('Insured');
   });
 
+  it('shows the sUSD8 7D APY with a 7D label, falling back to the plain APY without one', () => {
+    const { unmount } = render(<USD8Landing wallet={wallet} pools={POOLS} savingsVault={{ apy: '4.1%', apy7d: '10.3%' }} />);
+    let savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
+    expect(savingsCard).toHaveTextContent('7D APY');
+    expect(savingsCard).toHaveTextContent('10.3%');
+    expect(savingsCard).not.toHaveTextContent('4.1%');
+    unmount();
+    render(<USD8Landing wallet={wallet} pools={POOLS} savingsVault={{ apy: '4.1%' }} />);
+    savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
+    expect(savingsCard).not.toHaveTextContent('7D APY');
+    expect(savingsCard).toHaveTextContent('4.1%');
+  });
+
   it('flags the USD8 card, and only the USD8 card, with the private beta boost', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
@@ -885,7 +898,7 @@ describe('cover pool APY window', () => {
   const renderPool = extra => render(<USD8Landing wallet={wallet} scoreStatus="ready"
     pools={[{ ...POOLS[0], apy: '10.0%', apyWindowSeconds: 30 * 86_400, apy7d: '14.0%', apy7dWindowSeconds: WEEK, ...extra }]} />);
 
-  it('defaults to the higher APY and lets the user switch windows', () => {
+  it('defaults to 7D and lets the user switch windows', () => {
     renderPool();
     expect(screen.getByRole('group', { name: 'APY window for wstETH Cover Pool' })).toHaveTextContent('7D 30D APY');
     expect(screen.getByText('14.0%')).toBeInTheDocument();
@@ -897,12 +910,13 @@ describe('cover pool APY window', () => {
     expect(screen.getByRole('button', { name: 'About 30-day APY for wstETH Cover Pool' })).toBeInTheDocument();
   });
 
-  it('defaults to 30D when it is higher, and keeps the 30D label on a tie', () => {
+  it('defaults to 7D even when the 30D figure is higher', () => {
     const { unmount } = renderPool({ apy7d: '8.0%' });
-    expect(screen.getByRole('button', { name: '30D' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '7D' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('8.0%')).toBeInTheDocument();
     unmount();
     renderPool({ apy7d: '10.0%' });
-    expect(screen.getByRole('button', { name: '30D' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: '7D' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('offers the switch for a young pool', () => {

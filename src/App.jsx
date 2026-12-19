@@ -65,7 +65,7 @@ const EMPTY_CHAIN_DATA = {
   },
   pools: [],
 };
-const EMPTY_SAVINGS_VAULT = { balance: UNKNOWN_VALUE, apy: UNKNOWN_VALUE };
+const EMPTY_SAVINGS_VAULT = { balance: UNKNOWN_VALUE, apy: UNKNOWN_VALUE, apy7d: UNKNOWN_VALUE };
 const CLAIM_TOKEN_ROWS = COVERED_PROTOCOL_ROWS;
 const EMPTY_SCORE = {
   grossEarnedScore: '0',
@@ -206,7 +206,7 @@ export default function App({ autoConnect = false }) {
       .then(setSavingsVault)
       .catch((error) => {
         // Fail closed: a static dash, never a spinner that never ends.
-        if (error.name !== 'AbortError') setSavingsVault({ balance: UNKNOWN_VALUE, apy: null });
+        if (error.name !== 'AbortError') setSavingsVault({ balance: UNKNOWN_VALUE, apy: null, apy7d: null });
       });
     return () => controller.abort();
   }, []);

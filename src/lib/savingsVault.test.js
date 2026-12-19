@@ -37,21 +37,44 @@ describe('savingsApyFromSharePrices', () => {
 
 describe('fetchSavingsVault', () => {
   it('returns nothing to show on a network without an sUSD8 vault', async () => {
-    await expect(fetchSavingsVault({ chainId: 11155111 })).resolves.toEqual({ address: null, apy: null });
+    await expect(fetchSavingsVault({ chainId: 11155111 })).resolves.toEqual({ address: null, apy: null, apy7d: null });
     expect(client.readContract).not.toHaveBeenCalled();
   });
 
   it('measures mainnet from the launch block while the vault is younger than 30 days', async () => {
     const launch = 26513261n;
     const head = launch + 7200n * 10n;
+    const week = head - 7200n * 7n;
     client.getBlockNumber.mockResolvedValue(head);
+    // 0.1% between launch and a week ago, then flat: the 7D figure is 0.
     client.readContract.mockImplementation(({ blockNumber }) => Promise.resolve(blockNumber === launch ? ONE : ONE + ONE / 1000n));
     const result = await fetchSavingsVault({ chainId: 1 });
     expect(result.address).toBe('0x79b1c5b1e024a4346d3c2f297e213118d26972f7');
-    expect(client.readContract.mock.calls.map(([call]) => call.blockNumber)).toEqual([launch, head]);
+    expect(client.readContract.mock.calls.map(([call]) => call.blockNumber)).toEqual([launch, head, week]);
     expect(client.readContract.mock.calls[0][0]).toMatchObject({ functionName: 'convertToAssets', args: [ONE] });
     // 0.1% over 10 days ≈ 3.7% a year.
     expect(result.apy).toBe('3.7%');
+    expect(result.apy7d).toBe('0.0%');
+  });
+
+  it('measures the last 7 days separately', async () => {
+    const head = 26513261n + 7200n * 100n;
+    client.getBlockNumber.mockResolvedValue(head);
+    // Flat until a week ago, then +0.2%: 7D annualizes the jump, 30D dilutes it.
+    client.readContract.mockImplementation(({ blockNumber }) => Promise.resolve(blockNumber === head ? ONE + ONE / 500n : ONE));
+    const result = await fetchSavingsVault({ chainId: 1 });
+    expect(result.apy7d).toBe('11.0%');
+    expect(result.apy).toBe('2.5%');
+  });
+
+  it('reuses the 30D figure when the vault is younger than a week', async () => {
+    const launch = 26513261n;
+    const head = launch + 7200n * 3n;
+    client.getBlockNumber.mockResolvedValue(head);
+    client.readContract.mockImplementation(({ blockNumber }) => Promise.resolve(blockNumber === launch ? ONE : ONE + ONE / 1000n));
+    const result = await fetchSavingsVault({ chainId: 1 });
+    expect(client.readContract).toHaveBeenCalledTimes(2);
+    expect(result.apy7d).toBe(result.apy);
   });
 
   it('caps the window at 30 days once the vault is older', async () => {
