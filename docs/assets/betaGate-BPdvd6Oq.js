@@ -1,0 +1,1 @@
+var e={codeLabel:`Codice di invito alla beta privata`,invalidCode:`Codice di invito non valido.`,submit:`Accedi alla beta`,help:`Richiedi un codice sul nostro <telegram>Telegram</telegram> o via <x>DM su X</x>`,back:`Torna al sito`};export{e as default};

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import usd8Logo from '../assets/usd8Logo.svg';
 import usd8Wordmark from '../assets/usd8-wordmark.svg';
 import { useTranslation } from '../lib/i18n.js';
+import { useDialogFocus } from './useDialogFocus.js';
 
 // Client-side gate only: it hides the app from casual visitors, it is not real
 // security. The code itself is never in the repository: the build reads only
@@ -68,33 +69,28 @@ function hasStoredAccess() {
   }
 }
 
-export default function PrivateBetaGate({ children }) {
-  const { t, tRich } = useTranslation();
+/// True once this visitor has entered the code (now or earlier) or opened a partner link.
+/// The site itself is public; only connecting a wallet asks for access.
+export function useBetaAccess() {
   const [granted, setGranted] = useState(hasStoredAccess);
-  // While a partner-link token is being checked, show nothing instead of flashing the code screen.
-  const [checkingLink, setCheckingLink] = useState(() => !hasStoredAccess() && accessLinkToken() !== '');
-  const [code, setCode] = useState('');
-  // Stores a message key, translated at render so a language switch updates it.
-  const [error, setError] = useState('');
-
+  const grant = useCallback(() => { storeAccess(); setGranted(true); }, []);
   useEffect(() => {
     const token = accessLinkToken();
     if (!token) return undefined;
     let cancelled = false;
-    (async () => {
-      const valid = !hasStoredAccess() && await matchesAccessLink(token);
-      if (cancelled) return;
-      if (valid) {
-        storeAccess();
-        setGranted(true);
-      }
-      setCheckingLink(false);
-    })();
+    matchesAccessLink(token).then(valid => { if (valid && !cancelled) grant(); });
     return () => { cancelled = true; };
-  }, []);
+  }, [grant]);
+  return { granted, grant };
+}
 
-  if (granted) return children;
-  if (checkingLink) return null;
+/// Code popup shown over the site when a visitor without access clicks Connect wallet.
+export default function PrivateBetaGate({ onGranted, onClose }) {
+  const { t, tRich } = useTranslation();
+  const dialogRef = useDialogFocus(onClose);
+  const [code, setCode] = useState('');
+  // Stores a message key, translated at render so a language switch updates it.
+  const [error, setError] = useState('');
 
   async function submit(event) {
     event.preventDefault();
@@ -102,13 +98,12 @@ export default function PrivateBetaGate({ children }) {
       setError('betaGate.invalidCode');
       return;
     }
-    storeAccess();
-    setGranted(true);
+    onGranted();
   }
 
   return (
-    <main className="private-beta">
-      <section className="private-beta-panel">
+    <div className="usd8-dialog-backdrop">
+      <section className="usd8-dialog private-beta-panel" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('betaGate.codeLabel')}>
         {/* Two lines: logo + USD8 wordmark, then the invitation-code label. */}
         <h1 className="private-beta-brand">
           <img className="private-beta-logo" src={usd8Logo} alt="" />
@@ -141,7 +136,9 @@ export default function PrivateBetaGate({ children }) {
             })}
           </p>
         </form>
+        {/* Last in the DOM so the code field, not the ×, gets focus on open. */}
+        <button className="app-dialog-close" type="button" aria-label={t('betaGate.back')} onClick={onClose}>×</button>
       </section>
-    </main>
+    </div>
   );
 }

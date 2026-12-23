@@ -1,0 +1,1 @@
+import"./wui-icon-box-DjakMX72.js";

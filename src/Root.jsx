@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import PublicApp from './PublicApp.jsx';
+import PrivateBetaGate, { useBetaAccess } from './components/PrivateBetaGate.jsx';
 import ActivityTicker from './components/ActivityTicker.jsx';
 import { t } from './lib/i18n.js';
 import { hasSavedSession } from './lib/walletSession.js';
@@ -8,6 +9,8 @@ export default function Root() {
   const [runtime, setRuntime] = useState(null);
   const [connecting, setConnecting] = useState(false);
   const [error, setError] = useState('');
+  const { granted, grant } = useBetaAccess();
+  const [askingCode, setAskingCode] = useState(false);
   const pending = useRef(null);
   const explicitConnect = useRef(false);
   async function connect(explicit = true) {
@@ -26,15 +29,20 @@ export default function Root() {
   }
   useEffect(() => {
     // Restore an existing Wagmi session after the public page has painted.
-    if (!hasSavedSession()) return;
+    // Runs once on load: access gained later goes through an explicit connect.
+    if (!granted || !hasSavedSession()) return;
     const timer = setTimeout(() => connect(false), 100);
     return () => clearTimeout(timer);
   }, []);
   return (
     <>
       {runtime ? <runtime.Component autoConnect={runtime.autoConnect} />
-        : <PublicApp onConnect={() => connect(true)} connecting={connecting} connectError={error} />}
+        : <PublicApp onConnect={() => (granted ? connect(true) : setAskingCode(true))} connecting={connecting} connectError={error} />}
       <ActivityTicker />
+      {/* Browsing is open to everyone; the private beta starts at the wallet. */}
+      {askingCode && !granted ? (
+        <PrivateBetaGate onClose={() => setAskingCode(false)} onGranted={() => { grant(); setAskingCode(false); connect(true); }} />
+      ) : null}
     </>
   );
 }

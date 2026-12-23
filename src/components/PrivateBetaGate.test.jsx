@@ -1,11 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import PrivateBetaGate, { PRIVATE_BETA_STORAGE_KEY } from './PrivateBetaGate.jsx';
+import PrivateBetaGate, { PRIVATE_BETA_STORAGE_KEY, useBetaAccess } from './PrivateBetaGate.jsx';
 
-const protectedPage = <p>Protected USD8 app</p>;
+// Mirrors Root: the app opens once access is granted, the code screen shows until then.
+function Harness({ onClose }) {
+  const { granted, grant } = useBetaAccess();
+  return granted ? <p>Protected USD8 app</p> : <PrivateBetaGate onGranted={grant} onClose={onClose} />;
+}
 
 function submitCode(code) {
-  fireEvent.change(screen.getByLabelText('Private Beta Invitation Code'), { target: { value: code } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Private Beta Invitation Code' }), { target: { value: code } });
   fireEvent.click(screen.getByRole('button', { name: 'Access Beta' }));
 }
 
@@ -30,9 +34,8 @@ afterEach(() => {
 describe('PrivateBetaGate partner link', () => {
   it('opens the app from the partner link and keeps the link shareable', async () => {
     window.history.replaceState(null, '', `/?access=${TEST_LINK}#cover-pools`);
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
-    expect(screen.queryByLabelText('Private Beta Invitation Code')).not.toBeInTheDocument();
     expect(await screen.findByText('Protected USD8 app')).toBeInTheDocument();
     expect(localStorage.getItem(PRIVATE_BETA_STORAGE_KEY)).toBe('granted');
     expect(window.location.search).toBe(`?access=${TEST_LINK}`);
@@ -41,7 +44,7 @@ describe('PrivateBetaGate partner link', () => {
 
   it('works alongside other query parameters', async () => {
     window.history.replaceState(null, '', `/?utm_source=partner&access=${TEST_LINK}`);
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
     expect(await screen.findByText('Protected USD8 app')).toBeInTheDocument();
     expect(window.location.search).toBe(`?utm_source=partner&access=${TEST_LINK}`);
@@ -49,9 +52,9 @@ describe('PrivateBetaGate partner link', () => {
 
   it('shows the code screen for a wrong token', async () => {
     window.history.replaceState(null, '', '/?access=wrongtoken');
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
-    expect(await screen.findByLabelText('Private Beta Invitation Code')).toBeInTheDocument();
+    expect(await screen.findByRole('textbox', { name: 'Private Beta Invitation Code' })).toBeInTheDocument();
     expect(screen.queryByText('Protected USD8 app')).not.toBeInTheDocument();
     expect(localStorage.getItem(PRIVATE_BETA_STORAGE_KEY)).toBeNull();
   });
@@ -59,36 +62,36 @@ describe('PrivateBetaGate partner link', () => {
   it('accepts no partner link when no link hash is configured', async () => {
     vi.stubEnv('VITE_PRIVATE_BETA_LINK_SHA256', '');
     window.history.replaceState(null, '', `/?access=${TEST_LINK}`);
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
-    expect(await screen.findByLabelText('Private Beta Invitation Code')).toBeInTheDocument();
+    expect(await screen.findByRole('textbox', { name: 'Private Beta Invitation Code' })).toBeInTheDocument();
     expect(localStorage.getItem(PRIVATE_BETA_STORAGE_KEY)).toBeNull();
   });
 
   it('does not accept the invitation code itself as a partner link', async () => {
     window.history.replaceState(null, '', `/?access=${TEST_CODE}`);
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
-    expect(await screen.findByLabelText('Private Beta Invitation Code')).toBeInTheDocument();
+    expect(await screen.findByRole('textbox', { name: 'Private Beta Invitation Code' })).toBeInTheDocument();
   });
 });
 
 describe('PrivateBetaGate', () => {
-  it('shows the invitation code form directly before the app', () => {
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+  it('shows the invitation code form', () => {
+    render(<Harness />);
 
     // Two lines: logo + USD8 wordmark, then the invitation-code label.
     const brand = screen.getByRole('heading', { name: 'USD8' });
     expect(brand.querySelectorAll('img')).toHaveLength(2);
     expect(screen.queryByRole('heading', { name: 'USD8 Private Beta' })).not.toBeInTheDocument();
-    expect(screen.getByLabelText('Private Beta Invitation Code')).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Private Beta Invitation Code' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Access Beta' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Access private beta' })).not.toBeInTheDocument();
     expect(screen.queryByText('Protected USD8 app')).not.toBeInTheDocument();
   });
 
   it('tells visitors where to get an invitation code, with links to Telegram and X', () => {
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
 
     const help = screen.getByText(/Get a code from our/).closest('p');
     expect(help).toHaveTextContent('Get a code from our Telegram or X DM');
@@ -104,8 +107,17 @@ describe('PrivateBetaGate', () => {
     expect(x).toHaveAttribute('rel', 'noreferrer');
   });
 
+  it('lets a visitor without a code close the popup', () => {
+    const onClose = vi.fn();
+    render(<Harness onClose={onClose} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the site' }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem(PRIVATE_BETA_STORAGE_KEY)).toBeNull();
+  });
+
   it('rejects a wrong invitation code', async () => {
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
     submitCode('1111');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid invitation code.');
@@ -113,20 +125,20 @@ describe('PrivateBetaGate', () => {
   });
 
   it('opens the app with the right invitation code and remembers access', async () => {
-    const { unmount } = render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    const { unmount } = render(<Harness />);
     submitCode(TEST_CODE);
 
     expect(await screen.findByText('Protected USD8 app')).toBeInTheDocument();
     expect(localStorage.getItem(PRIVATE_BETA_STORAGE_KEY)).toBe('granted');
 
     unmount();
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
     expect(screen.getByText('Protected USD8 app')).toBeInTheDocument();
   });
 
   it('accepts letters and digits only, up to 32 characters', () => {
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
-    const input = screen.getByLabelText('Private Beta Invitation Code');
+    render(<Harness />);
+    const input = screen.getByRole('textbox', { name: 'Private Beta Invitation Code' });
     fireEvent.change(input, { target: { value: 'aB3-x 9!' } });
     expect(input).toHaveValue('aB3x9');
 
@@ -136,7 +148,7 @@ describe('PrivateBetaGate', () => {
 
   it('accepts no code when the hash is not configured', async () => {
     vi.stubEnv('VITE_PRIVATE_BETA_CODE_SHA256', '');
-    render(<PrivateBetaGate>{protectedPage}</PrivateBetaGate>);
+    render(<Harness />);
     submitCode(TEST_CODE);
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid invitation code.');
