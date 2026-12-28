@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 seçili ağda mevcut değil."
   },
   "score": {
-    "loadFailed": "Sigorta Puanı yüklenemedi. Kullanılabilir puanınızı görmek için tekrar deneyin.",
-    "refreshFailed": "Sigorta Puanı yenilenemedi. Kullanılabilir puanınızı güncellemek için tekrar deneyin.",
-    "unavailableForClaim": "Sigorta Puanı şu anda alınamıyor. Talepte bulunmadan önce tekrar yüklemeyi deneyin.",
+    "loadFailed": "Koruma Puanı yüklenemedi. Kullanılabilir puanınızı görmek için tekrar deneyin.",
+    "refreshFailed": "Koruma Puanı yenilenemedi. Kullanılabilir puanınızı güncellemek için tekrar deneyin.",
+    "unavailableForClaim": "Koruma Puanı şu anda alınamıyor. Talepte bulunmadan önce tekrar yüklemeyi deneyin.",
     "retry": "Puanı Yenile"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Seçili ağda bu token için talep oluşturma etkin değil.",
     "tokenNoLongerEnabled": "{network} ağında {symbol} için artık yeni talep oluşturulamıyor.",
     "invalidBoosterAmount": "Lütfen geçerli bir Booster adedi girin.",
-    "insuredAmountPositive": "Sigortalı token tutarı sıfırdan büyük olmalı.",
-    "scorePositive": "Harcanacak sigorta puanı sıfırdan büyük olmalı.",
+    "insuredAmountPositive": "Korunan token tutarı sıfırdan büyük olmalı.",
+    "scorePositive": "Harcanacak koruma puanı sıfırdan büyük olmalı.",
     "incidentChanged": "Aktif olay değişti. Talepte bulunmadan önce olay ayrıntılarını yenileyin.",
-    "insufficientUsd8ForAmountAndBond": "USD8 bakiyeniz sigortalı tutar ve talep depozitosu için yetersiz.",
+    "insufficientUsd8ForAmountAndBond": "USD8 bakiyeniz korunan tutar ve talep depozitosu için yetersiz.",
     "insufficientUsd8ForBond": "USD8 bakiyeniz talep depozitosu için yetersiz.",
     "verifyingIncident": "Olay TEE içinde doğrulanıyor. İlk talep birkaç dakika sürebilir, lütfen bekleyin.",
     "checkingPriceDrop": "Şartları karşılayan bir fiyat düşüşü olup olmadığı kontrol ediliyor.",

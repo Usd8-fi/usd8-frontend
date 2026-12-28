@@ -1,51 +1,51 @@
 <h1 id="faqs" class="faq-title">Câu hỏi thường gặp</h1>
 
-## Vậy là tôi được bảo hiểm miễn phí khi dùng USD8 & sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
+## Vậy là tôi được bảo vệ miễn phí khi dùng USD8 & sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Đúng vậy, đó là lợi thế của USD8 so với các stablecoin khác. Bạn nhận điểm bảo hiểm qua từng block; nắm giữ USD8/sUSD8 càng nhiều và càng lâu, bạn càng nhận được nhiều điểm.
+Đúng vậy, đó là lợi thế của USD8 so với các stablecoin khác. Bạn nhận điểm bảo vệ qua từng block; nắm giữ USD8/sUSD8 càng nhiều và càng lâu, bạn càng nhận được nhiều điểm.
 
 Tốc độ tích điểm mỗi loại một khác: hiện tại mỗi USD8 mang lại 1 điểm mỗi ngày, còn mỗi sUSD8 mang lại 0.1 điểm mỗi ngày.
 
 
-## Tiền chi trả bảo hiểm đến từ đâu? {#where-does-the-insurance-payout-come-from}
+## Tiền chi trả đến từ đâu? {#where-does-the-insurance-payout-come-from}
 
-Tiền chi trả đến từ các [pool bảo hiểm](./cover-pools.md), những vault token mở mà bất kỳ ai cũng có thể nạp vào. Hiện có hai pool: [một pool chứa wstETH và một pool chứa USD8](https://usd8.fi/#cover-pools).
+Tiền chi trả đến từ các [pool bảo vệ](./cover-pools.md), những vault token mở mà bất kỳ ai cũng có thể nạp vào. Hiện có hai pool: [một pool chứa wstETH và một pool chứa USD8](https://usd8.fi/#cover-pools).
 
-Người nạp được thưởng APY cao, lấy từ lợi suất ngân quỹ của USD8. Tuy nhiên, nếu một token được bảo hiểm giảm hơn 20% so với tài sản cơ sở, tiền nạp của họ có thể được dùng để chi trả bồi thường, và mỗi sự cố có thể dùng tới 50% số dư của từng pool bảo hiểm. Rủi ro cao, lợi nhuận cao.
+Người nạp được thưởng APY cao, lấy từ lợi suất ngân quỹ của USD8. Tuy nhiên, nếu một token được bảo vệ giảm hơn 20% so với tài sản cơ sở, tiền nạp của họ có thể được dùng để chi trả bồi thường, và mỗi sự cố có thể dùng tới 50% số dư của từng pool bảo vệ. Rủi ro cao, lợi nhuận cao.
 
 
-## Khi nào tôi có thể dùng điểm bảo hiểm để yêu cầu bồi thường? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Khi nào tôi có thể dùng điểm bảo vệ để yêu cầu bồi thường? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Điểm bảo hiểm trở nên khả dụng 7 ngày sau khi bạn tích lũy được, và chỉ điểm khả dụng mới có thể dùng để yêu cầu bồi thường.
+Điểm bảo vệ trở nên khả dụng 7 ngày sau khi bạn tích lũy được, và chỉ điểm khả dụng mới có thể dùng để yêu cầu bồi thường.
   
-## Trước đây tôi có USD8 nhưng giờ thì không, tôi có còn được bảo hiểm không? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Trước đây tôi có USD8 nhưng giờ thì không, tôi có còn được bảo vệ không? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Có. Bạn hẳn đã tích lũy được một số điểm bảo hiểm, và số điểm này không hết hạn. Bạn có thể yêu cầu bồi thường miễn là điểm của bạn đã đủ 7 ngày.
+Có. Bạn hẳn đã tích lũy được một số điểm bảo vệ, và số điểm này không hết hạn. Bạn có thể yêu cầu bồi thường miễn là điểm của bạn đã đủ 7 ngày.
 
 ## Tôi sẽ nhận được bao nhiêu? {#how-much-payout-do-i-get}
 
-Điều đó phụ thuộc vào 1. điểm bảo hiểm của bạn so với những người cùng yêu cầu bồi thường vào thời điểm đó 2. hạn mức quy mô của pool bảo hiểm.
+Điều đó phụ thuộc vào 1. điểm bảo vệ của bạn so với những người cùng yêu cầu bồi thường vào thời điểm đó 2. hạn mức quy mô của pool bảo vệ.
 
-Càng nhiều điểm bảo hiểm, yêu cầu bồi thường của bạn càng có trọng số cao. Khoản chi trả tối đa là 80%, và bạn có thể nhận ít hơn nếu điểm thấp — tuy nhiên, bạn luôn có thể từ chối khoản chi trả cuối cùng nếu thấy quá thấp và giữ lại điểm bảo hiểm để dùng sau.
+Càng nhiều điểm bảo vệ, yêu cầu bồi thường của bạn càng có trọng số cao. Khoản chi trả tối đa là 80%, và bạn có thể nhận ít hơn nếu điểm thấp — tuy nhiên, bạn luôn có thể từ chối khoản chi trả cuối cùng nếu thấy quá thấp và giữ lại điểm bảo vệ để dùng sau.
 
 
 
 ## Cần những gì để gửi yêu cầu bồi thường? {#whats-needed-when-filing-a-claim}
 
-- token được bảo hiểm mà bạn yêu cầu bồi thường
-- điểm bảo hiểm
+- token được bảo vệ mà bạn yêu cầu bồi thường
+- điểm bảo vệ
 - 10 USD8 tiền cọc, được hoàn lại sau khi xử lý yêu cầu nếu bạn đủ điều kiện
 - Booster (không bắt buộc)
 
 
 
 
-## Các bạn giảm rủi ro cho LP của pool bảo hiểm bằng cách nào? {#how-do-you-reduce-the-cover-pool-lp-risk}
+## Các bạn giảm rủi ro cho LP của pool bảo vệ bằng cách nào? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
-Tài sản trong pool bảo hiểm có thể được dùng để chi trả bồi thường, khiến pool rủi ro hơn, và đó là lý do APY của pool cao hơn. Để giảm rủi ro cho pool bảo hiểm, đội ngũ của chúng tôi
-- thẩm định độc lập từng giao thức trước khi cung cấp bảo hiểm
+Tài sản trong pool bảo vệ có thể được dùng để chi trả bồi thường, khiến pool rủi ro hơn, và đó là lý do APY của pool cao hơn. Để giảm rủi ro cho pool bảo vệ, đội ngũ của chúng tôi
+- thẩm định độc lập từng giao thức trước khi đưa vào diện bảo vệ
 - xem xét các báo cáo kiểm toán của bên thứ ba cho từng giao thức
-- điều chỉnh hoặc thu hồi bảo hiểm cho từng giao thức dựa trên việc giám sát liên tục
+- điều chỉnh hoặc thu hồi mức bảo vệ cho từng giao thức dựa trên việc giám sát liên tục
 
 Chúng tôi không dự kiến yêu cầu bồi thường sẽ xảy ra thường xuyên, nhưng khả năng này luôn tồn tại.
 

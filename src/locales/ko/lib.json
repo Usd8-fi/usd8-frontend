@@ -53,7 +53,7 @@
     "existingWithdrawalRequest": "새 출금을 요청하기 전에 기존 출금 요청을 먼저 완료하세요.",
     "withdrawalAmountsUnavailable": "출금 금액을 불러올 수 없습니다. '데이터 다시 불러오기'를 눌러 계속하세요.",
     "noEarnings": "출금할 수익이 없습니다.",
-    "depositsPausedForIncident": "보험 사고 #{incident} 처리 중에는 예치가 일시적으로 중단됩니다. 사고가 종결된 후 다시 시도하세요.",
+    "depositsPausedForIncident": "사고 #{incident} 처리 중에는 예치가 일시적으로 중단됩니다. 사고가 종결된 후 다시 시도하세요.",
     "exceedsCapacity": "예치 금액이 커버 풀의 남은 한도를 초과합니다. 최대 {amount} {symbol}까지 예치할 수 있습니다.",
     "full": "커버 풀이 가득 차서 더 이상 {symbol} 예치를 받을 수 없습니다.",
     "waitingForEstimate": "유효한 출금 예상 금액을 기다리는 중입니다.",

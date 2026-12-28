@@ -4,7 +4,7 @@
 
 USD8 es una stablecoin respaldada 1:1 por USDC. 
 
-Nace para corregir los incentivos desalineados del DeFi actual con dos funciones principales: el [seguro DeFi gratuito](./defi-insurance.md) y la [Economía White Hat](./white-hat-economy.md). Si quieres saber más, lee sobre nuestras [raíces filosóficas](./philosophy.md).
+Nace para corregir los incentivos desalineados del DeFi actual con dos funciones principales: la [protección DeFi gratuita](./defi-insurance.md) y la [Economía White Hat](./white-hat-economy.md). Si quieres saber más, lee sobre nuestras [raíces filosóficas](./philosophy.md).
 
 
 ## Por qué USD8 {#why-usd8}
@@ -13,15 +13,15 @@ Nace para corregir los incentivos desalineados del DeFi actual con dos funciones
 | --- | --- | --- |
 | Estabilidad | <span class="comparison-yes" aria-label="Sí">✓</span><br><small>Respaldada 1:1 por USDC</small> | <span class="comparison-yes" aria-label="Sí">✓</span> |
 | Oportunidades de rendimiento | <span class="comparison-yes" aria-label="Sí">✓</span> | <span class="comparison-yes" aria-label="Sí">✓</span> |
-| La propia stablecoin está asegurada | <span class="comparison-yes" aria-label="Sí">✓</span><br><small>Sujeto al límite del pool de cobertura</small> | <span class="comparison-no" aria-label="No">✕</span> |
-| Asegura otros tokens DeFi seleccionados | <span class="comparison-yes" aria-label="Sí">✓</span> | <span class="comparison-no" aria-label="No">✕</span> |
+| La propia stablecoin está protegida | <span class="comparison-yes" aria-label="Sí">✓</span><br><small>Sujeto al límite del pool de cobertura</small> | <span class="comparison-no" aria-label="No">✕</span> |
+| Protege otros tokens DeFi seleccionados | <span class="comparison-yes" aria-label="Sí">✓</span> | <span class="comparison-no" aria-label="No">✕</span> |
 | Ayuda a disuadir futuros hackeos en DeFi | <span class="comparison-yes" aria-label="Sí">✓</span><br><small>Gracias a la Economía White Hat</small> | <span class="comparison-no" aria-label="No">✕</span> |
 
 ## Cómo usar USD8 {#how-to-use-usd8}
 
-Si buscas poco riesgo en DeFi: mantén USD8 o genera rendimiento con él y obtendrás un seguro DeFi gratuito para diversos tokens y posiciones DeFi, incluido el propio USD8.   
+Si buscas poco riesgo en DeFi: mantén USD8 o genera rendimiento con él y obtendrás protección DeFi gratuita para diversos tokens y posiciones DeFi, incluido el propio USD8.   
 
-Si buscas un APY alto y aceptas más riesgo: deposita en los pools de cobertura de USD8 para obtener un APY alto mientras respaldas el seguro DeFi.
+Si buscas un APY alto y aceptas más riesgo: deposita en los pools de cobertura de USD8 para obtener un APY alto mientras respaldas la protección DeFi.
 
 ## Onchain + código abierto {#onchain--open-sourced}
 El sistema USD8 tiene dos partes, una onchain y otra offchain, y todo su código es abierto. La parte onchain sigue las prácticas habituales de DeFi: los ajustes sensibles pasan por un timelock. La parte offchain usa un TEE que ejecuta algoritmos de código abierto, y cualquiera puede verificar sus resultados. 

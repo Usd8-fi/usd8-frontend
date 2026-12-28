@@ -510,7 +510,7 @@ describe('prepareIncidentOpen', () => {
       defiInsurance: DEFI_INSURANCE,
       idempotencyKey: 'claim-test-2',
       pollIntervalMs: 0,
-    })).rejects.toThrow('Claim service returned an authorization for another insurance contract.');
+    })).rejects.toThrow('Claim service returned an authorization for another protection contract.');
   });
 });
 

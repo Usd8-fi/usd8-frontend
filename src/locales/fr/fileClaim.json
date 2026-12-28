@@ -15,10 +15,10 @@
   "requirement": "{symbol} doit perdre plus de 20 % de sa valeur par rapport à son actif sous-jacent, mesurée entre son prix TWAP juste avant et juste après la baisse. <link>En savoir plus</link>.",
   "noClaimInIncident": "Vous n’avez aucune demande dans cet incident. Le dépôt des demandes est clos, mais le règlement est ouvert à tous : n’importe qui peut le déclencher.",
   "validation": {
-    "noAvailableScore": "Vous n’avez aucun score d’assurance disponible à utiliser.",
+    "noAvailableScore": "Vous n’avez aucun score de protection disponible à utiliser.",
     "amountExceedsBalance": "Le montant de {symbol} dépasse votre solde disponible.",
     "enterAmount": "Saisissez le montant de {symbol} pour lequel vous faites une demande.",
-    "enterScore": "Saisissez le score d’assurance que vous souhaitez utiliser."
+    "enterScore": "Saisissez le score de protection que vous souhaitez utiliser."
   },
   "holdingRequirement": {
     "blocks": "{blocks} blocs avant l’incident.",
@@ -59,11 +59,11 @@
     "fileClaim": "Déposer la demande"
   },
   "metric": {
-    "insuredTokenEscrowed": "Tokens assurés sous séquestre",
+    "insuredTokenEscrowed": "Tokens protégés sous séquestre",
     "claimBondEscrowed": "Caution sous séquestre",
     "bondFullyRefunded": "Sera intégralement remboursée",
     "bondNotRefunded": "Ne sera pas remboursée : conditions non remplies",
-    "insuranceScoreToSpend": "Score d’assurance engagé",
+    "insuranceScoreToSpend": "Score de protection engagé",
     "effectiveScoreAfterBoosters": "Score effectif avec Boosters : {score}, ",
     "scoreCommitted": "{percent} du score total engagé",
     "boostersEscrowed": "Boosters sous séquestre",
@@ -96,20 +96,20 @@
   "submissionStatus": "Statut d’envoi de la demande",
   "form": {
     "tokenAmountLabel": "Montant de {symbol}",
-    "tokenAmountHelpLabel": "À propos du montant de tokens assurés",
+    "tokenAmountHelpLabel": "À propos du montant de tokens protégés",
     "tokenAmountHelp": "Les {symbol} doivent être en votre possession au plus tard {holding} L’éligibilité repose sur votre solde le plus bas sur cette période : les tokens acquis ensuite ne comptent pas. Si ce solde est nul, vous n’êtes pas éligible et votre caution est perdue.",
-    "tokenAmountInput": "Montant de {symbol} assuré",
+    "tokenAmountInput": "Montant de {symbol} protégé",
     "availableWithPeriod": "Disponible : {amount}.",
     "available": "Disponible : {amount}",
     "claimBond": "Caution",
     "claimBondHelpLabel": "À propos de la caution",
     "claimBondHelp": "Une caution anti-spam de 10 USD8 est exigée pour déposer une demande. Elle n’est pas rendue si vous n’êtes pas éligible.",
-    "scoreLabel": "Score d’assurance à utiliser",
-    "scoreHelpLabel": "À propos du score d’assurance à utiliser",
+    "scoreLabel": "Score de protection à utiliser",
+    "scoreHelpLabel": "À propos du score de protection à utiliser",
     "scoreHelp": "Score que vous demandez à utiliser. Le règlement le plafonne à votre score disponible, et il n’est consommé que si vous acceptez une indemnisation éligible.",
     "boostersLabel": "Boosters à placer sous séquestre",
     "boostersHelpLabel": "À propos des Boosters à placer sous séquestre",
-    "boostersHelp": "Facultatif. Les Boosters sont soumis à la même condition de détention que le token assuré : ils doivent être en votre possession au plus tard {holding} Seuls les Boosters éligibles augmentent le poids de votre indemnisation, et ils sont brûlés si vous l’acceptez. Les Boosters excédentaires vous sont rendus ; si vous refusez, ils vous sont tous rendus."
+    "boostersHelp": "Facultatif. Les Boosters sont soumis à la même condition de détention que le token protégé : ils doivent être en votre possession au plus tard {holding} Seuls les Boosters éligibles augmentent le poids de votre indemnisation, et ils sont brûlés si vous l’acceptez. Les Boosters excédentaires vous sont rendus ; si vous refusez, ils vous sont tous rendus."
   },
   "estimate": {
     "label": "Paiement estimé",

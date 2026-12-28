@@ -1,39 +1,39 @@
 <h1 id="faqs" class="faq-title">FAQ</h1>
 
-## Bekomme ich durch USD8 und sUSD8 also eine kostenlose Versicherung? {#so-i-get-free-insurance-from-usd8--susd8}
+## Bekomme ich durch USD8 und sUSD8 also kostenlosen Schutz? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Ja, das ist der Vorteil von USD8 gegenüber anderen Stablecoins. Sie erhalten mit jedem Block Versicherungsscore: Je mehr USD8/sUSD8 Sie halten und je länger, desto mehr Score bekommen Sie.
+Ja, das ist der Vorteil von USD8 gegenüber anderen Stablecoins. Sie erhalten mit jedem Block Schutzscore: Je mehr USD8/sUSD8 Sie halten und je länger, desto mehr Score bekommen Sie.
 
 Der Score wächst unterschiedlich schnell: Derzeit bringt jeder USD8 1 Score pro Tag, jeder sUSD8 dagegen 0.1 Score pro Tag.
 
 
-## Woher kommt die Auszahlung der Versicherung? {#where-does-the-insurance-payout-come-from}
+## Woher kommt die Auszahlung? {#where-does-the-insurance-payout-come-from}
 
 Die Auszahlungen stammen aus den [Cover Pools](./cover-pools.md), offenen Token-Vaults, in die jeder einzahlen kann. Derzeit gibt es zwei: [einen mit wstETH und einen mit USD8](https://usd8.fi/#cover-pools).
 
-Einzahler erhalten eine hohe Rendite, finanziert aus der Treasury-Rendite von USD8. Fällt jedoch ein versicherter Token gegenüber seinem Basiswert um mehr als 20 %, können ihre Einlagen zur Zahlung von Erstattungen herangezogen werden – pro Vorfall bis zu 50 % des Guthabens jedes Cover Pools. Hohes Risiko, hohe Rendite.
+Einzahler erhalten eine hohe Rendite, finanziert aus der Treasury-Rendite von USD8. Fällt jedoch ein geschützter Token gegenüber seinem Basiswert um mehr als 20 %, können ihre Einlagen zur Zahlung von Erstattungen herangezogen werden – pro Vorfall bis zu 50 % des Guthabens jedes Cover Pools. Hohes Risiko, hohe Rendite.
 
 
-## Wann kann ich meinen Versicherungsscore für einen Antrag nutzen? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Wann kann ich meinen Schutzscore für einen Antrag nutzen? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Versicherungsscore wird 7 Tage nach dem Erwerb verfügbar, und nur verfügbarer Score kann für einen Antrag eingesetzt werden.
+Schutzscore wird 7 Tage nach dem Erwerb verfügbar, und nur verfügbarer Score kann für einen Antrag eingesetzt werden.
   
-## Ich hatte früher USD8, jetzt aber nicht mehr – bin ich trotzdem versichert? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Ich hatte früher USD8, jetzt aber nicht mehr – bin ich trotzdem geschützt? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Ja. Sie sollten Versicherungsscore angesammelt haben, und dieser verfällt nicht. Sie können Anträge stellen, solange Ihr Score mindestens 7 Tage alt ist.
+Ja. Sie sollten Schutzscore angesammelt haben, und dieser verfällt nicht. Sie können Anträge stellen, solange Ihr Score mindestens 7 Tage alt ist.
 
 ## Wie hoch ist meine Auszahlung? {#how-much-payout-do-i-get}
 
-Das hängt ab von 1. Ihrem Versicherungsscore im Vergleich zu den anderen, die gleichzeitig Anträge stellen, und 2. dem Größenlimit des Cover Pools.
+Das hängt ab von 1. Ihrem Schutzscore im Vergleich zu den anderen, die gleichzeitig Anträge stellen, und 2. dem Größenlimit des Cover Pools.
 
-Je mehr Versicherungsscore Sie haben, desto stärker fällt Ihr Antrag ins Gewicht. Die maximale Auszahlung beträgt 80 %. Mit einem niedrigen Score erhalten Sie möglicherweise weniger – ist Ihnen die endgültige Auszahlung zu niedrig, können Sie sie aber jederzeit ablehnen und Ihren Versicherungsscore für später behalten.
+Je mehr Schutzscore Sie haben, desto stärker fällt Ihr Antrag ins Gewicht. Die maximale Auszahlung beträgt 80 %. Mit einem niedrigen Score erhalten Sie möglicherweise weniger – ist Ihnen die endgültige Auszahlung zu niedrig, können Sie sie aber jederzeit ablehnen und Ihren Schutzscore für später behalten.
 
 
 
 ## Was brauche ich für einen Antrag? {#whats-needed-when-filing-a-claim}
 
-- den versicherten Token, für den Sie die Erstattung beantragen
-- Versicherungsscore
+- den geschützten Token, für den Sie die Erstattung beantragen
+- Schutzscore
 - eine Kaution von 10 USD8, die nach dem Antrag erstattet wird, sofern Sie berechtigt waren
 - Booster (optional)
 
@@ -43,7 +43,7 @@ Je mehr Versicherungsscore Sie haben, desto stärker fällt Ihr Antrag ins Gewic
 ## Wie senken Sie das Risiko für Cover-Pool-LPs? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Assets in Cover Pools können zur Zahlung von Erstattungen herangezogen werden. Das macht sie riskanter – deshalb bieten sie eine höhere Rendite. Um das Risiko der Cover Pools zu senken, geht unser Team so vor:
-- Es prüft jedes Protokoll unabhängig, bevor es versichert wird.
+- Es prüft jedes Protokoll unabhängig, bevor es dafür Schutz anbietet.
 - Es wertet die Audits Dritter für jedes Protokoll aus.
 - Es passt die Deckung für jedes Protokoll auf Basis laufender Überwachung an oder entzieht sie.
 

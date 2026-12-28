@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": "封測公告",
-    "message": "<strong>歡迎參加USD8封閉測試！</strong>封測期間持有USD8，保險積分累積速率提升至平常的3倍，封測結束時還會獲得3張加成卡。有任何意見或問題，歡迎到我們的<link>Telegram群組</link>留言。"
+    "message": "<strong>歡迎參加USD8封閉測試！</strong>封測期間持有USD8，保障積分累積速率提升至平常的3倍，封測結束時還會獲得3張加成卡。有任何意見或問題，歡迎到我們的<link>Telegram群組</link>留言。"
   },
   "wallet": {
     "defaultLabel": "通知",

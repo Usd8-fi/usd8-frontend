@@ -2,8 +2,8 @@
 
 - [USD8](usd8.md)
 - [理念溯源](philosophy.md)
-- [DeFi保险](defi-insurance.md)
-- [承保池](cover-pools.md)
+- [DeFi保障](defi-insurance.md)
+- [保障池](cover-pools.md)
 - [白帽经济](white-hat-economy.md)
 - [常见问题](faqs.md)
 - [透明度](transparency.md)

@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), fundador e principal teórico do anarcocapitalism
 
 O USD8 tem raízes na proposta filosófica do [anarcocapitalismo](https://en.wikipedia.org/wiki/Anarcho-capitalism), em que uma sociedade voluntária usaria seguradoras e agências privadas para substituir os serviços essenciais prestados pelo Estado centralizado. Nesse sistema, os incentivos são cuidadosamente alinhados por meio do capitalismo e da teoria dos jogos, para que a sociedade funcione sem um governo central.
 
-Adaptamos esse modelo e o tornamos nativo de cripto, para fornecer a última peça que faltava ao DeFi e a todo o sistema cripto. O USD8 terá dois grandes propósitos: servir de seguro para cobrir as perdas dos usuários e de mecanismo de imposição da ordem para recuperar ativos hackeados.
+Adaptamos esse modelo e o tornamos nativo de cripto, para fornecer a última peça que faltava ao DeFi e a todo o sistema cripto. O USD8 terá dois grandes propósitos: servir de proteção para cobrir as perdas dos usuários e de mecanismo de imposição da ordem para recuperar ativos hackeados.
 
   
   
   
   
 
-## O seguro {#the-insurance}
+## A proteção {#the-insurance}
 
-O USD8 oferece [seguro gratuito](./defi-insurance.md) a usuários de DeFi de acordo com o score de seguro de cada um, calculado pelo histórico de uso do USD8. A cobertura abrange diversos tokens DeFi avaliados pela nossa equipe e por parceiros de segurança externos. Quanto mais você usa o USD8, maior a sua cobertura. Se qualquer token DeFi segurado cair de forma significativa (hoje, 20%), os usuários podem pedir de volta até 80% do valor.
+O USD8 oferece [proteção gratuita](./defi-insurance.md) a usuários de DeFi de acordo com o score de proteção de cada um, calculado pelo histórico de uso do USD8. A cobertura abrange diversos tokens DeFi avaliados pela nossa equipe e por parceiros de segurança externos. Quanto mais você usa o USD8, maior a sua cobertura. Se qualquer token DeFi protegido cair de forma significativa (hoje, 20%), os usuários podem pedir de volta até 80% do valor.
 
 A indenização efetiva depende do histórico de USD8 do usuário em comparação com o dos outros solicitantes e do tamanho do pool de cobertura.
 
 As indenizações saem dos [pools de cobertura](cover-pools.md) do USD8, vaults públicos com diferentes tipos de ativo, incentivados pela receita da tesouraria do USD8. Todo LP que deposita nos pools de cobertura recebe rendimento em stablecoin, pago em USD8; porém, os ativos do pool podem ser usados para cobrir eventuais perdas.
 
-Esse sistema de seguro é empolgante porque:
+Esse sistema de proteção é empolgante porque:
 
 1.  É uma cobertura inédita no setor, gratuita para todos os usuários do USD8, antigos e atuais.
 2.  Cria uma nova fonte de rendimento em stablecoins para ativos que tradicionalmente não têm de onde render, como wBTC ou até altcoins como AAVE, LINK, UNI..., destravando eficiência de capital.

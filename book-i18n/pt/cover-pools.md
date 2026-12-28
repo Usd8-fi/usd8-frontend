@@ -7,13 +7,13 @@ Os pools de cobertura são vaults públicos em que qualquer pessoa pode deposita
 - tem tamanho limitado
 
 <div class="example-box">
-  Atenção: os ativos do pool de cobertura serão usados para pagar indenizações se qualquer token segurado sofrer uma queda de preço igual ou superior a 20%.
+  Atenção: os ativos do pool de cobertura serão usados para pagar indenizações se qualquer token protegido sofrer uma queda de preço igual ou superior a 20%.
 </div>
 
 
-## Tokens segurados {#insured-tokens}
+## Tokens protegidos {#insured-tokens}
 
-Os tokens segurados são avaliados, selecionados e ajustados com cuidado e de forma contínua. O USD8 aceita auditorias de segurança independentes ou certificações das seguintes fontes:
+Os tokens protegidos são avaliados, selecionados e ajustados com cuidado e de forma contínua. O USD8 aceita auditorias de segurança independentes ou certificações das seguintes fontes:
 
 - [OpenZeppelin](https://www.openzeppelin.com/) 
 - [Trail of Bits](https://trailofbits.com/)
@@ -30,6 +30,6 @@ Se surgirem novos pedidos nesse período, o processo de saque fica pausado até 
 Os ativos em período de espera não rendem e continuam cobrindo os pedidos. Terminado o período de espera, os ativos podem ser sacados a qualquer momento; a partir daí, eles não cobrem mais nenhum pedido nem rendem.
 
 
-## Limite de indenização do seguro {#insurance-payout-limit}
+## Limite de indenização {#insurance-payout-limit}
 
 Há um limite para o total de indenizações pagas pelo pool de cobertura em cada incidente, hoje definido em 50%: ou seja, a indenização máxima de cada incidente fica limitada a 50% do tamanho atual do pool de cobertura.

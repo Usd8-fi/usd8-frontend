@@ -179,6 +179,35 @@ a:focus-visible {
   }
 }
 
+/* Header and hero share one dark band, full page width, with the street video in it. */
+.landing-top {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-top-band {
+  position: absolute;
+  top: -53px;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 50% at 50% 85%, #6a587b, #181722);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.landing-top-band canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.landing-top-band canvas[data-ready] { opacity: 1; }
+
+html[dir="rtl"] .landing-top-band { transform: translateX(-50%) scaleX(-1); }
+
 .landing-header {
   position: relative;
   z-index: 1;
@@ -186,19 +215,6 @@ a:focus-visible {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-}
-
-.landing-header::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: -53px;
-  left: 50%;
-  width: 100vw;
-  height: 159px;
-  background: #1d1d1d;
-  transform: translateX(-50%);
-  pointer-events: none;
 }
 
 .landing-header > * {
@@ -305,6 +321,135 @@ a:focus-visible {
   text-decoration: none;
 }
 
+/* Laid over a card, row, popup or button while its edge lights up (lib/edgeGlow.js). */
+.edge-glow {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Making way for a new one. */
+.edge-glow-out {
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+/* Around a button that stands alone, behind it. */
+.edge-glow-halo {
+  z-index: -1;
+  filter: blur(5px);
+}
+
+.landing-hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(366px, 1fr) minmax(0, 455px);
+  align-items: start;
+  gap: 40px;
+  padding: 74px 0 80px;
+}
+
+.landing-hero-title {
+  margin: 0;
+  font: inherit;
+  font-size: var(--font-large);
+  font-weight: 200;
+  line-height: 1.15;
+}
+
+/* Wrap between phrases, not inside a word. */
+html[lang="ja"] .landing-hero-title { word-break: auto-phrase; }
+
+/* Keeps its height while the token list loads, so nothing below jumps. */
+.landing-hero-tokens {
+  min-height: 96px;
+  margin-top: 32px;
+}
+
+.landing-hero-tokens p { margin: 0; }
+
+.landing-hero-tokens ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-hero-tokens img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 18px wider than its column, to end level with the wallet button above.
+   The plum is the video's own, so the player opens without a flash. */
+.landing-explainer {
+  display: block;
+  width: calc(100% + 18px);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #3a3149;
+}
+
+.landing-explainer-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px;
+  color: #fff;
+  font-size: var(--font-small);
+  text-align: center;
+  cursor: pointer;
+}
+
+.landing-explainer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing-explainer-brand img { height: 40px; }
+.landing-explainer-brand img + img { height: 20px; }
+
+.landing-explainer-cover svg {
+  width: 76px;
+  height: 76px;
+  fill: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.landing-explainer-cover path { fill: #141414; }
+.landing-explainer-cover:hover svg { transform: scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-explainer-cover svg { transition: none; }
+}
+
+@media (max-width: 1023px) {
+  .landing-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .landing-hero { padding: 48px 0 56px; }
+  .landing-explainer { width: 100%; }
+  .landing-explainer-cover { gap: 16px; }
+  .landing-explainer-cover svg { width: 64px; height: 64px; }
+
+  .landing-hero-tokens img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 .landing-page {
   position: relative;
   z-index: 2;
@@ -322,7 +467,7 @@ a:focus-visible {
 }
 
 .free-insurance-page > .landing-section-title:first-child {
-  margin-top: 172px;
+  margin-top: 86px;
 }
 
 /* A section title with a help "?" beside it; the row carries the title's spacing. */
@@ -557,6 +702,7 @@ a:focus-visible {
 }
 
 .landing-table-shell {
+  position: relative;
   overflow-x: auto;
   border: 1px solid #333;
   background: var(--panel);
@@ -605,17 +751,24 @@ a:focus-visible {
   width: 36%;
 }
 
-/* Wide enough for the "Max Coverage ?" heading down to the 720px phone table. */
+/* Just wide enough for the "Max Coverage ?" heading (also in the 850px phone
+   table), leaving the room to the two claim buttons. */
 .landing-shell .covered-protocols-table th:nth-child(2),
 .landing-shell .covered-protocols-table td:nth-child(2) {
-  width: 26%;
+  width: 20%;
 }
 
 .landing-shell .covered-protocols-table th:last-child,
 .landing-shell .covered-protocols-table td:last-child {
-  width: 38%;
+  width: 44%;
   padding: 0 20px;
   text-align: center;
+}
+
+/* Tablets: the buttons stack, so the heading gets the room instead. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .landing-shell .covered-protocols-table :is(th, td):nth-child(2) { width: 26%; }
+  .landing-shell .covered-protocols-table :is(th, td):last-child { width: 38%; }
 }
 
 .table-heading-with-help {
@@ -663,6 +816,7 @@ small a,
 /* The shell may shrink, but its button never does — the message beside it wraps instead. */
 .action-button-shell {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   flex: 0 1 auto;
@@ -810,6 +964,27 @@ small a,
   min-width: 135px;
   height: 52px;
   padding: 0;
+}
+
+.covered-protocols-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 10px;
+}
+
+/* Secondary to File Claim: same size, grey instead of yellow. */
+.landing-shell .covered-protocols-table .dashboard-table-simulate-button {
+  border-color: #333;
+  background: #333;
+  color: var(--text);
+}
+
+.landing-shell .covered-protocols-table .dashboard-table-simulate-button:hover {
+  border-color: #454545;
+  background: #454545;
+  color: var(--text);
 }
 
 .landing-shell .covered-protocols-table .dashboard-table-action-button--claim-status {
@@ -1075,46 +1250,6 @@ small a,
   border: 1px solid var(--gold);
   background: #191919;
   color: var(--text);
-}
-
-/* Above the cookie banner (z-index 3000) so the video is never covered; the banner returns on close. */
-.video-dialog-backdrop {
-  z-index: 3100;
-}
-
-.usd8-dialog.video-dialog {
-  width: min(1180px, 100%);
-  padding: 0;
-  border: 0;
-  background: #000;
-}
-
-/* Gold frame drawn ABOVE the video: the video's own layer snaps to whole pixels
-   and covered the bottom border line at fractional dialog positions. */
-.usd8-dialog.video-dialog::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border: 1px solid var(--gold);
-  pointer-events: none;
-}
-
-/* The × sits on the video's top-right corner (no bar above the video). */
-.video-dialog .app-dialog-close {
-  z-index: 1;
-  top: 8px;
-  right: 8px;
-  background: rgba(0, 0, 0, 0.45);
-  color: #fff;
-}
-
-.video-dialog video {
-  display: block;
-  width: 100%;
-  max-height: calc(100vh - 94px);
-  aspect-ratio: 16 / 9;
-  background: #000;
 }
 
 .usd8-dialog-title {
@@ -1654,9 +1789,8 @@ small a,
     row-gap: 16px;
   }
 
-  .landing-header::before {
+  .landing-top-band {
     top: -24px;
-    height: calc(100% + 48px);
   }
 
   .landing-brand-group {
@@ -1690,7 +1824,7 @@ small a,
   }
 
   .free-insurance-page > .landing-section-title:first-child {
-    margin-top: 120px;
+    margin-top: 64px;
   }
 
   .insurance-summary,
@@ -1737,7 +1871,7 @@ small a,
   }
 
   .landing-shell .covered-protocols-table {
-    min-width: 720px;
+    min-width: 850px;
   }
 
   .landing-footer {
@@ -2065,29 +2199,6 @@ small a,
 }
 
 /* Claim simulator */
-.covered-protocols-toolbar {
-  display: flex;
-  justify-content: flex-start;
-  margin-bottom: 10px;
-}
-
-.covered-protocols-simulate-link {
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  font-size: var(--font-small);
-  cursor: pointer;
-}
-
-.covered-protocols-simulate-link:hover,
-.covered-protocols-simulate-link:focus-visible {
-  color: var(--accent-hover);
-  text-decoration: underline;
-  outline: 0;
-}
-
 .claim-simulator-dialog {
   width: min(980px, 100%);
   max-height: calc(100vh - 56px);
@@ -2146,9 +2257,7 @@ small a,
   color: var(--gold);
 }
 
-.claim-simulator-number input,
-.claim-simulator-field--compact input,
-.claim-simulator-field select {
+.claim-simulator-number input {
   width: 100%;
   min-width: 0;
   border: 0;
@@ -2158,29 +2267,7 @@ small a,
   font: inherit;
 }
 
-.claim-simulator-field--compact input,
-.claim-simulator-field select {
-  width: 150px;
-  height: 40px;
-  padding: 0 10px;
-  border: 1px solid var(--gold);
-  color-scheme: dark;
-}
-
-/* Same chevron as the File Claim token select, inset from the border. */
-.claim-simulator-field select {
-  appearance: none;
-  padding-right: 38px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23dc9900' stroke-width='2'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 14px center;
-  background-size: 12px 8px;
-  cursor: pointer;
-}
-
-.claim-simulator-number:focus-within,
-.claim-simulator-field--compact input:focus,
-.claim-simulator-field select:focus {
+.claim-simulator-number:focus-within {
   box-shadow: 0 0 0 1px var(--gold);
 }
 
@@ -2638,14 +2725,12 @@ html[dir="rtl"] .dashboard-help-tooltip,
 html[dir="rtl"] .wallet-notice { text-align: right; }
 html[dir="rtl"] .landing-footer { margin-left: 0; margin-right: -68px; }
 html[dir="rtl"] .file-claim-field select { padding-right: 14px; padding-left: 42px; }
-html[dir="rtl"] .claim-simulator-field select { padding-right: 10px; padding-left: 38px; }
 html[dir="rtl"] .claim-simulator-breakdown dd { text-align: left; }
 html[dir="rtl"] .activity-ticker { direction: ltr; }
 @media (max-width: 900px) {
   html[dir="rtl"] .landing-footer { margin-left: 0; margin-right: -20px; }
 }
 html[dir="rtl"] .file-claim-field select { background-position: left 18px center; }
-html[dir="rtl"] .claim-simulator-field select { background-position: left 14px center; }
 
 /* Blex Mono for Latin letters, digits and symbols only, never the space or
    sentence punctuation (. , : ;):

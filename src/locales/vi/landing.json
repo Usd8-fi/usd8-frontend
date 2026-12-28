@@ -5,6 +5,11 @@
     "switchNetwork": "Chuyển sang {network}",
     "retryData": "Tải lại dữ liệu"
   },
+  "hero": {
+    "title": "Stablecoin bảo vệ DeFi.",
+    "tokens": "{count} token đang được bảo vệ, sẽ còn thêm nữa",
+    "tokensLoading": "Đang tải các token được bảo vệ"
+  },
   "wallet": {
     "connect": "Kết nối ví",
     "connecting": "Đang kết nối...",
@@ -14,7 +19,6 @@
     "homeLabel": "Trang chủ USD8 (chân trang)",
     "navLabel": "Chân trang",
     "videoExplainer": "Video giải thích 1 phút",
-    "closeVideo": "Đóng video",
     "docs": "Tài liệu",
     "auditReport": "Báo cáo kiểm toán",
     "addresses": "Địa chỉ",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "Toàn bộ mã nguồn đều mở. Dữ liệu cập nhật lúc {time}"
   },
   "score": {
-    "title": "Điểm bảo hiểm miễn phí",
-    "intro": "Nắm giữ USD8 hoặc sUSD8 để nhận điểm bảo hiểm miễn phí qua từng block.",
-    "total": "Điểm bảo hiểm của bạn",
-    "totalHelpLabel": "Về tổng điểm bảo hiểm",
-    "totalHelp": "Tổng điểm bảo hiểm bạn tích lũy được từ mọi khoản nắm giữ. Điểm có thể cập nhật chậm khoảng 13–19 phút trong lúc chờ các block Ethereum được chốt.",
-    "loading": "Đang tải điểm bảo hiểm",
+    "title": "Điểm bảo vệ miễn phí",
+    "intro": "Nắm giữ USD8 hoặc sUSD8 để nhận điểm bảo vệ miễn phí qua từng block.",
+    "total": "Điểm bảo vệ của bạn",
+    "totalHelpLabel": "Về tổng điểm bảo vệ",
+    "totalHelp": "Tổng điểm bảo vệ bạn tích lũy được từ mọi khoản nắm giữ. Điểm có thể cập nhật chậm khoảng 13–19 phút trong lúc chờ các block Ethereum được chốt.",
+    "loading": "Đang tải điểm bảo vệ",
     "loadingNote": "Có thể mất một lúc…",
     "cooldownIn": "+{amount} khả dụng sau {duration}",
     "cooldownAfterHolding": "+{amount} khả dụng sau thời gian nắm giữ",
     "holdingPeriod": "thời gian nắm giữ"
   },
   "asset": {
-    "scoreEarningRate": "Tốc độ điểm bảo hiểm",
+    "scoreEarningRate": "Tốc độ điểm bảo vệ",
     "scoreRateValue": "{rate} điểm/{unit}/ngày",
     "scoreRateLoading": "Đang tải tốc độ tích điểm",
     "scoreRateHelpLabel": "Về tốc độ tích điểm",
@@ -69,28 +73,28 @@
     "withdraw": "Rút"
   },
   "claims": {
-    "title": "Yêu cầu bồi thường bảo hiểm",
-    "intro": "Nếu một token được bảo hiểm giảm hơn 20% so với tài sản cơ sở, bạn có thể dùng điểm bảo hiểm để yêu cầu bồi thường.",
+    "title": "Yêu cầu bồi thường",
+    "intro": "Nếu một token được bảo vệ giảm hơn 20% so với tài sản cơ sở, bạn có thể dùng điểm bảo vệ để yêu cầu bồi thường.",
     "available": "Điểm khả dụng của bạn",
     "availableHelpLabel": "Về điểm khả dụng",
     "availableHelp": "Điểm sẽ khả dụng sau {duration}, trừ đi phần điểm đã dùng cho các yêu cầu bồi thường."
   },
   "coverPools": {
-    "title": "Pool bảo hiểm",
-    "helpLabel": "Về pool bảo hiểm",
-    "help": "Nạp token của pool (ví dụ wstETH) để nhận lợi suất bằng USD8, được trả từ lợi suất ngân quỹ của USD8. Đổi lại, pool đứng ra bảo chứng cho các token được bảo hiểm: nếu một token giảm hơn 20% và một sự cố được mở, tài sản trong pool sẽ dùng để chi trả các yêu cầu bồi thường hợp lệ, tối đa một tỷ lệ giới hạn của pool cho mỗi sự cố. Rút tiền phải qua thời gian chờ 7 ngày, và tài sản đang chờ rút vẫn tiếp tục bảo hiểm cho các yêu cầu bồi thường.",
-    "warning": "Nạp vào pool bảo hiểm để bảo chứng cho các token được bảo hiểm và nhận lợi suất. APY có thể rất cao, nhưng hãy lưu ý: nếu một token được bảo hiểm bị tổn thất, tiền nạp trong pool có thể được dùng để chi trả bồi thường. Hãy chắc chắn bạn hiểu rõ <link>các rủi ro liên quan</link>."
+    "title": "Pool bảo vệ",
+    "helpLabel": "Về pool bảo vệ",
+    "help": "Nạp token của pool (ví dụ wstETH) để nhận lợi suất bằng USD8, được trả từ lợi suất ngân quỹ của USD8. Đổi lại, pool đứng ra bảo chứng cho các token được bảo vệ: nếu một token giảm hơn 20% và một sự cố được mở, tài sản trong pool sẽ dùng để chi trả các yêu cầu bồi thường hợp lệ, tối đa một tỷ lệ giới hạn của pool cho mỗi sự cố. Rút tiền phải qua thời gian chờ 7 ngày, và tài sản đang chờ rút vẫn có thể được dùng để chi trả bồi thường.",
+    "warning": "Nạp vào pool bảo vệ để bảo chứng cho các token được bảo vệ và nhận lợi suất. APY có thể rất cao, nhưng hãy lưu ý: nếu một token được bảo vệ bị tổn thất, tiền nạp trong pool có thể được dùng để chi trả bồi thường. Hãy chắc chắn bạn hiểu rõ <link>các rủi ro liên quan</link>."
   },
   "whiteHat": {
     "title": "Kinh tế Mũ trắng",
-    "message": "Kinh tế Mũ trắng sẽ ra mắt khi USD8 nắm giữ một lượng đáng kể token được bảo hiểm thu về từ quá trình bồi thường. <link>Tìm hiểu thêm</link>."
+    "message": "Kinh tế Mũ trắng sẽ ra mắt khi USD8 nắm giữ một lượng đáng kể token được bảo vệ thu về từ quá trình bồi thường. <link>Tìm hiểu thêm</link>."
   },
   "pool": {
     "apyWindowLabel": "Khung thời gian tính APY của {pool}",
     "apyHelpLabel": "Về APY {days} ngày của {pool}",
-    "apyHelpSource": "Trả bằng USD8 từ lợi suất ngân quỹ của USD8: toàn bộ USDC bảo chứng cho USD8 được đưa vào DeFi để sinh lợi suất, và một phần lợi suất đó được chuyển cho các pool bảo hiểm.",
+    "apyHelpSource": "Trả bằng USD8 từ lợi suất ngân quỹ của USD8: toàn bộ USDC bảo chứng cho USD8 được đưa vào DeFi để sinh lợi suất, và một phần lợi suất đó được chuyển cho các pool bảo vệ.",
     "apyHelpWhyHigh": "APY có thể cao vì các pool được giữ ở quy mô nhỏ so với nguồn cung USD8, nên lợi suất này được chia cho ít khoản nạp hơn rất nhiều.",
-    "yieldTarget": "pool bảo hiểm",
+    "yieldTarget": "pool bảo vệ",
     "loading": "Đang tải dữ liệu pool",
     "filled": "Mức lấp đầy",
     "filledHelpLabel": "Về mức lấp đầy của {pool}",

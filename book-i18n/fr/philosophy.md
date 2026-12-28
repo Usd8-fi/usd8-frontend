@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), fondateur et principal théoricien de l’anarcho
 
 USD8 puise ses racines dans la philosophie de l’[anarcho-capitalisme](https://en.wikipedia.org/wiki/Anarcho-capitalism), selon laquelle une société fondée sur l’adhésion volontaire confierait à des compagnies d’assurance et à des agences privées les services essentiels aujourd’hui assurés par l’État. Le capitalisme et la théorie des jeux y servent à aligner soigneusement les incitations, pour qu’une société fonctionne sans gouvernement central.
 
-Nous avons adapté ce modèle à la crypto pour apporter la dernière pièce qui manquait à la DeFi et à tout l’écosystème crypto. USD8 remplira deux grandes fonctions : une assurance qui couvre les pertes des utilisateurs, et un mécanisme de maintien de l’ordre qui permet de récupérer les actifs piratés.
+Nous avons adapté ce modèle à la crypto pour apporter la dernière pièce qui manquait à la DeFi et à tout l’écosystème crypto. USD8 remplira deux grandes fonctions : une protection qui couvre les pertes des utilisateurs, et un mécanisme de maintien de l’ordre qui permet de récupérer les actifs piratés.
 
   
   
   
   
 
-## L’assurance {#the-insurance}
+## La protection {#the-insurance}
 
-USD8 offre une [assurance gratuite](./defi-insurance.md) aux utilisateurs de la DeFi, en fonction de leur score d’assurance, calculé d’après leur historique d’utilisation d’USD8. Elle couvre une sélection de tokens DeFi examinés par notre équipe et par des partenaires de sécurité tiers. Plus vous utilisez USD8, mieux vous êtes couvert. Si un token DeFi assuré chute fortement (actuellement de 20 %), les utilisateurs peuvent récupérer jusqu’à 80 % de sa valeur.
+USD8 offre une [protection gratuite](./defi-insurance.md) aux utilisateurs de la DeFi, en fonction de leur score de protection, calculé d’après leur historique d’utilisation d’USD8. Elle couvre une sélection de tokens DeFi examinés par notre équipe et par des partenaires de sécurité tiers. Plus vous utilisez USD8, mieux vous êtes couvert. Si un token DeFi protégé chute fortement (actuellement de 20 %), les utilisateurs peuvent récupérer jusqu’à 80 % de sa valeur.
 
 L’indemnisation effective dépend de l’historique USD8 de l’utilisateur comparé à celui des autres demandeurs, ainsi que de la taille du pool de couverture.
 
 Les indemnisations sont versées par les [pools de couverture](cover-pools.md) d’USD8, des vaults publics qui acceptent différents types d’actifs et sont rémunérés par les revenus de la trésorerie d’USD8. Tout LP qui dépose dans un pool de couverture perçoit un rendement en stablecoin, versé en USD8 ; en contrepartie, les actifs du pool peuvent être mobilisés pour couvrir d’éventuelles pertes.
 
-Ce système d’assurance est prometteur, car :
+Ce système de protection est prometteur, car :
 
 1.  C’est une couverture inédite dans le secteur, gratuite pour tous les utilisateurs d’USD8, passés et présents.
 2.  Il crée une nouvelle source de rendement en stablecoin pour des actifs qui en sont traditionnellement dépourvus, comme le wBTC, voire des altcoins comme AAVE, LINK, UNI…, et améliore ainsi l’efficacité du capital.

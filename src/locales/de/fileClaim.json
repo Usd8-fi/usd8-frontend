@@ -15,10 +15,10 @@
   "requirement": "Voraussetzung: {symbol} verliert gegenüber seinem Basiswert mehr als 20 % an Wert, gemessen am TWAP-Kurs unmittelbar vor und nach dem Rückgang. <link>Mehr erfahren</link>.",
   "noClaimInIncident": "Sie haben in diesem Vorfall keinen Antrag gestellt. Die Antragsfrist ist abgelaufen, die Abrechnung kann aber jeder auslösen.",
   "validation": {
-    "noAvailableScore": "Sie haben keinen verfügbaren Versicherungsscore, den Sie einsetzen können.",
+    "noAvailableScore": "Sie haben keinen verfügbaren Schutzscore, den Sie einsetzen können.",
     "amountExceedsBalance": "Der {symbol}-Betrag übersteigt Ihr verfügbares Guthaben.",
     "enterAmount": "Geben Sie den {symbol}-Betrag ein, für den Sie eine Erstattung beantragen möchten.",
-    "enterScore": "Geben Sie den Versicherungsscore ein, den Sie einsetzen möchten."
+    "enterScore": "Geben Sie den Schutzscore ein, den Sie einsetzen möchten."
   },
   "holdingRequirement": {
     "blocks": "{blocks} Blöcke vor dem Vorfall.",
@@ -59,7 +59,7 @@
     "fileClaim": "Antrag stellen"
   },
   "metric": {
-    "insuredTokenEscrowed": "Hinterlegter versicherter Token",
+    "insuredTokenEscrowed": "Hinterlegter geschützter Token",
     "claimBondEscrowed": "Hinterlegte Antragskaution",
     "bondFullyRefunded": "Wird vollständig erstattet",
     "bondNotRefunded": "Keine Erstattung: Bedingungen nicht erfüllt",
@@ -96,9 +96,9 @@
   "submissionStatus": "Status der Antragstellung",
   "form": {
     "tokenAmountLabel": "{symbol}-Betrag",
-    "tokenAmountHelpLabel": "Info zum Betrag des versicherten Tokens",
+    "tokenAmountHelpLabel": "Info zum Betrag des geschützten Tokens",
     "tokenAmountHelp": "Mindesthaltedauer für {symbol}: {holding} Maßgeblich ist Ihr niedrigstes Guthaben in diesem Zeitraum – später erworbene Token zählen also nicht. Liegt es bei null, sind Sie nicht berechtigt und Ihre Antragskaution verfällt.",
-    "tokenAmountInput": "Versicherter {symbol}-Betrag",
+    "tokenAmountInput": "Geschützter {symbol}-Betrag",
     "availableWithPeriod": "{amount} verfügbar.",
     "available": "{amount} verfügbar",
     "claimBond": "Antragskaution",
@@ -109,7 +109,7 @@
     "scoreHelp": "Der Score, den Sie einsetzen möchten. Die Abrechnung begrenzt ihn auf Ihren verfügbaren Score; verbraucht wird er nur, wenn Sie eine berechtigte Auszahlung annehmen.",
     "boostersLabel": "Zu hinterlegende Booster",
     "boostersHelpLabel": "Info zu hinterlegten Boostern",
-    "boostersHelp": "Optional. Für Booster gilt dieselbe Mindesthaltedauer wie für den versicherten Token: {holding} Nur berechtigte Booster erhöhen das Auszahlungsgewicht; sie werden bei Annahme verbrannt. Überzählige Booster erhalten Sie zurück, bei Ablehnung alle."
+    "boostersHelp": "Optional. Für Booster gilt dieselbe Mindesthaltedauer wie für den geschützten Token: {holding} Nur berechtigte Booster erhöhen das Auszahlungsgewicht; sie werden bei Annahme verbrannt. Überzählige Booster erhalten Sie zurück, bei Ablehnung alle."
   },
   "estimate": {
     "label": "Geschätzte Auszahlung",

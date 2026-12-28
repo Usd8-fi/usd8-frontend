@@ -15,10 +15,10 @@
   "requirement": "{symbol}相对其底层资产须贬值超过20%（按下跌前后相邻两个TWAP价格计算）。<link>了解更多</link>。",
   "noClaimInIncident": "你没有参与本次理赔事件。申请通道已关闭，但结算无需许可，任何人都可以发起。",
   "validation": {
-    "noAvailableScore": "你没有可用的保险积分。",
+    "noAvailableScore": "你没有可用的保障积分。",
     "amountExceedsBalance": "{symbol}数量超过了你的可用余额。",
     "enterAmount": "请输入你要申请理赔的{symbol}数量。",
-    "enterScore": "请输入你要使用的保险积分。"
+    "enterScore": "请输入你要使用的保障积分。"
   },
   "holdingRequirement": {
     "blocks": "须在理赔事件发生前至少{blocks}个区块就已持有。",
@@ -59,11 +59,11 @@
     "fileClaim": "申请理赔"
   },
   "metric": {
-    "insuredTokenEscrowed": "已托管受保代币",
+    "insuredTokenEscrowed": "已托管受保障代币",
     "claimBondEscrowed": "已托管理赔保证金",
     "bondFullyRefunded": "将全额退还",
     "bondNotRefunded": "不予退还：未满足条件",
-    "insuranceScoreToSpend": "使用的保险积分",
+    "insuranceScoreToSpend": "使用的保障积分",
     "effectiveScoreAfterBoosters": "加成后有效积分{score}，",
     "scoreCommitted": "占全部已提交积分的{percent}",
     "boostersEscrowed": "已托管加成卡",
@@ -96,20 +96,20 @@
   "submissionStatus": "理赔提交状态",
   "form": {
     "tokenAmountLabel": "{symbol}数量",
-    "tokenAmountHelpLabel": "关于受保代币数量",
+    "tokenAmountHelpLabel": "关于受保障代币数量",
     "tokenAmountHelp": "{symbol}的持有要求：{holding}资格按这段期间内你的最低余额计算，之后才买入的代币不计入。若该余额为零，你将不符合条件，理赔保证金也会被没收。",
-    "tokenAmountInput": "受保{symbol}数量",
+    "tokenAmountInput": "受保障{symbol}数量",
     "availableWithPeriod": "可用{amount}。",
     "available": "可用{amount}",
     "claimBond": "理赔保证金",
     "claimBondHelpLabel": "关于理赔保证金",
     "claimBondHelp": "申请理赔需缴纳10 USD8防滥用保证金。如果你不符合理赔条件，保证金将不予退还。",
-    "scoreLabel": "使用的保险积分",
-    "scoreHelpLabel": "关于使用的保险积分",
+    "scoreLabel": "使用的保障积分",
+    "scoreHelpLabel": "关于使用的保障积分",
     "scoreHelp": "申请使用的积分数。结算时以你的可用积分为上限，且只有在你接受合格赔付时才会实际扣除。",
     "boostersLabel": "托管的加成卡",
     "boostersHelpLabel": "关于托管的加成卡",
-    "boostersHelp": "可选。加成卡的事件前持有要求与受保代币相同：{holding}只有合格的加成卡会提高赔付权重，并在接受赔付时销毁；多余的加成卡会退还。放弃赔付则退还全部加成卡。"
+    "boostersHelp": "可选。加成卡的事件前持有要求与受保障代币相同：{holding}只有合格的加成卡会提高赔付权重，并在接受赔付时销毁；多余的加成卡会退还。放弃赔付则退还全部加成卡。"
   },
   "estimate": {
     "label": "预计赔付",

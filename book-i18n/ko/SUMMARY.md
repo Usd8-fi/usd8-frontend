@@ -2,7 +2,7 @@
 
 - [USD8](usd8.md)
 - [철학적 뿌리](philosophy.md)
-- [DeFi 보험](defi-insurance.md)
+- [DeFi 보호](defi-insurance.md)
 - [커버 풀](cover-pools.md)
 - [화이트햇 경제](white-hat-economy.md)
 - [자주 묻는 질문](faqs.md)

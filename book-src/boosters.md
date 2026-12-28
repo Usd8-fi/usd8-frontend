@@ -2,7 +2,7 @@
 
 # Boosters
 
-Boosters are NFTs that can be burned when filing a claim to add a 1% boost to your total USD8 Insurance Score, meaning more insurance coverage for your funds in DeFi protocols. Boosters are
+Boosters are NFTs that can be burned when filing a claim to add a 1% boost to your total USD8 Protection Score, meaning more protection for your funds in DeFi protocols. Boosters are
 
 -   usable after USD8 is launched and the Cover Pool is in operation
 -   stackable, 2 Boosters give you 2%. No limits

@@ -60,7 +60,7 @@
     "existingWithdrawalRequest": "Selesaikan dulu permintaan penarikan yang sedang berjalan sebelum membuat yang baru.",
     "withdrawalAmountsUnavailable": "Jumlah penarikan tidak tersedia. Klik Muat Ulang Data untuk melanjutkan.",
     "noEarnings": "Tidak ada pendapatan untuk ditarik.",
-    "depositsPausedForIncident": "Setoran untuk sementara tidak tersedia selama insiden asuransi #{incident} masih aktif. Coba lagi setelah insiden difinalisasi.",
+    "depositsPausedForIncident": "Setoran untuk sementara tidak tersedia selama insiden #{incident} masih aktif. Coba lagi setelah insiden difinalisasi.",
     "exceedsCapacity": "Setoran ini melebihi sisa kapasitas pool proteksi. Anda dapat menyetor hingga {amount} {symbol}.",
     "full": "Pool proteksi sudah penuh dan tidak dapat menerima setoran {symbol} lagi.",
     "waitingForEstimate": "Menunggu estimasi penarikan yang valid.",

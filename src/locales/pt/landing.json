@@ -5,6 +5,11 @@
     "switchNetwork": "Mudar para {network}",
     "retryData": "Recarregar dados"
   },
+  "hero": {
+    "title": "A stablecoin que protege o DeFi.",
+    "tokens": "{count} tokens protegidos e mais a caminho",
+    "tokensLoading": "Carregando os tokens protegidos"
+  },
   "wallet": {
     "connect": "Conectar carteira",
     "connecting": "Conectando...",
@@ -14,7 +19,6 @@
     "homeLabel": "Início do USD8 (rodapé)",
     "navLabel": "Rodapé",
     "videoExplainer": "Vídeo explicativo de 1 minuto",
-    "closeVideo": "Fechar vídeo",
     "docs": "Documentação",
     "auditReport": "Relatório de auditoria",
     "addresses": "Endereços",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "Todo o código é aberto. Dados de {time}"
   },
   "score": {
-    "title": "Score de seguro grátis",
-    "intro": "Ganhe score de seguro grátis a cada bloco mantendo USD8 ou sUSD8.",
-    "total": "Seu score de seguro",
-    "totalHelpLabel": "Sobre o score de seguro total",
-    "totalHelp": "Seu score de seguro total, somando tudo o que você mantém. A atualização pode atrasar cerca de 13–19 minutos enquanto os blocos do Ethereum são finalizados.",
-    "loading": "Carregando o score de seguro",
+    "title": "Score de proteção grátis",
+    "intro": "Ganhe score de proteção grátis a cada bloco mantendo USD8 ou sUSD8.",
+    "total": "Seu score de proteção",
+    "totalHelpLabel": "Sobre o score de proteção total",
+    "totalHelp": "Seu score de proteção total, somando tudo o que você mantém. A atualização pode atrasar cerca de 13–19 minutos enquanto os blocos do Ethereum são finalizados.",
+    "loading": "Carregando o score de proteção",
     "loadingNote": "Pode demorar um pouco…",
     "cooldownIn": "+{amount} disponível em {duration}",
     "cooldownAfterHolding": "+{amount} disponível após o período de carência",
     "holdingPeriod": "o período de carência"
   },
   "asset": {
-    "scoreEarningRate": "Taxa de score de seguro",
+    "scoreEarningRate": "Taxa de score de proteção",
     "scoreRateValue": "{rate} por {unit} por dia",
     "scoreRateLoading": "Carregando a taxa de score",
     "scoreRateHelpLabel": "Sobre a taxa de score",
@@ -69,8 +73,8 @@
     "withdraw": "Sacar"
   },
   "claims": {
-    "title": "Pedir indenização do seguro",
-    "intro": "Use seu score de seguro para pedir indenização se um token segurado cair mais de 20% em relação ao ativo subjacente.",
+    "title": "Pedir indenização",
+    "intro": "Use seu score de proteção para pedir indenização se um token protegido cair mais de 20% em relação ao ativo subjacente.",
     "available": "Seu score disponível",
     "availableHelpLabel": "Sobre o score disponível",
     "availableHelp": "O score fica disponível para uso após {duration}, descontado o que você já usou em pedidos de indenização."
@@ -78,12 +82,12 @@
   "coverPools": {
     "title": "Pools de cobertura",
     "helpLabel": "Sobre os pools de cobertura",
-    "help": "Deposite o token de um pool (por exemplo, wstETH) para ganhar rendimento em USD8, pago com o rendimento da tesouraria do USD8. Em troca, o pool dá cobertura aos tokens segurados: se um deles cair mais de 20% e um incidente for aberto, os ativos do pool pagam os pedidos válidos, até uma fração limitada do pool por incidente. Os saques têm período de espera de 7 dias, e os ativos aguardando saque continuam cobrindo pedidos.",
-    "warning": "Deposite em um pool de cobertura para dar cobertura aos tokens segurados e ganhar rendimento. O APY pode ser alto, mas atenção: se um token segurado sofrer perdas, os depósitos do pool podem ser usados para pagar indenizações. Entenda bem os <link>riscos envolvidos</link>."
+    "help": "Deposite o token de um pool (por exemplo, wstETH) para ganhar rendimento em USD8, pago com o rendimento da tesouraria do USD8. Em troca, o pool dá cobertura aos tokens protegidos: se um deles cair mais de 20% e um incidente for aberto, os ativos do pool pagam os pedidos válidos, até uma fração limitada do pool por incidente. Os saques têm período de espera de 7 dias, e os ativos aguardando saque continuam cobrindo pedidos.",
+    "warning": "Deposite em um pool de cobertura para dar cobertura aos tokens protegidos e ganhar rendimento. O APY pode ser alto, mas atenção: se um token protegido sofrer perdas, os depósitos do pool podem ser usados para pagar indenizações. Entenda bem os <link>riscos envolvidos</link>."
   },
   "whiteHat": {
     "title": "Economia White Hat",
-    "message": "A Economia White Hat será lançada quando o USD8 tiver uma quantidade relevante de tokens segurados recebidos nos pedidos de indenização. <link>Saiba mais</link>."
+    "message": "A Economia White Hat será lançada quando o USD8 tiver uma quantidade relevante de tokens protegidos recebidos nos pedidos de indenização. <link>Saiba mais</link>."
   },
   "pool": {
     "apyWindowLabel": "Período do APY do {pool}",

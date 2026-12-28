@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import PublicApp from './PublicApp.jsx';
 import PrivateBetaGate, { useBetaAccess } from './components/PrivateBetaGate.jsx';
 import ActivityTicker from './components/ActivityTicker.jsx';
+import { startEdgeGlow } from './lib/edgeGlow.js';
 import { t } from './lib/i18n.js';
 import { hasSavedSession } from './lib/walletSession.js';
 
@@ -13,6 +14,7 @@ export default function Root() {
   const [askingCode, setAskingCode] = useState(false);
   const pending = useRef(null);
   const explicitConnect = useRef(false);
+  useEffect(startEdgeGlow, []);
   async function connect(explicit = true) {
     if (explicit) explicitConnect.current = true;
     if (pending.current) return;

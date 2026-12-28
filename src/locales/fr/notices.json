@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": "Annonce de la bêta privée",
-    "message": "<strong>Bienvenue dans la bêta privée d’USD8.</strong> Pendant la bêta privée, vos USD8 vous rapportent du score d’assurance au triple du taux normal, et vous recevrez 3 Boosters à la fin de la bêta. Un retour ou un problème ? Écrivez-nous dans notre <link>groupe Telegram</link>."
+    "message": "<strong>Bienvenue dans la bêta privée d’USD8.</strong> Pendant la bêta privée, vos USD8 vous rapportent du score de protection au triple du taux normal, et vous recevrez 3 Boosters à la fin de la bêta. Un retour ou un problème ? Écrivez-nous dans notre <link>groupe Telegram</link>."
   },
   "wallet": {
     "defaultLabel": "Notification",

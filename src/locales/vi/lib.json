@@ -60,12 +60,12 @@
     "existingWithdrawalRequest": "Vui lòng hoàn tất yêu cầu rút hiện tại trước khi tạo yêu cầu mới.",
     "withdrawalAmountsUnavailable": "Chưa có dữ liệu về số lượng có thể rút. Hãy bấm Tải lại dữ liệu để tiếp tục.",
     "noEarnings": "Không có lợi nhuận nào để rút.",
-    "depositsPausedForIncident": "Tạm ngừng nhận nạp trong khi sự cố bảo hiểm #{incident} đang diễn ra. Hãy thử lại sau khi sự cố được hoàn tất.",
-    "exceedsCapacity": "Khoản nạp này vượt quá sức chứa còn lại của pool bảo hiểm. Bạn chỉ có thể nạp tối đa {amount} {symbol}.",
-    "full": "Pool bảo hiểm đã đầy và không thể nhận thêm {symbol}.",
+    "depositsPausedForIncident": "Tạm ngừng nhận nạp trong khi sự cố #{incident} đang diễn ra. Hãy thử lại sau khi sự cố được hoàn tất.",
+    "exceedsCapacity": "Khoản nạp này vượt quá sức chứa còn lại của pool bảo vệ. Bạn chỉ có thể nạp tối đa {amount} {symbol}.",
+    "full": "Pool bảo vệ đã đầy và không thể nhận thêm {symbol}.",
     "waitingForEstimate": "Đang chờ ước tính hợp lệ cho số lượng rút.",
     "waitingForClaims": "Đang chờ các yêu cầu bồi thường được xử lý xong",
-    "noWithdrawal": "Chưa có khoản nào có thể rút khỏi pool bảo hiểm."
+    "noWithdrawal": "Chưa có khoản nào có thể rút khỏi pool bảo vệ."
   },
   "claimStage": {
     "claimOpen": "Đang nhận yêu cầu",

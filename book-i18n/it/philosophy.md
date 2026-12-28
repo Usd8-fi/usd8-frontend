@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), fondatore e principale teorico dell'anarco-capita
 
 USD8 affonda le sue radici nella proposta filosofica dell'[anarco-capitalismo](https://en.wikipedia.org/wiki/Anarcho-capitalism), secondo cui una società volontaria userebbe compagnie assicurative e agenzie private per sostituire i servizi essenziali forniti dallo Stato centralizzato. In questo sistema gli incentivi sono allineati con cura sfruttando il capitalismo e la teoria dei giochi, per ottenere una società funzionante senza un governo centrale.
 
-Abbiamo adattato questo modello rendendolo nativo crypto, per fornire l'ultimo tassello mancante alla DeFi e all'intero ecosistema crypto. USD8 svolgerà due funzioni principali: un'assicurazione che copre le perdite degli utenti e un meccanismo di applicazione delle regole per recuperare gli asset sottratti.
+Abbiamo adattato questo modello rendendolo nativo crypto, per fornire l'ultimo tassello mancante alla DeFi e all'intero ecosistema crypto. USD8 svolgerà due funzioni principali: una protezione che copre le perdite degli utenti e un meccanismo di applicazione delle regole per recuperare gli asset sottratti.
 
   
   
   
   
 
-## L'assicurazione {#the-insurance}
+## La protezione {#the-insurance}
 
-USD8 offre un'[assicurazione gratuita](./defi-insurance.md) agli utenti DeFi in base al loro punteggio assicurativo, calcolato sullo storico di utilizzo di USD8, e copre una serie di token DeFi selezionati dal nostro team e da partner di sicurezza terzi. Più usi USD8, più sei coperto. Se un token DeFi assicurato subisce un calo significativo (attualmente il 20%), gli utenti possono recuperare fino all'80% del valore.
+USD8 offre una [protezione gratuita](./defi-insurance.md) agli utenti DeFi in base al loro punteggio di protezione, calcolato sullo storico di utilizzo di USD8, e copre una serie di token DeFi selezionati dal nostro team e da partner di sicurezza terzi. Più usi USD8, più sei coperto. Se un token DeFi protetto subisce un calo significativo (attualmente il 20%), gli utenti possono recuperare fino all'80% del valore.
 
 L'indennizzo effettivo dipende dallo storico USD8 dell'utente rispetto a quello degli altri richiedenti e dalla dimensione del Cover Pool.
 
 Gli indennizzi provengono dai [Cover Pool](cover-pools.md) di USD8, vault pubblici con diversi tipi di asset, incentivati dai ricavi della tesoreria di USD8. Chi fornisce liquidità ai Cover Pool riceve un rendimento in stablecoin, pagato in USD8; tuttavia, gli asset del Cover Pool possono essere usati per coprire eventuali perdite.
 
-Questo sistema assicurativo è interessante perché:
+Questo sistema di protezione è interessante perché:
 
 1.  Offre una copertura senza precedenti nel settore, gratuita per tutti gli utenti di USD8, passati e presenti.
 2.  Crea una nuova fonte di rendimento in stablecoin per asset che tradizionalmente ne sono privi, come wBTC o persino altcoin come AAVE, LINK, UNI..., sbloccando efficienza del capitale.

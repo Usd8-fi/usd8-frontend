@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), Begründer und wichtigster Theoretiker des Anarch
 
 USD8 wurzelt im philosophischen Konzept des [Anarchokapitalismus](https://en.wikipedia.org/wiki/Anarcho-capitalism): Eine freiwillige Gesellschaft ersetzt grundlegende Leistungen des zentralen Staates durch Versicherungen und private Dienstleister. Kapitalismus und Spieltheorie stimmen die Anreize dabei sorgfältig aufeinander ab, sodass die Gesellschaft auch ohne Zentralregierung funktioniert.
 
-Wir haben dieses Modell krypto-nativ umgesetzt, um DeFi und dem gesamten Kryptosystem das letzte fehlende Puzzleteil zu liefern. USD8 erfüllt dabei zwei Hauptaufgaben: als Versicherung, die Verluste von Nutzern abdeckt, und als Mechanismus zur Ordnungsdurchsetzung, der gehackte Vermögenswerte zurückholt.
+Wir haben dieses Modell krypto-nativ umgesetzt, um DeFi und dem gesamten Kryptosystem das letzte fehlende Puzzleteil zu liefern. USD8 erfüllt dabei zwei Hauptaufgaben: als Schutz, der Verluste von Nutzern abdeckt, und als Mechanismus zur Ordnungsdurchsetzung, der gehackte Vermögenswerte zurückholt.
 
   
   
   
   
 
-## Die Versicherung {#the-insurance}
+## Der Schutz {#the-insurance}
 
-USD8 bietet DeFi-Nutzern eine [kostenlose Versicherung](./defi-insurance.md). Grundlage ist ihr Versicherungsscore, der sich aus ihrer bisherigen USD8-Nutzung ergibt. Versichert ist eine Reihe von DeFi-Token, die unser Team und externe Sicherheitspartner geprüft haben. Je mehr Sie USD8 nutzen, desto besser sind Sie abgesichert. Fällt ein versicherter DeFi-Token deutlich (derzeit um 20 %), können Nutzer bis zu 80 % des Werts zurückerhalten.
+USD8 bietet DeFi-Nutzern [kostenlosen Schutz](./defi-insurance.md). Grundlage ist ihr Schutzscore, der sich aus ihrer bisherigen USD8-Nutzung ergibt. Geschützt ist eine Reihe von DeFi-Token, die unser Team und externe Sicherheitspartner geprüft haben. Je mehr Sie USD8 nutzen, desto besser sind Sie abgesichert. Fällt ein geschützter DeFi-Token deutlich (derzeit um 20 %), können Nutzer bis zu 80 % des Werts zurückerhalten.
 
 Wie hoch die Auszahlung tatsächlich ausfällt, hängt von der USD8-Historie des Nutzers im Vergleich zu den anderen Antragstellern und von der Größe des Cover Pools ab.
 
 Die Auszahlungen stammen aus den [Cover Pools](cover-pools.md) von USD8: öffentlichen Vaults mit unterschiedlichen Asset-Typen, deren Anreize aus den Treasury-Einnahmen von USD8 finanziert werden. LPs, die in Cover Pools einzahlen, erhalten eine Stablecoin-Rendite in USD8; die Assets im Cover Pool können jedoch zur Deckung möglicher Verluste herangezogen werden.
 
-Was dieses Versicherungssystem so spannend macht:
+Was dieses Schutzsystem so spannend macht:
 
 1.  Es ist eine Absicherung, die es so in der Branche noch nicht gab – kostenlos für alle USD8-Nutzer, frühere wie heutige.
 2.  Assets, denen traditionell Renditequellen fehlen – etwa wBTC oder sogar Altcoins wie AAVE, LINK, UNI … –, erhalten eine neue Renditequelle in Stablecoins. Das erhöht die Kapitaleffizienz.

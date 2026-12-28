@@ -75,7 +75,7 @@
     "existingWithdrawalRequest": "Completa la richiesta di prelievo in corso prima di avviarne una nuova.",
     "withdrawalAmountsUnavailable": "Gli importi di prelievo non sono disponibili. Premi “Ricarica dati” per continuare.",
     "noEarnings": "Nessun guadagno da prelevare.",
-    "depositsPausedForIncident": "I depositi sono temporaneamente sospesi finché l’incidente assicurativo #{incident} è attivo. Riprova quando sarà stato finalizzato.",
+    "depositsPausedForIncident": "I depositi sono temporaneamente sospesi finché l’incidente #{incident} è attivo. Riprova quando sarà stato finalizzato.",
     "exceedsCapacity": "Questo deposito supera la capacità residua del Cover Pool. Puoi depositare fino a {amount} {symbol}.",
     "full": "Il Cover Pool è pieno e non può accettare altri depositi di {symbol}.",
     "waitingForEstimate": "In attesa di una stima valida del prelievo.",

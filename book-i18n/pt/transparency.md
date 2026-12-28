@@ -11,7 +11,7 @@ O admin pode fazer configurações do sistema como:
 
 O Timelock gerencia as configurações sensíveis do sistema:
 - Adicionar ou remover admins, ou substituir o timelock
-- Configurar pools, tokens segurados, score, oráculos, prazos de incidentes e de saída, cauções dos pedidos e signatários do TEE
+- Configurar pools, tokens protegidos, score, oráculos, prazos de incidentes e de saída, cauções dos pedidos e signatários do TEE
 - Gerenciar as estratégias da Treasury e a distribuição de receita.
 - Chamar endBetaMode, em caráter permanente, desativando os upgrades e as correções de liquidação do beta
 
@@ -26,14 +26,14 @@ O beta tem algumas "rodinhas de segurança" extras, que dão privilégios adicio
 Os dois privilégios serão removidos quando o beta terminar.
 
 
-## Seguro DeFi {#defi-insurance}
-O seguro DeFi é gratuito para todos os usuários de USD8/sUSD8, mas o valor da indenização pode variar conforme o score de seguro dos solicitantes e o limite de tamanho do pool de cobertura. 
+## Proteção DeFi {#defi-insurance}
+A proteção DeFi é gratuita para todos os usuários de USD8/sUSD8, mas o valor da indenização pode variar conforme o score de proteção dos solicitantes e o limite de tamanho do pool de cobertura. 
 
 Criamos um processo que dá ao usuário a liberdade de aceitar ou recusar a indenização caso ela fique abaixo do esperado.
 
 
 ## Pool de cobertura {#cover-pool}
-Os pools de cobertura têm mais risco porque são usados para pagar indenizações. Nossa equipe avalia com cuidado cada token que seguramos para reduzir o risco ao máximo; veja [Como vocês reduzem o risco para os LPs dos pools de cobertura?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk). 
+Os pools de cobertura têm mais risco porque são usados para pagar indenizações. Nossa equipe avalia com cuidado cada token que protegemos para reduzir o risco ao máximo; veja [Como vocês reduzem o risco para os LPs dos pools de cobertura?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk). 
 
 Os LPs dos pools de cobertura devem estar cientes desse risco.
 

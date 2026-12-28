@@ -2,7 +2,7 @@
 
 - [USD8](usd8.md)
 - [Філософське підґрунтя](philosophy.md)
-- [DeFi-страхування](defi-insurance.md)
+- [Захист у DeFi](defi-insurance.md)
 - [Пули покриття](cover-pools.md)
 - [Економіка білих хакерів](white-hat-economy.md)
 - [Поширені запитання](faqs.md)

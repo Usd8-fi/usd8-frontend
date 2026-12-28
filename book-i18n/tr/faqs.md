@@ -1,39 +1,39 @@
 <h1 id="faqs" class="faq-title">SSS</h1>
 
-## Yani USD8 ve sUSD8 ile ücretsiz sigorta mı alıyorum? {#so-i-get-free-insurance-from-usd8--susd8}
+## Yani USD8 ve sUSD8 bana ücretsiz koruma mı sağlıyor? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Evet, USD8'i diğer stablecoin'lerden ayıran avantaj tam da bu. Her blokta Sigorta Puanı kazanırsınız; ne kadar çok USD8/sUSD8'i ne kadar uzun süre tutarsanız o kadar çok puan kazanırsınız.
+Evet, USD8'i diğer stablecoin'lerden ayıran avantaj tam da bu. Her blokta Koruma Puanı kazanırsınız; ne kadar çok USD8/sUSD8'i ne kadar uzun süre tutarsanız o kadar çok puan kazanırsınız.
 
 Puan birikim hızı varlığa göre değişir: Şu anda 1 USD8 size günde 1 puan, 1 sUSD8 ise günde 0.1 puan kazandırır.
 
 
-## Sigorta ödemesi nereden geliyor? {#where-does-the-insurance-payout-come-from}
+## Ödeme nereden geliyor? {#where-does-the-insurance-payout-come-from}
 
 Ödemeler, herkesin yatırım yapabildiği açık token kasaları olan [Teminat Havuzlarından](./cover-pools.md) karşılanır. Şu anda iki havuz var: [biri wstETH, diğeri USD8 tutuyor](https://usd8.fi/#cover-pools).
 
-Yatırımcılar, USD8 hazinesinin getirisiyle finanse edilen yüksek bir yıllık getiriyle ödüllendirilir. Ancak sigortalı bir token dayanak varlığına göre %20'den fazla düşerse yatırdıkları varlıklar talepleri ödemek için kullanılabilir; her olayda her Teminat Havuzunun bakiyesinin %50'sine kadarı kullanılabilir. Yüksek risk, yüksek getiri.
+Yatırımcılar, USD8 hazinesinin getirisiyle finanse edilen yüksek bir yıllık getiriyle ödüllendirilir. Ancak korunan bir token dayanak varlığına göre %20'den fazla düşerse yatırdıkları varlıklar talepleri ödemek için kullanılabilir; her olayda her Teminat Havuzunun bakiyesinin %50'sine kadarı kullanılabilir. Yüksek risk, yüksek getiri.
 
 
-## Sigorta puanımı talep için ne zaman kullanabilirim? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Koruma puanımı talep için ne zaman kullanabilirim? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Sigorta puanı, kazanıldıktan 7 gün sonra kullanılabilir hâle gelir ve taleplerde yalnızca kullanılabilir puan harcanabilir.
+Koruma puanı, kazanıldıktan 7 gün sonra kullanılabilir hâle gelir ve taleplerde yalnızca kullanılabilir puan harcanabilir.
   
-## Eskiden USD8'im vardı ama artık yok, yine de sigortalı mıyım? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Eskiden USD8'im vardı ama artık yok, yine de korunuyor muyum? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Evet. Bir miktar sigorta puanı biriktirmiş olmalısınız ve bu puanın süresi dolmaz. Puanınız en az 7 günlük olduğu sürece talepte bulunabilirsiniz.
+Evet. Bir miktar koruma puanı biriktirmiş olmalısınız ve bu puanın süresi dolmaz. Puanınız en az 7 günlük olduğu sürece talepte bulunabilirsiniz.
 
 ## Ne kadar ödeme alırım? {#how-much-payout-do-i-get}
 
-Bu iki şeye bağlıdır: 1. Sigorta puanınızın, aynı anda talepte bulunan diğer kişilerinkine oranı, 2. teminat havuzu büyüklük limiti.
+Bu iki şeye bağlıdır: 1. Koruma puanınızın, aynı anda talepte bulunan diğer kişilerinkine oranı, 2. teminat havuzu büyüklük limiti.
 
-Sigorta Puanınız ne kadar yüksekse talebinizin ağırlığı da o kadar artar. Azami ödeme %80'dir; puanınız düşükse daha azını alabilirsiniz. Ancak nihai ödemeyi çok düşük bulursanız her zaman kabul etmemeyi seçebilir ve Sigorta Puanınızı ileride kullanmak üzere saklayabilirsiniz.
+Koruma Puanınız ne kadar yüksekse talebinizin ağırlığı da o kadar artar. Azami ödeme %80'dir; puanınız düşükse daha azını alabilirsiniz. Ancak nihai ödemeyi çok düşük bulursanız her zaman kabul etmemeyi seçebilir ve Koruma Puanınızı ileride kullanmak üzere saklayabilirsiniz.
 
 
 
 ## Talepte bulunurken neler gerekir? {#whats-needed-when-filing-a-claim}
 
-- Talepte bulunduğunuz sigortalı token
-- Sigorta puanı
+- Talepte bulunduğunuz korunan token
+- Koruma puanı
 - Talep hakkınız varsa talepten sonra iade edilen 10 USD8 depozito
 - Booster'lar (isteğe bağlı)
 
@@ -43,7 +43,7 @@ Sigorta Puanınız ne kadar yüksekse talebinizin ağırlığı da o kadar artar
 ## Teminat Havuzu LP'lerinin riskini nasıl azaltıyorsunuz? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Teminat Havuzu varlıkları talepleri karşılamak için kullanılabilir; bu da havuzları daha riskli kılar ve bu yüzden daha yüksek yıllık getiri sunarlar. Teminat Havuzu riskini azaltmak için ekibimiz:
-- sigorta sunmadan önce her protokolü bağımsız olarak inceler
+- koruma sunmadan önce her protokolü bağımsız olarak inceler
 - her protokolün üçüncü taraf denetimlerini gözden geçirir
 - sürekli izlemeye dayanarak her protokolün teminatını ayarlar veya kaldırır
 

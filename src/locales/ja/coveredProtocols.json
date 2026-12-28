@@ -1,12 +1,12 @@
 {
-  "tableLabel": "保険対象トークン",
+  "tableLabel": "保護対象トークン",
   "columns": {
-    "insuredToken": "保険対象トークン",
-    "insuredTokenHelpLabel": "保険対象トークンについて",
-    "insuredTokenHelp": "補償対象となる損失インシデントが発生した際に、請求の対象となる資産です。保険スコアと請求ルールが適用されます。",
+    "insuredToken": "保護対象トークン",
+    "insuredTokenHelpLabel": "保護対象トークンについて",
+    "insuredTokenHelp": "補償対象となる損失インシデントが発生した際に、請求の対象となる資産です。保護スコアと請求ルールが適用されます。",
     "maxCoverage": "最大補償率",
     "maxCoverageHelpLabel": "最大補償率について",
-    "maxCoverageHelp": "掲載中の各トークンについて、現在オンチェーンで設定されている補償の上限です。実際の支払額は、ユーザーの保険スコアとカバープールの上限によって決まります。",
+    "maxCoverageHelp": "掲載中の各トークンについて、現在オンチェーンで設定されている補償の上限です。実際の支払額は、ユーザーの保護スコアとカバープールの上限によって決まります。",
     "claim": "請求"
   },
   "openTokenSite": "{token}の公式サイトを開く",
@@ -15,7 +15,7 @@
   "coverageHelpUnderlyingCovered": "補償の対象は{symbol}を{underlying}に交換するレートです。{symbol}あたりで受け取れる{underlying}の量が20%を超えて減少した場合、請求できます。",
   "actions": {
     "fileClaim": "請求する",
-    "fileClaimFor": "{token}の保険金を請求",
+    "fileClaimFor": "{token}の補償を請求",
     "actionFor": "{token}：{action}",
     "claimOpen": "請求受付中",
     "settleClaims": "請求を精算",

@@ -15,10 +15,10 @@
   "requirement": "{symbol} debe perder más del 20 % de su valor frente a su activo subyacente, medido entre su precio TWAP inmediatamente antes y después de la caída. <link>Más información</link>.",
   "noClaimInIncident": "No tienes ninguna reclamación en este incidente. El plazo para presentarlas ha terminado, pero la liquidación no requiere permisos: cualquiera puede liquidarlo.",
   "validation": {
-    "noAvailableScore": "No tienes puntuación de seguro disponible para gastar.",
+    "noAvailableScore": "No tienes puntuación de protección disponible para gastar.",
     "amountExceedsBalance": "La cantidad de {symbol} supera tu saldo disponible.",
     "enterAmount": "Introduce la cantidad de {symbol} por la que quieres reclamar.",
-    "enterScore": "Introduce la puntuación de seguro que quieres gastar."
+    "enterScore": "Introduce la puntuación de protección que quieres gastar."
   },
   "holdingRequirement": {
     "blocks": "{blocks} bloques antes del incidente.",
@@ -59,11 +59,11 @@
     "fileClaim": "Presentar reclamación"
   },
   "metric": {
-    "insuredTokenEscrowed": "Token asegurado en garantía",
+    "insuredTokenEscrowed": "Token protegido en garantía",
     "claimBondEscrowed": "Fianza de reclamación en garantía",
     "bondFullyRefunded": "Se reembolsará íntegramente",
     "bondNotRefunded": "No se reembolsará: no se cumplen las condiciones",
-    "insuranceScoreToSpend": "Puntuación de seguro a gastar",
+    "insuranceScoreToSpend": "Puntuación de protección a gastar",
     "effectiveScoreAfterBoosters": "Puntuación efectiva con Boosters: {score}, ",
     "scoreCommitted": "{percent} de toda la puntuación comprometida",
     "boostersEscrowed": "Boosters en garantía",
@@ -96,20 +96,20 @@
   "submissionStatus": "Estado del envío de la reclamación",
   "form": {
     "tokenAmountLabel": "Cantidad de {symbol}",
-    "tokenAmountHelpLabel": "Acerca de la cantidad de tokens asegurados",
+    "tokenAmountHelpLabel": "Acerca de la cantidad de tokens protegidos",
     "tokenAmountHelp": "Debes tener {symbol} desde al menos {holding} Para la elegibilidad cuenta tu saldo más bajo en ese período, así que los tokens adquiridos después no cuentan. Si ese saldo es cero, no eres elegible y pierdes la fianza de reclamación.",
-    "tokenAmountInput": "Cantidad de {symbol} asegurada",
+    "tokenAmountInput": "Cantidad de {symbol} protegida",
     "availableWithPeriod": "Disponible: {amount}.",
     "available": "Disponible: {amount}",
     "claimBond": "Fianza de reclamación",
     "claimBondHelpLabel": "Acerca de la fianza de reclamación",
     "claimBondHelp": "Para presentar una reclamación se exige una fianza antispam de 10 USD8. No se devuelve si no resultas elegible.",
-    "scoreLabel": "Puntuación de seguro a gastar",
-    "scoreHelpLabel": "Acerca de la puntuación de seguro a gastar",
+    "scoreLabel": "Puntuación de protección a gastar",
+    "scoreHelpLabel": "Acerca de la puntuación de protección a gastar",
     "scoreHelp": "Puntuación que solicitas gastar. La liquidación la limita a tu puntuación disponible, y solo se gasta si aceptas una indemnización a la que tengas derecho.",
     "boostersLabel": "Boosters a depositar en garantía",
     "boostersHelpLabel": "Acerca de los Boosters a depositar en garantía",
-    "boostersHelp": "Opcional. Los Boosters deben cumplir el mismo requisito de tenencia previa al incidente que el token asegurado: tenerlos desde al menos {holding} Solo los Boosters elegibles aumentan el peso de tu indemnización, y se queman si la aceptas. Los sobrantes se devuelven. Si la rechazas, se devuelven todos."
+    "boostersHelp": "Opcional. Los Boosters deben cumplir el mismo requisito de tenencia previa al incidente que el token protegido: tenerlos desde al menos {holding} Solo los Boosters elegibles aumentan el peso de tu indemnización, y se queman si la aceptas. Los sobrantes se devuelven. Si la rechazas, se devuelven todos."
   },
   "estimate": {
     "label": "Pago estimado",

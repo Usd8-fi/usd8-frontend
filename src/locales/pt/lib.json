@@ -75,7 +75,7 @@
     "existingWithdrawalRequest": "Conclua a solicitação de saque em andamento antes de iniciar uma nova.",
     "withdrawalAmountsUnavailable": "Os valores de saque estão indisponíveis. Use \"Recarregar dados\" para continuar.",
     "noEarnings": "Não há rendimentos para sacar.",
-    "depositsPausedForIncident": "Os depósitos ficam temporariamente indisponíveis enquanto o incidente de seguro #{incident} estiver ativo. Tente novamente depois que o incidente for finalizado.",
+    "depositsPausedForIncident": "Os depósitos ficam temporariamente indisponíveis enquanto o incidente #{incident} estiver ativo. Tente novamente depois que o incidente for finalizado.",
     "exceedsCapacity": "Este depósito excede a capacidade restante do pool de cobertura. Você pode depositar até {amount} {symbol}.",
     "full": "O pool de cobertura está cheio e não aceita mais depósitos de {symbol}.",
     "waitingForEstimate": "Aguardando uma estimativa de saque válida.",

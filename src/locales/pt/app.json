@@ -14,9 +14,9 @@
     "notDeployedSelected": "O USD8 não está disponível na rede selecionada."
   },
   "score": {
-    "loadFailed": "Não foi possível carregar o score de seguro. Tente novamente para ver seu score disponível.",
-    "refreshFailed": "Não foi possível atualizar o score de seguro. Tente novamente para atualizar seu score disponível.",
-    "unavailableForClaim": "O score de seguro está indisponível. Carregue-o novamente antes de pedir indenização.",
+    "loadFailed": "Não foi possível carregar o score de proteção. Tente novamente para ver seu score disponível.",
+    "refreshFailed": "Não foi possível atualizar o score de proteção. Tente novamente para atualizar seu score disponível.",
+    "unavailableForClaim": "O score de proteção está indisponível. Carregue-o novamente antes de pedir indenização.",
     "retry": "Recarregar score"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Este token não está habilitado para pedidos de indenização na rede selecionada.",
     "tokenNoLongerEnabled": "{symbol} não está mais habilitado para novos pedidos de indenização na rede {network}.",
     "invalidBoosterAmount": "Informe uma quantidade válida de Boosters.",
-    "insuredAmountPositive": "A quantidade do token segurado deve ser maior que zero.",
-    "scorePositive": "O score de seguro a usar deve ser maior que zero.",
+    "insuredAmountPositive": "A quantidade do token protegido deve ser maior que zero.",
+    "scorePositive": "O score de proteção a usar deve ser maior que zero.",
     "incidentChanged": "O incidente ativo mudou. Atualize os detalhes antes de pedir indenização.",
-    "insufficientUsd8ForAmountAndBond": "Saldo de USD8 insuficiente para o valor segurado e a caução do pedido.",
+    "insufficientUsd8ForAmountAndBond": "Saldo de USD8 insuficiente para o valor protegido e a caução do pedido.",
     "insufficientUsd8ForBond": "Saldo de USD8 insuficiente para a caução do pedido.",
     "verifyingIncident": "Verificando o incidente no TEE. O primeiro pedido pode levar alguns minutos; aguarde.",
     "checkingPriceDrop": "Verificando se houve uma queda de preço que dá direito a indenização.",

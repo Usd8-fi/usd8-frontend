@@ -1,8 +1,8 @@
 <h1 id="faqs" class="faq-title">Preguntas frecuentes</h1>
 
-## ¿De verdad USD8 y sUSD8 me dan un seguro gratis? {#so-i-get-free-insurance-from-usd8--susd8}
+## ¿De verdad USD8 y sUSD8 me dan protección gratis? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Sí, esa es la ventaja de USD8 frente a otras stablecoins. Ganas puntuación de seguro en cada bloque: cuanto más USD8/sUSD8 tengas y durante más tiempo, más puntuación acumulas.
+Sí, esa es la ventaja de USD8 frente a otras stablecoins. Ganas puntuación de protección en cada bloque: cuanto más USD8/sUSD8 tengas y durante más tiempo, más puntuación acumulas.
 
 El ritmo varía según el token: actualmente 1 USD8 te da 1 punto al día y 1 sUSD8, 0.1 puntos al día.
 
@@ -11,29 +11,29 @@ El ritmo varía según el token: actualmente 1 USD8 te da 1 punto al día y 1 sU
 
 Las indemnizaciones se pagan con los [pools de cobertura](./cover-pools.md), vaults de tokens abiertos en los que cualquiera puede depositar. Hoy hay dos: [uno con wstETH y otro con USD8](https://usd8.fi/#cover-pools).
 
-Quienes depositan reciben un APY alto, financiado con el rendimiento de la tesorería de USD8. A cambio, sus depósitos pueden usarse para pagar reclamaciones si un token asegurado cae más de un 20 % frente a su activo subyacente, y cada incidente puede usar hasta el 50 % del saldo de cada pool de cobertura. Alto riesgo, alta rentabilidad.
+Quienes depositan reciben un APY alto, financiado con el rendimiento de la tesorería de USD8. A cambio, sus depósitos pueden usarse para pagar reclamaciones si un token protegido cae más de un 20 % frente a su activo subyacente, y cada incidente puede usar hasta el 50 % del saldo de cada pool de cobertura. Alto riesgo, alta rentabilidad.
 
 
-## ¿Cuándo puedo usar mi puntuación de seguro en una reclamación? {#when-can-i-use-my-insurance-score-for-a-claim}
+## ¿Cuándo puedo usar mi puntuación de protección en una reclamación? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-La puntuación de seguro pasa a estar disponible 7 días después de ganarla, y en una reclamación solo puedes usar puntuación disponible.
+La puntuación de protección pasa a estar disponible 7 días después de ganarla, y en una reclamación solo puedes usar puntuación disponible.
   
-## Antes tenía USD8 pero ahora no, ¿sigo asegurado? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Antes tenía USD8 pero ahora no, ¿sigo protegido? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Sí. Tendrás puntuación de seguro acumulada, y no caduca. Puedes presentar reclamaciones siempre que tu puntuación tenga al menos 7 días.
+Sí. Tendrás puntuación de protección acumulada, y no caduca. Puedes presentar reclamaciones siempre que tu puntuación tenga al menos 7 días.
 
 ## ¿Cuánto me pagarán? {#how-much-payout-do-i-get}
 
-Depende de 1. tu puntuación de seguro frente a la de los demás que reclaman a la vez y 2. el límite de tamaño del pool de cobertura.
+Depende de 1. tu puntuación de protección frente a la de los demás que reclaman a la vez y 2. el límite de tamaño del pool de cobertura.
 
-Cuanta más puntuación de seguro tengas, más peso tendrá tu reclamación. La indemnización máxima es del 80 % y, si tu puntuación es baja, podrías recibir menos. Aun así, si la indemnización final te parece demasiado baja, siempre puedes rechazarla y conservar tu puntuación de seguro para más adelante.
+Cuanta más puntuación de protección tengas, más peso tendrá tu reclamación. La indemnización máxima es del 80 % y, si tu puntuación es baja, podrías recibir menos. Aun así, si la indemnización final te parece demasiado baja, siempre puedes rechazarla y conservar tu puntuación de protección para más adelante.
 
 
 
 ## ¿Qué necesito para presentar una reclamación? {#whats-needed-when-filing-a-claim}
 
-- el token asegurado por el que reclamas
-- puntuación de seguro
+- el token protegido por el que reclamas
+- puntuación de protección
 - una fianza de 10 USD8, que se reembolsa tras la reclamación si cumplías los requisitos
 - Boosters (opcional)
 
@@ -43,7 +43,7 @@ Cuanta más puntuación de seguro tengas, más peso tendrá tu reclamación. La 
 ## ¿Cómo reducen el riesgo para los LP de los pools de cobertura? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Los activos de un pool de cobertura pueden destinarse a cubrir reclamaciones, lo que los hace más arriesgados; por eso ofrecen un APY más alto. Para reducir el riesgo de los pools de cobertura, nuestro equipo 
-- evalúa por su cuenta cada protocolo antes de asegurarlo
+- evalúa por su cuenta cada protocolo antes de ofrecer protección
 - revisa las auditorías externas de cada protocolo
 - ajusta o retira la cobertura de cada protocolo según la supervisión continua
 

@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 is not deployed on the selected network."
   },
   "score": {
-    "loadFailed": "Insurance Score could not be loaded. Retry to get your available score.",
-    "refreshFailed": "Insurance Score could not be refreshed. Retry to update your available score.",
-    "unavailableForClaim": "Insurance Score is unavailable. Retry to load it before filing a claim.",
+    "loadFailed": "Protection Score could not be loaded. Retry to get your available score.",
+    "refreshFailed": "Protection Score could not be refreshed. Retry to update your available score.",
+    "unavailableForClaim": "Protection Score is unavailable. Retry to load it before filing a claim.",
     "retry": "Retry Score"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "This token is not enabled for claims on the selected network.",
     "tokenNoLongerEnabled": "{symbol} is no longer enabled for new claims on {network}.",
     "invalidBoosterAmount": "Please enter a valid Booster amount.",
-    "insuredAmountPositive": "Insured token amount must be positive.",
-    "scorePositive": "Insurance score to spend must be positive.",
+    "insuredAmountPositive": "Protected token amount must be positive.",
+    "scorePositive": "Protection score to spend must be positive.",
     "incidentChanged": "The active incident changed. Refresh its details before filing a claim.",
-    "insufficientUsd8ForAmountAndBond": "Insufficient USD8 balance for the insured amount and claim bond.",
+    "insufficientUsd8ForAmountAndBond": "Insufficient USD8 balance for the protected amount and claim bond.",
     "insufficientUsd8ForBond": "Insufficient USD8 balance for the claim bond.",
     "verifyingIncident": "Verifying incident in the TEE. The first claim may take several minutes. Please wait.",
     "checkingPriceDrop": "Checking for a qualifying price drop.",

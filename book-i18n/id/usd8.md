@@ -4,7 +4,7 @@
 
 USD8 adalah stablecoin yang dijamin 1:1 oleh USDC.
 
-USD8 dirancang untuk memperbaiki insentif yang tidak selaras di lanskap DeFi saat ini lewat 2 fungsi utama: [Asuransi DeFi Gratis](./defi-insurance.md) dan [Ekonomi White Hat](./white-hat-economy.md). Baca juga [akar filosofis](./philosophy.md) kami.
+USD8 dirancang untuk memperbaiki insentif yang tidak selaras di lanskap DeFi saat ini lewat 2 fungsi utama: [Perlindungan DeFi Gratis](./defi-insurance.md) dan [Ekonomi White Hat](./white-hat-economy.md). Baca juga [akar filosofis](./philosophy.md) kami.
 
 
 ## Mengapa USD8 {#why-usd8}
@@ -13,15 +13,15 @@ USD8 dirancang untuk memperbaiki insentif yang tidak selaras di lanskap DeFi saa
 | --- | --- | --- |
 | Nilai stabil | <span class="comparison-yes" aria-label="Ya">✓</span><br><small>Dijamin 1:1 oleh USDC</small> | <span class="comparison-yes" aria-label="Ya">✓</span> |
 | Peluang imbal hasil | <span class="comparison-yes" aria-label="Ya">✓</span> | <span class="comparison-yes" aria-label="Ya">✓</span> |
-| Stablecoin-nya sendiri diasuransikan | <span class="comparison-yes" aria-label="Ya">✓</span><br><small>Dibatasi oleh Pool Proteksi</small> | <span class="comparison-no" aria-label="Tidak">✕</span> |
-| Mengasuransikan token DeFi pilihan lainnya | <span class="comparison-yes" aria-label="Ya">✓</span> | <span class="comparison-no" aria-label="Tidak">✕</span> |
+| Stablecoin-nya sendiri dilindungi | <span class="comparison-yes" aria-label="Ya">✓</span><br><small>Dibatasi oleh Pool Proteksi</small> | <span class="comparison-no" aria-label="Tidak">✕</span> |
+| Melindungi token DeFi pilihan lainnya | <span class="comparison-yes" aria-label="Ya">✓</span> | <span class="comparison-no" aria-label="Tidak">✕</span> |
 | Membantu mencegah peretasan DeFi di masa depan | <span class="comparison-yes" aria-label="Ya">✓</span><br><small>Melalui Ekonomi White Hat</small> | <span class="comparison-no" aria-label="Tidak">✕</span> |
 
 ## Cara Menggunakan USD8 {#how-to-use-usd8}
 
-Pengguna DeFi dengan profil risiko rendah: cukup pegang USD8 atau kembangkan imbal hasil dengan USD8, dan Anda mendapat asuransi DeFi gratis untuk berbagai token dan posisi DeFi, termasuk USD8 itu sendiri.
+Pengguna DeFi dengan profil risiko rendah: cukup pegang USD8 atau kembangkan imbal hasil dengan USD8, dan Anda mendapat perlindungan DeFi gratis untuk berbagai token dan posisi DeFi, termasuk USD8 itu sendiri.
 
-Pemburu APY tinggi dengan selera risiko besar: setor ke Pool Proteksi milik USD8 untuk APY tinggi, sekaligus ikut menopang asuransi DeFi.
+Pemburu APY tinggi dengan selera risiko besar: setor ke Pool Proteksi milik USD8 untuk APY tinggi, sekaligus ikut menopang perlindungan DeFi.
 
 ## On-chain + Open Source {#onchain--open-sourced}
 Sistem USD8 terdiri dari dua bagian, on-chain dan off-chain, dan seluruh kodenya open source. Bagian on-chain mengikuti praktik umum DeFi: pengaturan yang sensitif harus melewati timelock. Bagian off-chain memakai TEE dengan algoritma open source untuk komputasi, dan hasilnya dapat diverifikasi oleh siapa pun.

@@ -5,6 +5,11 @@
     "switchNetwork": "Passa a {network}",
     "retryData": "Ricarica dati"
   },
+  "hero": {
+    "title": "La stablecoin che protegge la DeFi.",
+    "tokens": "{count} token protetti, altri in arrivo",
+    "tokensLoading": "Caricamento dei token protetti"
+  },
   "wallet": {
     "connect": "Connetti wallet",
     "connecting": "Connessione...",
@@ -14,7 +19,6 @@
     "homeLabel": "Home di USD8 (piè di pagina)",
     "navLabel": "Piè di pagina",
     "videoExplainer": "Video esplicativo di 1 minuto",
-    "closeVideo": "Chiudi video",
     "docs": "Documentazione",
     "auditReport": "Report di audit",
     "addresses": "Indirizzi",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "Tutto il codice è open source. Dati aggiornati alle {time}"
   },
   "score": {
-    "title": "Punteggio assicurativo gratuito",
-    "intro": "Detieni USD8 o sUSD8 e accumuli punteggio assicurativo gratuito a ogni blocco.",
-    "total": "Il tuo punteggio assicurativo",
-    "totalHelpLabel": "Informazioni sul punteggio assicurativo totale",
-    "totalHelp": "Il punteggio assicurativo totale maturato con tutte le tue posizioni. Gli aggiornamenti possono arrivare con circa 13–19 minuti di ritardo, il tempo necessario alla finalizzazione dei blocchi di Ethereum.",
-    "loading": "Caricamento del punteggio assicurativo",
+    "title": "Punteggio di protezione gratuito",
+    "intro": "Detieni USD8 o sUSD8 e accumuli punteggio di protezione gratuito a ogni blocco.",
+    "total": "Il tuo punteggio di protezione",
+    "totalHelpLabel": "Informazioni sul punteggio di protezione totale",
+    "totalHelp": "Il punteggio di protezione totale maturato con tutte le tue posizioni. Gli aggiornamenti possono arrivare con circa 13–19 minuti di ritardo, il tempo necessario alla finalizzazione dei blocchi di Ethereum.",
+    "loading": "Caricamento del punteggio di protezione",
     "loadingNote": "Potrebbe volerci un po'…",
     "cooldownIn": "+{amount} disponibili tra {duration}",
     "cooldownAfterHolding": "+{amount} disponibili dopo il periodo di detenzione",
     "holdingPeriod": "il periodo di detenzione"
   },
   "asset": {
-    "scoreEarningRate": "Tasso di punteggio assicurativo",
+    "scoreEarningRate": "Tasso di punteggio di protezione",
     "scoreRateValue": "{rate} per {unit} al giorno",
     "scoreRateLoading": "Caricamento del tasso di punteggio",
     "scoreRateHelpLabel": "Informazioni sul tasso di punteggio",
@@ -70,7 +74,7 @@
   },
   "claims": {
     "title": "Richieste di risarcimento",
-    "intro": "Se un token assicurato perde più del 20% rispetto al suo asset sottostante, usa il tuo punteggio assicurativo per chiedere un risarcimento.",
+    "intro": "Se un token protetto perde più del 20% rispetto al suo asset sottostante, usa il tuo punteggio di protezione per chiedere un risarcimento.",
     "available": "Il tuo punteggio disponibile",
     "availableHelpLabel": "Informazioni sul punteggio disponibile",
     "availableHelp": "Il punteggio diventa utilizzabile dopo {duration}, al netto di quello già speso in richieste di risarcimento."
@@ -78,12 +82,12 @@
   "coverPools": {
     "title": "Cover Pool",
     "helpLabel": "Informazioni sui Cover Pool",
-    "help": "Deposita il token di un pool (ad es. wstETH) per ottenere un rendimento in USD8, pagato con il rendimento della tesoreria di USD8. In cambio il pool garantisce i token assicurati: se uno perde più del 20% e si apre un incidente, gli asset del pool pagano le richieste di risarcimento valide, fino a una quota massima del pool per incidente. Per prelevare c’è un periodo di attesa di 7 giorni, e gli asset in attesa di prelievo continuano a coprire le richieste.",
-    "warning": "Deposita in un Cover Pool per garantire i token assicurati e ottenere un rendimento. I rendimenti possono essere elevati, ma attenzione: se un token assicurato subisce una perdita, i depositi del pool possono servire a pagare le richieste di risarcimento. Assicurati di aver compreso i <link>rischi connessi</link>."
+    "help": "Deposita il token di un pool (ad es. wstETH) per ottenere un rendimento in USD8, pagato con il rendimento della tesoreria di USD8. In cambio il pool garantisce i token protetti: se uno perde più del 20% e si apre un incidente, gli asset del pool pagano le richieste di risarcimento valide, fino a una quota massima del pool per incidente. Per prelevare c’è un periodo di attesa di 7 giorni, e gli asset in attesa di prelievo continuano a coprire le richieste.",
+    "warning": "Deposita in un Cover Pool per garantire i token protetti e ottenere un rendimento. I rendimenti possono essere elevati, ma attenzione: se un token protetto subisce una perdita, i depositi del pool possono servire a pagare le richieste di risarcimento. Assicurati di aver compreso i <link>rischi connessi</link>."
   },
   "whiteHat": {
     "title": "White Hat Economy",
-    "message": "La White Hat Economy partirà quando USD8 avrà accumulato una quantità significativa di token assicurati ottenuti tramite le richieste di risarcimento. <link>Scopri di più</link>."
+    "message": "La White Hat Economy partirà quando USD8 avrà accumulato una quantità significativa di token protetti ottenuti tramite le richieste di risarcimento. <link>Scopri di più</link>."
   },
   "pool": {
     "apyWindowLabel": "Periodo dell’APY per {pool}",

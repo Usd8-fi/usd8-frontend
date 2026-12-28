@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": "Private beta notice",
-    "message": "<strong>Welcome to the USD8 Private Beta.</strong> Private beta users earn insurance score on USD8 holdings at 3x the normal rate and will receive 3 boosters at the end of the beta. Feedback or problems? Please post in our <link>Telegram group</link>."
+    "message": "<strong>Welcome to the USD8 Private Beta.</strong> Private beta users earn protection score on USD8 holdings at 3x the normal rate and will receive 3 boosters at the end of the beta. Feedback or problems? Please post in our <link>Telegram group</link>."
   },
   "wallet": {
     "defaultLabel": "Notification",

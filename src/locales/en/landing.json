@@ -5,6 +5,11 @@
     "switchNetwork": "Switch to {network}",
     "retryData": "Retry Data"
   },
+  "hero": {
+    "title": "The stablecoin that protects DeFi.",
+    "tokens": "{count} tokens in protection with more to come",
+    "tokensLoading": "Loading protected tokens"
+  },
   "wallet": {
     "connect": "Connect Wallet",
     "connecting": "Connecting...",
@@ -14,7 +19,6 @@
     "homeLabel": "USD8 footer home",
     "navLabel": "Footer",
     "videoExplainer": "1-Min Video Explainer",
-    "closeVideo": "Close video",
     "docs": "Docs",
     "auditReport": "Audit Report",
     "addresses": "Addresses",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "All code open sourced. Data as of {time}"
   },
   "score": {
-    "title": "Free Insurance Score",
-    "intro": "Earn free insurance score every block by holding USD8 or sUSD8.",
-    "total": "Your Insurance Score",
-    "totalHelpLabel": "About total insurance score",
-    "totalHelp": "Your total insurance score earned across all holdings. Score updates may be delayed by around 13–19 minutes while Ethereum blocks finalize.",
-    "loading": "Loading insurance score",
+    "title": "Free Protection Score",
+    "intro": "Earn free protection score every block by holding USD8 or sUSD8.",
+    "total": "Your Protection Score",
+    "totalHelpLabel": "About total protection score",
+    "totalHelp": "Your total protection score earned across all holdings. Score updates may be delayed by around 13–19 minutes while Ethereum blocks finalize.",
+    "loading": "Loading protection score",
     "loadingNote": "May take a while…",
     "cooldownIn": "+{amount} available in {duration}",
     "cooldownAfterHolding": "+{amount} available after the holding period",
     "holdingPeriod": "the holding period"
   },
   "asset": {
-    "scoreEarningRate": "Insurance Score Rate",
+    "scoreEarningRate": "Protection Score Rate",
     "scoreRateValue": "{rate} per {unit} per day",
     "scoreRateLoading": "Loading score rate",
     "scoreRateHelpLabel": "About score rate",
@@ -69,8 +73,8 @@
     "withdraw": "Withdraw"
   },
   "claims": {
-    "title": "File Insurance Claims",
-    "intro": "Use your insurance score to file a claim if an insured token drops more than 20% against its underlying asset.",
+    "title": "File Claims",
+    "intro": "Use your protection score to file a claim if a protected token drops more than 20% against its underlying asset.",
     "available": "Your Available Score",
     "availableHelpLabel": "About available score",
     "availableHelp": "Score becomes available to use after {duration}, minus any score already spent on claims."
@@ -78,12 +82,12 @@
   "coverPools": {
     "title": "Cover Pools",
     "helpLabel": "About Cover Pools",
-    "help": "Deposit a pool's token (e.g. wstETH) to earn yield in USD8, paid from USD8's treasury yield. In return, the pool backs insured tokens: if one drops more than 20% and an incident opens, pool assets pay valid claims, up to a capped share of the pool per incident. Withdrawals have a 7-day cooldown, and assets waiting to withdraw still cover claims.",
-    "warning": "Deposit into a Cover Pool to back insured tokens and earn yield. APYs can be high, but be aware: if an insured token suffers a loss, pool deposits may be used to pay claims. Make sure you understand the <link>risks involved</link>."
+    "help": "Deposit a pool's token (e.g. wstETH) to earn yield in USD8, paid from USD8's treasury yield. In return, the pool backs protected tokens: if one drops more than 20% and an incident opens, pool assets pay valid claims, up to a capped share of the pool per incident. Withdrawals have a 7-day cooldown, and assets waiting to withdraw still cover claims.",
+    "warning": "Deposit into a Cover Pool to back protected tokens and earn yield. APYs can be high, but be aware: if a protected token suffers a loss, pool deposits may be used to pay claims. Make sure you understand the <link>risks involved</link>."
   },
   "whiteHat": {
     "title": "White Hat Economy",
-    "message": "The White Hat Economy will launch once USD8 holds a meaningful amount of insured tokens acquired through the claim process. <link>Learn More</link>."
+    "message": "The White Hat Economy will launch once USD8 holds a meaningful amount of protected tokens acquired through the claim process. <link>Learn More</link>."
   },
   "pool": {
     "apyWindowLabel": "APY window for {pool}",
@@ -104,8 +108,8 @@
     "depositLoading": "Loading your deposit",
     "earnings": "Your Earnings",
     "earningsHelpLabel": "About your earnings in {pool}",
-    "earningsHelp": "Earnings are paid in USD8, not {asset}. Earnings are not exposed to insurance claims and can be withdrawn at any time.",
-    "earningsHelpUsd8": "Earnings are paid in USD8. Earnings are not exposed to insurance claims and can be withdrawn at any time.",
+    "earningsHelp": "Earnings are paid in USD8, not {asset}. Earnings are not exposed to claims and can be withdrawn at any time.",
+    "earningsHelpUsd8": "Earnings are paid in USD8. Earnings are not exposed to claims and can be withdrawn at any time.",
     "actions": {
       "deposit": "Deposit",
       "withdraw": "Withdraw",

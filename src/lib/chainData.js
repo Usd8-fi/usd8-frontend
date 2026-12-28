@@ -221,10 +221,10 @@ function formatted(value, decimals = 18, maximumFractionDigits = decimals) {
 function insuranceCoverageCap(value) {
   if ((typeof value !== 'bigint' && typeof value !== 'number')
     || (typeof value === 'number' && (!Number.isSafeInteger(value) || value < 0))) {
-    throw new Error('Invalid insurance coverage cap.');
+    throw new Error('Invalid protection coverage cap.');
   }
   const cap = BigInt(value);
-  if (cap <= 0n || cap > 10_000n) throw new Error('Invalid insurance coverage cap.');
+  if (cap <= 0n || cap > 10_000n) throw new Error('Invalid protection coverage cap.');
   return cap;
 }
 
@@ -233,11 +233,11 @@ function insuranceTokenState(tokenId, address, config, claimantCoverageCapBps) {
   if ((typeof rawCoverageBps !== 'bigint' && typeof rawCoverageBps !== 'number')
     || (typeof rawCoverageBps === 'number'
       && (!Number.isSafeInteger(rawCoverageBps) || rawCoverageBps < 0))) {
-    throw new Error(`Invalid insurance configuration for ${tokenId}.`);
+    throw new Error(`Invalid protection configuration for ${tokenId}.`);
   }
   const maxCoverageBps = BigInt(rawCoverageBps);
   if (maxCoverageBps < 0n || maxCoverageBps > claimantCoverageCapBps) {
-    throw new Error(`Invalid insurance configuration for ${tokenId}.`);
+    throw new Error(`Invalid protection configuration for ${tokenId}.`);
   }
   return {
     address: address.toLowerCase(),

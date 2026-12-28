@@ -11,7 +11,7 @@ L'admin può gestire impostazioni di sistema come:
 
 Il Timelock gestisce le impostazioni di sistema sensibili:
 - aggiungere/rimuovere admin o sostituire il Timelock
-- configurare pool, token assicurati, punteggio, oracoli, tempistiche di incidenti e uscite, cauzioni delle richieste di risarcimento e firmatari TEE
+- configurare pool, token protetti, punteggio, oracoli, tempistiche di incidenti e uscite, cauzioni delle richieste di risarcimento e firmatari TEE
 - gestire le strategie della tesoreria (Treasury) e la distribuzione dei ricavi
 - chiamare endBetaMode, che disattiva in modo permanente gli upgrade e le correzioni delle liquidazioni previste in beta
 
@@ -26,14 +26,14 @@ La beta prevede alcune misure di sicurezza temporanee in più, che danno all'adm
 Entrambe le misure verranno eliminate al termine della beta.
 
 
-## Assicurazione DeFi {#defi-insurance}
-L'assicurazione DeFi è gratuita per tutti gli utenti di USD8/sUSD8, ma l'importo dell'indennizzo può variare in base al punteggio assicurativo dei richiedenti e al limite di dimensione del Cover Pool.
+## Protezione DeFi {#defi-insurance}
+La protezione DeFi è gratuita per tutti gli utenti di USD8/sUSD8, ma l'importo dell'indennizzo può variare in base al punteggio di protezione dei richiedenti e al limite di dimensione del Cover Pool.
 
 Per questo abbiamo previsto una procedura che lascia agli utenti la libertà di accettare o rifiutare l'indennizzo, se non è all'altezza delle aspettative.
 
 
 ## Cover Pool {#cover-pool}
-I Cover Pool sono più rischiosi perché servono a coprire le richieste di risarcimento. Per ridurre il più possibile il rischio, il nostro team valuta con cura ogni singolo token che assicuriamo; vedi [Come riducete il rischio per chi fornisce liquidità ai Cover Pool?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
+I Cover Pool sono più rischiosi perché servono a coprire le richieste di risarcimento. Per ridurre il più possibile il rischio, il nostro team valuta con cura ogni singolo token che proteggiamo; vedi [Come riducete il rischio per chi fornisce liquidità ai Cover Pool?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
 
 Chi fornisce liquidità ai Cover Pool deve essere consapevole del rischio.
 

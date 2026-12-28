@@ -4,7 +4,7 @@
 
 USD8 is a stablecoin backed 1:1 by USDC. 
 
-It is designed to correct the misaligned incentive design in the current DeFi landscape with 2 major functions - [Free DeFi Insurance](./defi-insurance.md) and [White Hat Economy](./white-hat-economy.md). You can read more about our [philosophical roots](./philosophy.md)
+It is designed to correct the misaligned incentive design in the current DeFi landscape with 2 major functions - [Free DeFi Protection](./defi-insurance.md) and [White Hat Economy](./white-hat-economy.md). You can read more about our [philosophical roots](./philosophy.md)
 
 
 ## Why USD8
@@ -13,15 +13,15 @@ It is designed to correct the misaligned incentive design in the current DeFi la
 | --- | --- | --- |
 | Stable property | <span class="comparison-yes" aria-label="Yes">✓</span><br><small>Backed 1:1 by USDC</small> | <span class="comparison-yes" aria-label="Yes">✓</span> |
 | Yield opportunities | <span class="comparison-yes" aria-label="Yes">✓</span> | <span class="comparison-yes" aria-label="Yes">✓</span> |
-| Stablecoin itself is insured | <span class="comparison-yes" aria-label="Yes">✓</span><br><small>Limited by Cover Pool</small> | <span class="comparison-no" aria-label="No">✕</span> |
-| Insures other selected DeFi tokens | <span class="comparison-yes" aria-label="Yes">✓</span> | <span class="comparison-no" aria-label="No">✕</span> |
+| Stablecoin itself is protected | <span class="comparison-yes" aria-label="Yes">✓</span><br><small>Limited by Cover Pool</small> | <span class="comparison-no" aria-label="No">✕</span> |
+| Protects other selected DeFi tokens | <span class="comparison-yes" aria-label="Yes">✓</span> | <span class="comparison-no" aria-label="No">✕</span> |
 | Helps deter future DeFi hacks | <span class="comparison-yes" aria-label="Yes">✓</span><br><small>Through White Hat Economy</small> | <span class="comparison-no" aria-label="No">✕</span> |
 
 ## How to use USD8
 
-Low risk DeFi users - hold or yield with USD8 to get free DeFi insurance for a range of DeFi tokens and positions, including USD8 itself.   
+Low risk DeFi users - hold or yield with USD8 to get free DeFi protection for a range of DeFi tokens and positions, including USD8 itself.   
 
-High APY seekers with high risk appetite - deposit into USD8's Cover Pools for high APY while backing the DeFi insurance.
+High APY seekers with high risk appetite - deposit into USD8's Cover Pools for high APY while backing the DeFi protection.
 
 ## Onchain + Open-sourced
 The USD8 system has two parts, onchain and offchain, with all code open-sourced. Onchain part follows general DeFi practice with sensitive settings through a time lock. Offchain part uses a TEE with open-sourced algorithms for computation and results are verifiable by anyone. 

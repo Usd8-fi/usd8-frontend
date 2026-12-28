@@ -1,12 +1,12 @@
 {
-  "tableLabel": "Insured tokens",
+  "tableLabel": "Protected tokens",
   "columns": {
-    "insuredToken": "Insured Token",
-    "insuredTokenHelpLabel": "About insured token",
-    "insuredTokenHelp": "An asset eligible for a claim after a covered loss incident, subject to insurance score and claim rules.",
+    "insuredToken": "Protected Token",
+    "insuredTokenHelpLabel": "About protected token",
+    "insuredTokenHelp": "An asset eligible for a claim after a covered loss incident, subject to protection score and claim rules.",
     "maxCoverage": "Max Coverage",
     "maxCoverageHelpLabel": "About max coverage",
-    "maxCoverageHelp": "Current onchain maximum reimbursement for each listed token. Actual payout depends on the user's insurance score and cover pool limits.",
+    "maxCoverageHelp": "Current onchain maximum reimbursement for each listed token. Actual payout depends on the user's protection score and cover pool limits.",
     "claim": "Claim"
   },
   "openTokenSite": "Open {token} on its own site",

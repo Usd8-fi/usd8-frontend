@@ -64,7 +64,7 @@
     "existingWithdrawalRequest": "Yeni bir çekim başlatmadan önce lütfen devam eden çekim işleminizi tamamlayın.",
     "withdrawalAmountsUnavailable": "Çekim tutarları alınamadı. Devam etmek için Verileri Yenile'ye tıklayın.",
     "noEarnings": "Çekilecek kazanç yok.",
-    "depositsPausedForIncident": "#{incident} numaralı sigorta olayı aktif olduğu için yatırma işlemleri geçici olarak durduruldu. Olay sonuçlandıktan sonra tekrar deneyin.",
+    "depositsPausedForIncident": "#{incident} numaralı olay aktif olduğu için yatırma işlemleri geçici olarak durduruldu. Olay sonuçlandıktan sonra tekrar deneyin.",
     "exceedsCapacity": "Bu tutar teminat havuzunun kalan kapasitesini aşıyor. En fazla {amount} {symbol} yatırabilirsiniz.",
     "full": "Teminat havuzu dolu; daha fazla {symbol} yatırımı kabul edemiyor.",
     "waitingForEstimate": "Geçerli bir çekim tahmini bekleniyor.",

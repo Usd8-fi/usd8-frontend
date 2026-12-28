@@ -11,7 +11,7 @@ Der Admin darf Systemeinstellungen vornehmen, etwa
 
 Der Timelock verwaltet sensible Systemeinstellungen:
 - Admins hinzufügen/entfernen oder den Timelock ersetzen
-- Pools, versicherte Token, Scoring, Oracles, Fristen für Vorfälle und Abhebungen, Antragskautionen und TEE-Signer konfigurieren
+- Pools, geschützte Token, Scoring, Oracles, Fristen für Vorfälle und Abhebungen, Antragskautionen und TEE-Signer konfigurieren
 - Treasury-Strategien und die Verteilung der Einnahmen verwalten
 - endBetaMode aufrufen und damit Upgrades und Abrechnungskorrekturen aus der Beta dauerhaft abschalten
 
@@ -26,14 +26,14 @@ In der Beta gibt es einige zusätzliche Sicherheitsvorkehrungen – sozusagen St
 Beides entfällt, sobald die Beta endet.
 
 
-## DeFi-Versicherung {#defi-insurance}
-Die DeFi-Versicherung ist für alle USD8/sUSD8-Nutzer kostenlos. Die Höhe der Auszahlung kann jedoch je nach Versicherungsscore der Antragsteller und Größenlimit des Cover Pools variieren.
+## DeFi-Schutz {#defi-insurance}
+Der DeFi-Schutz ist für alle USD8/sUSD8-Nutzer kostenlos. Die Höhe der Auszahlung kann jedoch je nach Schutzscore der Antragsteller und Größenlimit des Cover Pools variieren.
 
 Deshalb haben wir den Prozess so gestaltet, dass Nutzer die Auszahlung frei annehmen oder ablehnen können, falls sie nicht ihren Erwartungen entspricht.
 
 
 ## Cover Pool {#cover-pool}
-Cover Pools sind riskanter, weil aus ihnen die Erstattungen gezahlt werden. Unser Team prüft jeden einzelnen versicherten Token sorgfältig, um das Risiko so weit wie möglich zu senken – siehe [Wie senken Sie das Risiko für Cover-Pool-LPs?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
+Cover Pools sind riskanter, weil aus ihnen die Erstattungen gezahlt werden. Unser Team prüft jeden einzelnen geschützten Token sorgfältig, um das Risiko so weit wie möglich zu senken – siehe [Wie senken Sie das Risiko für Cover-Pool-LPs?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
 
 Cover-Pool-LPs sollten sich dieses Risikos bewusst sein.
 

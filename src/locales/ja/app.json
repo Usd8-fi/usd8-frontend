@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8は選択したネットワークにデプロイされていません。"
   },
   "score": {
-    "loadFailed": "保険スコアを読み込めませんでした。再試行すると、利用可能なスコアを取得できます。",
-    "refreshFailed": "保険スコアを更新できませんでした。再試行して、利用可能なスコアを最新の状態にしてください。",
-    "unavailableForClaim": "保険スコアを取得できません。請求の前に再試行して読み込んでください。",
+    "loadFailed": "保護スコアを読み込めませんでした。再試行すると、利用可能なスコアを取得できます。",
+    "refreshFailed": "保護スコアを更新できませんでした。再試行して、利用可能なスコアを最新の状態にしてください。",
+    "unavailableForClaim": "保護スコアを取得できません。請求の前に再試行して読み込んでください。",
     "retry": "スコアを再取得"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "選択中のネットワークでは、このトークンは請求の対象になっていません。",
     "tokenNoLongerEnabled": "{network}では、{symbol}は新規の請求の対象外になりました。",
     "invalidBoosterAmount": "有効なブースター数を入力してください。",
-    "insuredAmountPositive": "保険対象トークンの数量は0より大きくしてください。",
-    "scorePositive": "使用する保険スコアは0より大きくしてください。",
+    "insuredAmountPositive": "保護対象トークンの数量は0より大きくしてください。",
+    "scorePositive": "使用する保護スコアは0より大きくしてください。",
     "incidentChanged": "進行中のインシデントが変わりました。請求の前に詳細を更新してください。",
-    "insufficientUsd8ForAmountAndBond": "保険対象の数量と請求保証金を合わせた額に対して、USD8の残高が不足しています。",
+    "insufficientUsd8ForAmountAndBond": "保護対象の数量と請求保証金を合わせた額に対して、USD8の残高が不足しています。",
     "insufficientUsd8ForBond": "請求保証金に必要なUSD8の残高が不足しています。",
     "verifyingIncident": "TEEでインシデントを検証しています。最初の請求では数分かかる場合があります。しばらくお待ちください。",
     "checkingPriceDrop": "条件を満たす価格下落があるか確認しています。",

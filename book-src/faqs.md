@@ -1,39 +1,39 @@
 <h1 id="faqs" class="faq-title">FAQs</h1>
 
-## So I get free insurance from USD8 & sUSD8?
+## So I get free protection from USD8 & sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Yes, that's the benefit of USD8 compared to other stablecoins. You get Insurance Score every block; the more and longer you hold USD8/sUSD8, the more score you get.
+Yes, that's the benefit of USD8 compared to other stablecoins. You get Protection Score every block; the more and longer you hold USD8/sUSD8, the more score you get.
 
 The rate of accumulating score differs, currently 1 USD8 gets you 1 score per day, while 1 sUSD8 gets you 0.1 score per day.
 
 
-## Where does the insurance payout come from?
+## Where does the payout come from? {#where-does-the-insurance-payout-come-from}
 
 Payouts come from the [Cover Pools](./cover-pools.md), open token vaults that anyone can deposit into. Today there are two: [one holding wstETH and one holding USD8](https://usd8.fi/#cover-pools).
 
-Depositors are rewarded with a high APY, funded by USD8's treasury yield. However, their deposits may be used to pay claims if an insured token drops more than 20% against its underlying, and each incident can use up to 50% of each Cover Pool's balance. High risk, high return.
+Depositors are rewarded with a high APY, funded by USD8's treasury yield. However, their deposits may be used to pay claims if a protected token drops more than 20% against its underlying, and each incident can use up to 50% of each Cover Pool's balance. High risk, high return.
 
 
-## When can I use my insurance score for a claim?
+## When can I use my protection score for a claim? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Insurance score becomes available 7 days after you earn it, and only available score can be used for a claim.
+Protection score becomes available 7 days after you earn it, and only available score can be used for a claim.
   
-## I had USD8 before but not now, am I still insured?
+## I had USD8 before but not now, am I still protected? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Yes. You should have some insurance score accumulated; it does not expire. You can file claims as long as your score is 7 days old.
+Yes. You should have some protection score accumulated; it does not expire. You can file claims as long as your score is 7 days old.
 
 ## How much payout do I get?
 
-Depends on 1. your insurance score vs others claiming at the same time 2. Cover Pool size limit.
+Depends on 1. your protection score vs others claiming at the same time 2. Cover Pool size limit.
 
-The more Insurance Score, the higher your claim weight. The max payout amount is 80%; you might get less than that if you have a low score - however you can always choose to not accept the final payout if it is too low and keep your Insurance Score for future use.
+The more Protection Score, the higher your claim weight. The max payout amount is 80%; you might get less than that if you have a low score - however you can always choose to not accept the final payout if it is too low and keep your Protection Score for future use.
 
 
 
 ## What's needed when filing a claim?
 
-- the insured token you are claiming against
-- insurance score
+- the protected token you are claiming against
+- protection score
 - 10 USD8 bond, refunded after the claim if you were eligible
 - boosters (optional)
 
@@ -43,7 +43,7 @@ The more Insurance Score, the higher your claim weight. The max payout amount is
 ## How do you reduce the Cover Pool LP risk?
 
 Cover Pool assets might be deployed to cover claims, which makes it riskier; that's why it comes with a higher APY. To reduce Cover Pool risk, our team 
-- independently vets every protocol before offering insurance
+- independently vets every protocol before offering protection
 - reviews third-party audits for each protocol
 - adjusts/revokes coverage for each protocol based on ongoing monitoring
 

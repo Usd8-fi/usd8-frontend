@@ -75,7 +75,7 @@
     "existingWithdrawalRequest": "Veuillez finaliser votre demande de retrait en cours avant d’en lancer une nouvelle.",
     "withdrawalAmountsUnavailable": "Montants de retrait indisponibles. Cliquez sur « Recharger les données » pour continuer.",
     "noEarnings": "Aucun gain à retirer.",
-    "depositsPausedForIncident": "Les dépôts sont temporairement suspendus pendant l’incident d’assurance n° {incident}. Réessayez une fois l’incident finalisé.",
+    "depositsPausedForIncident": "Les dépôts sont temporairement suspendus pendant l’incident n° {incident}. Réessayez une fois l’incident finalisé.",
     "exceedsCapacity": "Ce dépôt dépasse la capacité restante du pool de couverture. Vous pouvez déposer jusqu’à {amount} {symbol}.",
     "full": "Le pool de couverture est plein et ne peut plus accepter de dépôts en {symbol}.",
     "waitingForEstimate": "En attente d’une estimation de retrait valide.",

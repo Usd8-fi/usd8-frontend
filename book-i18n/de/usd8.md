@@ -4,7 +4,7 @@
 
 USD8 ist ein Stablecoin, der 1:1 durch USDC gedeckt ist.
 
-Er soll die Fehlanreize im heutigen DeFi-Umfeld beheben – mit zwei zentralen Funktionen: [kostenlose DeFi-Versicherung](./defi-insurance.md) und [White Hat Economy](./white-hat-economy.md). Mehr dazu lesen Sie im Kapitel [Philosophische Wurzeln](./philosophy.md).
+Er soll die Fehlanreize im heutigen DeFi-Umfeld beheben – mit zwei zentralen Funktionen: [kostenloser DeFi-Schutz](./defi-insurance.md) und [White Hat Economy](./white-hat-economy.md). Mehr dazu lesen Sie im Kapitel [Philosophische Wurzeln](./philosophy.md).
 
 
 ## Warum USD8 {#why-usd8}
@@ -13,15 +13,15 @@ Er soll die Fehlanreize im heutigen DeFi-Umfeld beheben – mit zwei zentralen F
 | --- | --- | --- |
 | Wertstabil | <span class="comparison-yes" aria-label="Ja">✓</span><br><small>1:1 durch USDC gedeckt</small> | <span class="comparison-yes" aria-label="Ja">✓</span> |
 | Renditemöglichkeiten | <span class="comparison-yes" aria-label="Ja">✓</span> | <span class="comparison-yes" aria-label="Ja">✓</span> |
-| Der Stablecoin selbst ist versichert | <span class="comparison-yes" aria-label="Ja">✓</span><br><small>Begrenzt durch den Cover Pool</small> | <span class="comparison-no" aria-label="Nein">✕</span> |
-| Versichert weitere ausgewählte DeFi-Token | <span class="comparison-yes" aria-label="Ja">✓</span> | <span class="comparison-no" aria-label="Nein">✕</span> |
+| Der Stablecoin selbst ist geschützt | <span class="comparison-yes" aria-label="Ja">✓</span><br><small>Begrenzt durch den Cover Pool</small> | <span class="comparison-no" aria-label="Nein">✕</span> |
+| Schützt weitere ausgewählte DeFi-Token | <span class="comparison-yes" aria-label="Ja">✓</span> | <span class="comparison-no" aria-label="Nein">✕</span> |
 | Hilft, künftige DeFi-Hacks zu verhindern | <span class="comparison-yes" aria-label="Ja">✓</span><br><small>Durch die White Hat Economy</small> | <span class="comparison-no" aria-label="Nein">✕</span> |
 
 ## So nutzen Sie USD8 {#how-to-use-usd8}
 
-Für DeFi-Nutzer mit geringer Risikobereitschaft: Halten Sie USD8 oder erzielen Sie damit Rendite – und Sie erhalten kostenlos eine DeFi-Versicherung für eine Reihe von DeFi-Token und -Positionen, USD8 selbst eingeschlossen.
+Für DeFi-Nutzer mit geringer Risikobereitschaft: Halten Sie USD8 oder erzielen Sie damit Rendite – und Sie erhalten kostenlosen DeFi-Schutz für eine Reihe von DeFi-Token und -Positionen, USD8 selbst eingeschlossen.
 
-Für Renditesuchende mit hoher Risikobereitschaft: Zahlen Sie in die Cover Pools von USD8 ein. Sie erzielen eine hohe Rendite und sichern damit zugleich die DeFi-Versicherung ab.
+Für Renditesuchende mit hoher Risikobereitschaft: Zahlen Sie in die Cover Pools von USD8 ein. Sie erzielen eine hohe Rendite und stützen damit zugleich den DeFi-Schutz.
 
 ## Onchain + Open Source {#onchain--open-sourced}
 Das USD8-System besteht aus einem Onchain- und einem Offchain-Teil; der gesamte Code ist Open Source. Der Onchain-Teil folgt gängiger DeFi-Praxis: Sensible Einstellungen laufen über einen Timelock. Der Offchain-Teil rechnet in einer TEE mit Open-Source-Algorithmen, und jeder kann die Ergebnisse überprüfen.

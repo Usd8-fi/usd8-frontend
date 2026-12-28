@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8尚未部署在所選網路上。"
   },
   "score": {
-    "loadFailed": "無法載入保險積分，請重試以取得你的可用積分。",
-    "refreshFailed": "無法更新保險積分，請重試以更新你的可用積分。",
-    "unavailableForClaim": "目前無法取得保險積分，請先重新載入再申請理賠。",
+    "loadFailed": "無法載入保障積分，請重試以取得你的可用積分。",
+    "refreshFailed": "無法更新保障積分，請重試以更新你的可用積分。",
+    "unavailableForClaim": "目前無法取得保障積分，請先重新載入再申請理賠。",
     "retry": "重新載入積分"
   },
   "data": {
@@ -37,16 +37,16 @@
     "inProgress": "已有一筆交易正在處理中。"
   },
   "pool": {
-    "noneConfigured": "這個網路尚未設定承保池。",
-    "fallbackName": "承保池",
+    "noneConfigured": "這個網路尚未設定保障池。",
+    "fallbackName": "保障池",
     "depositPositive": "存入金額必須大於零。",
     "approveAsset": "請在錢包中授權{symbol}。",
-    "confirmDeposit": "請在錢包中確認存入承保池。",
+    "confirmDeposit": "請在錢包中確認存入保障池。",
     "depositConfirmed": "已在{network}上確認存入。",
     "sharePositive": "請輸入大於零的份額。",
-    "shareBalanceChanged": "你的承保池份額餘額已變動，請重新載入金額後再試一次。",
+    "shareBalanceChanged": "你的保障池份額餘額已變動，請重新載入金額後再試一次。",
     "confirmCooldown": "請在錢包中確認冷卻申請。",
-    "cooldownStarted": "冷卻期已開始。這部分資產會停止產生收益；若承保池在你退出結算前給付理賠，金額可能會減少。",
+    "cooldownStarted": "冷卻期已開始。這部分資產會停止產生收益；若保障池在你退出結算前給付理賠，金額可能會減少。",
     "completeWithdrawal": "請在錢包中確認提領冷卻期已滿的資產。",
     "withdrawalCompleted": "已在{network}上完成提領。",
     "confirmRewardClaim": "請在錢包中確認領取USD8收益。",
@@ -78,8 +78,8 @@
     "tokenNotEnabled": "這個代幣在所選網路上尚未開放理賠。",
     "tokenNoLongerEnabled": "{symbol}在{network}上已不再受理新的理賠申請。",
     "invalidBoosterAmount": "請輸入有效的加成卡數量。",
-    "insuredAmountPositive": "受保代幣數量必須大於零。",
-    "scorePositive": "要使用的保險積分必須大於零。",
+    "insuredAmountPositive": "受保障代幣數量必須大於零。",
+    "scorePositive": "要使用的保障積分必須大於零。",
     "incidentChanged": "目前的理賠事件已變動，請重新整理事件詳情後再申請理賠。",
     "insufficientUsd8ForAmountAndBond": "USD8餘額不足以同時支應申請理賠的數量與理賠保證金。",
     "insufficientUsd8ForBond": "USD8餘額不足以支付理賠保證金。",
@@ -147,7 +147,7 @@
         "InvalidBoostedScore": "結算中的理賠權重與合格加成卡不符，請重新整理理賠金明細後再試一次。",
         "UnauthorizedClaim": "目前的錢包無權確認這筆理賠，請檢查已連接的帳戶並重新整理。",
         "ClaimAlreadyResolved": "這筆理賠已處理完畢，請重新整理理賠狀態。",
-        "PayoutCapExceeded": "理賠金超過承保池剩餘的可給付額度，請重新整理理賠金明細後再試一次。"
+        "PayoutCapExceeded": "理賠金超過保障池剩餘的可給付額度，請重新整理理賠金明細後再試一次。"
       }
     }
   },

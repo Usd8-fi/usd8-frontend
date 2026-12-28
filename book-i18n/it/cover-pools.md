@@ -7,13 +7,13 @@ I Cover Pool sono vault pubblici in cui chiunque può depositare e da cui può p
 - ha una dimensione massima
 
 <div class="example-box">
-  Attenzione: se un token assicurato subisce un calo di prezzo pari o superiore al 20%, gli asset del Cover Pool verranno usati per coprire le richieste di risarcimento.
+  Attenzione: se un token protetto subisce un calo di prezzo pari o superiore al 20%, gli asset del Cover Pool verranno usati per coprire le richieste di risarcimento.
 </div>
 
 
-## Token assicurati {#insured-tokens}
+## Token protetti {#insured-tokens}
 
-I token assicurati vengono valutati e selezionati con cura, e rivisti costantemente. USD8 riconosce gli audit di sicurezza indipendenti o le certificazioni delle seguenti fonti:
+I token protetti vengono valutati e selezionati con cura, e rivisti costantemente. USD8 riconosce gli audit di sicurezza indipendenti o le certificazioni delle seguenti fonti:
 
 - [OpenZeppelin](https://www.openzeppelin.com/) 
 - [Trail of Bits](https://trailofbits.com/)

@@ -4,7 +4,7 @@
 
 USD8 عملة مستقرة مدعومة بنسبة 1:1 بعملة USDC.
 
-صُمّمت لتصحيح الحوافز المختلّة في منظومة DeFi الحالية عبر وظيفتين رئيسيتين: [تأمين DeFi مجاني](./defi-insurance.md) و[اقتصاد القبعات البيضاء](./white-hat-economy.md). ويمكنك قراءة المزيد عن [جذورنا الفلسفية](./philosophy.md).
+صُمّمت لتصحيح الحوافز المختلّة في منظومة DeFi الحالية عبر وظيفتين رئيسيتين: [حماية DeFi مجانية](./defi-insurance.md) و[اقتصاد القبعات البيضاء](./white-hat-economy.md). ويمكنك قراءة المزيد عن [جذورنا الفلسفية](./philosophy.md).
 
 
 ## لماذا USD8 {#why-usd8}
@@ -13,15 +13,15 @@ USD8 عملة مستقرة مدعومة بنسبة 1:1 بعملة USDC.
 | --- | --- | --- |
 | ثبات القيمة | <span class="comparison-yes" aria-label="نعم">✓</span><br><small>مدعومة بنسبة 1:1 بعملة USDC</small> | <span class="comparison-yes" aria-label="نعم">✓</span> |
 | فرص لتحقيق العائد | <span class="comparison-yes" aria-label="نعم">✓</span> | <span class="comparison-yes" aria-label="نعم">✓</span> |
-| العملة المستقرة نفسها مؤمَّنة | <span class="comparison-yes" aria-label="نعم">✓</span><br><small>في حدود مجمع التغطية</small> | <span class="comparison-no" aria-label="لا">✕</span> |
-| تؤمّن رموز DeFi أخرى مختارة | <span class="comparison-yes" aria-label="نعم">✓</span> | <span class="comparison-no" aria-label="لا">✕</span> |
+| العملة المستقرة نفسها محمية | <span class="comparison-yes" aria-label="نعم">✓</span><br><small>في حدود مجمع التغطية</small> | <span class="comparison-no" aria-label="لا">✕</span> |
+| تحمي رموز DeFi أخرى مختارة | <span class="comparison-yes" aria-label="نعم">✓</span> | <span class="comparison-no" aria-label="لا">✕</span> |
 | تساعد على ردع اختراقات DeFi مستقبلًا | <span class="comparison-yes" aria-label="نعم">✓</span><br><small>عبر اقتصاد القبعات البيضاء</small> | <span class="comparison-no" aria-label="لا">✕</span> |
 
 ## كيف تستخدم USD8 {#how-to-use-usd8}
 
-لمستخدمي DeFi الذين يفضّلون المخاطر المنخفضة: احتفظ بـUSD8 أو حقّق منها عائدًا، لتحصل مجانًا على تأمين DeFi لمجموعة من رموز DeFi ومراكزها، بما فيها USD8 نفسها.
+لمستخدمي DeFi الذين يفضّلون المخاطر المنخفضة: احتفظ بـUSD8 أو حقّق منها عائدًا، لتحصل مجانًا على حماية DeFi لمجموعة من رموز DeFi ومراكزها، بما فيها USD8 نفسها.
 
-للباحثين عن عائد سنوي مرتفع ممن يتقبّلون مخاطر عالية: أودِع في مجمعات التغطية التابعة لـUSD8 لتحصل على عائد سنوي مرتفع، وتدعم في الوقت نفسه تأمين DeFi.
+للباحثين عن عائد سنوي مرتفع ممن يتقبّلون مخاطر عالية: أودِع في مجمعات التغطية التابعة لـUSD8 لتحصل على عائد سنوي مرتفع، وتدعم في الوقت نفسه حماية DeFi.
 
 ## على السلسلة ومفتوح المصدر {#onchain--open-sourced}
 يتكوّن نظام USD8 من جزأين: جزء على السلسلة وآخر خارجها، وشيفرته كلها مفتوحة المصدر. يتبع الجزء الموجود على السلسلة الممارسات المعتادة في DeFi، إذ تمرّ الإعدادات الحساسة عبر قفل زمني. أما الجزء خارج السلسلة فيُجري الحسابات داخل TEE بخوارزميات مفتوحة المصدر، ويمكن لأي شخص التحقق من نتائجها.

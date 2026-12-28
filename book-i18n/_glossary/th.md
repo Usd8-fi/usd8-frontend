@@ -11,7 +11,8 @@ Keep in English: USD8, sUSD8, token symbols (USDC, wstETH, aUSDC, sGHO…), prot
 - **TVL → ยอดฝากรวม** ("total deposits"): on the pool card TVL is exactly the deposits in the pool; "มูลค่ารวมที่ล็อกไว้" is a long calque.
 - **Claim → เคลม** (ยื่นเคลม, ผู้ยื่นเคลม, เงินมัดจำเคลม). "เคลมประกัน" is everyday Thai insurance language; the formal "เรียกร้องค่าสินไหมทดแทน" is too heavy for a product UI.
 - **Cover Pool → พูลคุ้มครอง** ("พูลคุ้มครอง wstETH"): describes what the pool does (provides ความคุ้มครอง); Thai DeFi users know "พูล". Contract-table names stay "wstETH Cover Pool".
-- **Insured Token → โทเคนที่มีประกัน**: short and unambiguous ("โทเคนที่คุ้มครอง" would read as "the token that protects").
+- **Protected Token (was Insured Token) → โทเคนที่ได้รับความคุ้มครอง** (was โทเคนที่มีประกัน): "โทเคนที่คุ้มครอง" would read as "the token that protects". When a second relative clause follows, join it with ซึ่ง, not a second ที่ ("โทเคนที่ได้รับความคุ้มครองซึ่งพักไว้"); "tokens we protect" → "โทเคนที่เราให้ความคุ้มครอง".
+- **No ประกัน for the USD8 feature** (owner's rule): the feature is ความคุ้มครอง (protection); ประกัน stays only for real insurance companies (บริษัทประกัน in philosophy.md). "Insurance claims" → เคลม, "insurance payout" → เงินชดเชย, "insurance incident" → เหตุการณ์. The hero verb "protects DeFi" → ปกป้อง DeFi; a pool that "backs" protected tokens → หนุนหลัง. Contract name DefiInsurance and the "DeFi Insurance" row in addresses.md stay English; heading ids like defi-insurance never change.
 - **Payout / Reimbursement → เงินชดเชย**; accept payout → รับเงินชดเชย; decline → ไม่รับเงินชดเชย; Finalize/Finalise Payout (table button AND docs step 3 heading) → จัดการเงินชดเชย: the step is a choice (accept payout, or decline and get tokens back), so a neutral verb is used everywhere; the docs heading was changed from ตัดสินใจรับเงินชดเชย ("decide to accept") so docs and button use one term and the heading no longer implies acceptance. Claim finalization in error/status messages → ปิดเคลม (both accept and return close the claim).
 - **Cooldown → คูลดาวน์** (ช่วงคูลดาวน์ 7 วัน, เริ่มคูลดาวน์, อยู่ในคูลดาวน์): established loanword in Thai crypto/staking; a native paraphrase ("ช่วงรอถอน") does not fit the short button.
 - **Escrow → พักไว้** (โทเคนที่พักไว้, ถอนสินทรัพย์ที่พักไว้คืน): plain Thai for funds held aside by the contract; "เอสโครว์" is legal jargon.
@@ -20,12 +21,12 @@ Keep in English: USD8, sUSD8, token symbols (USDC, wstETH, aUSDC, sGHO…), prot
 
 | English | ไทย |
 | --- | --- |
-| Insurance Score / score | คะแนนประกัน / คะแนน |
+| Protection Score / score | คะแนนคุ้มครอง / คะแนน |
 | Available score | คะแนนที่ใช้ได้ |
 | Score Rate | อัตราคะแนน ("{rate} ต่อ USD8 ต่อวัน") |
-| Score to spend | คะแนนประกันที่จะใช้ |
+| Score to spend | คะแนนคุ้มครองที่จะใช้ |
 | Booster | บูสเตอร์ (ชิ้น) |
-| Claim / file a claim | เคลม / ยื่นเคลม |
+| Claim / file a claim | เคลม / ยื่นเคลม (landing section "File Claims" → ยื่นเคลม) |
 | Claimer | ผู้ยื่นเคลม |
 | Cancel claim | ยกเลิกเคลม |
 | Simulate claim | จำลองการเคลม |
@@ -36,7 +37,7 @@ Keep in English: USD8, sUSD8, token symbols (USDC, wstETH, aUSDC, sGHO…), prot
 | Dispute / dispute window | โต้แย้ง / ช่วงโต้แย้ง |
 | Payout / payout window | เงินชดเชย / ช่วงรับเงินชดเชย |
 | Payout weight | น้ำหนักการจ่าย |
-| Insurance Payout Limit | วงเงินจ่ายชดเชย |
+| Payout Limit (was Insurance Payout Limit) | วงเงินจ่ายชดเชย |
 | Cover Pool limit | วงเงินของพูลคุ้มครอง |
 | Max coverage | ความคุ้มครองสูงสุด (column: คุ้มครองสูงสุด) |
 | Loss cap / loss value | เพดานความเสียหาย / มูลค่าความเสียหาย |
@@ -66,7 +67,7 @@ Keep in English: USD8, sUSD8, token symbols (USDC, wstETH, aUSDC, sGHO…), prot
 | Strategy | กลยุทธ์ |
 | Private beta / invitation code | เบต้าแบบปิด / รหัสเชิญ |
 | White Hat Economy | เศรษฐกิจหมวกขาว |
-| DeFi Insurance | ประกัน DeFi |
+| DeFi Protection (was DeFi Insurance) | ความคุ้มครอง DeFi (free protection → ความคุ้มครองฟรี) |
 | Philosophical Roots | รากฐานทางปรัชญา |
 | Transparency | ความโปร่งใส |
 | System Stats | ข้อมูลระบบ |

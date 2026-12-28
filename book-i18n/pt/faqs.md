@@ -1,8 +1,8 @@
 <h1 id="faqs" class="faq-title">Perguntas frequentes</h1>
 
-## Então eu ganho seguro grátis com USD8 e sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
+## Então eu ganho proteção grátis com USD8 e sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Sim, essa é a vantagem do USD8 em relação a outras stablecoins. Você ganha score de seguro a cada bloco: quanto mais USD8/sUSD8 você mantém, e por mais tempo, mais score acumula.
+Sim, essa é a vantagem do USD8 em relação a outras stablecoins. Você ganha score de proteção a cada bloco: quanto mais USD8/sUSD8 você mantém, e por mais tempo, mais score acumula.
 
 O ritmo de acúmulo varia: hoje, 1 USD8 gera 1 ponto de score por dia, enquanto 1 sUSD8 gera 0.1 ponto por dia.
 
@@ -11,29 +11,29 @@ O ritmo de acúmulo varia: hoje, 1 USD8 gera 1 ponto de score por dia, enquanto 
 
 As indenizações saem dos [pools de cobertura](./cover-pools.md), vaults de tokens abertos em que qualquer pessoa pode depositar. Hoje existem dois: [um com wstETH e outro com USD8](https://usd8.fi/#cover-pools).
 
-Quem deposita é recompensado com um APY alto, financiado pelo rendimento da tesouraria do USD8. Em contrapartida, os depósitos podem ser usados para pagar indenizações se um token segurado cair mais de 20% em relação ao ativo subjacente, e cada incidente pode consumir até 50% do saldo de cada pool de cobertura. Alto risco, alto retorno.
+Quem deposita é recompensado com um APY alto, financiado pelo rendimento da tesouraria do USD8. Em contrapartida, os depósitos podem ser usados para pagar indenizações se um token protegido cair mais de 20% em relação ao ativo subjacente, e cada incidente pode consumir até 50% do saldo de cada pool de cobertura. Alto risco, alto retorno.
 
 
-## Quando posso usar meu score de seguro em um pedido de indenização? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Quando posso usar meu score de proteção em um pedido de indenização? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-O score de seguro fica disponível 7 dias depois de ganho, e só o score disponível pode ser usado em um pedido de indenização.
+O score de proteção fica disponível 7 dias depois de ganho, e só o score disponível pode ser usado em um pedido de indenização.
   
-## Eu tinha USD8, mas não tenho mais. Continuo segurado? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Eu tinha USD8, mas não tenho mais. Continuo protegido? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Sim. Você deve ter acumulado algum score de seguro, e ele não expira. Você pode pedir indenização desde que seu score tenha pelo menos 7 dias.
+Sim. Você deve ter acumulado algum score de proteção, e ele não expira. Você pode pedir indenização desde que seu score tenha pelo menos 7 dias.
 
 ## Quanto vou receber de indenização? {#how-much-payout-do-i-get}
 
-Depende de: 1. seu score de seguro em comparação com o de quem pede indenização ao mesmo tempo; 2. o limite de tamanho do pool de cobertura.
+Depende de: 1. seu score de proteção em comparação com o de quem pede indenização ao mesmo tempo; 2. o limite de tamanho do pool de cobertura.
 
-Quanto mais score de seguro, maior o peso do seu pedido. A indenização máxima é de 80%, e você pode receber menos se tiver pouco score. Mas, se a indenização final for baixa demais, você sempre pode recusá-la e guardar seu score de seguro para usar no futuro.
+Quanto mais score de proteção, maior o peso do seu pedido. A indenização máxima é de 80%, e você pode receber menos se tiver pouco score. Mas, se a indenização final for baixa demais, você sempre pode recusá-la e guardar seu score de proteção para usar no futuro.
 
 
 
 ## O que é preciso para pedir indenização? {#whats-needed-when-filing-a-claim}
 
-- o token segurado pelo qual você vai pedir indenização
-- score de seguro
+- o token protegido pelo qual você vai pedir indenização
+- score de proteção
 - caução de 10 USD8, devolvida após o pedido se você for elegível
 - Boosters (opcional)
 
@@ -43,7 +43,7 @@ Quanto mais score de seguro, maior o peso do seu pedido. A indenização máxima
 ## Como vocês reduzem o risco para os LPs dos pools de cobertura? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Os ativos dos pools de cobertura podem ser usados para pagar indenizações, o que aumenta o risco — por isso eles oferecem um APY mais alto. Para reduzir o risco dos pools de cobertura, nossa equipe:
-- avalia de forma independente cada protocolo antes de oferecer seguro
+- avalia de forma independente cada protocolo antes de oferecer proteção
 - analisa as auditorias de terceiros de cada protocolo
 - ajusta ou revoga a cobertura de cada protocolo com base em monitoramento contínuo
 

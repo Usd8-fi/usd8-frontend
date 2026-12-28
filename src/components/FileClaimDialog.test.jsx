@@ -19,7 +19,7 @@ describe('FileClaimDialog', () => {
   });
   it.each(['300', '50400', null])('uses the actual holding block window %s for token and boosters', (blocks) => {
     render(<FileClaimDialog token="sGHO" availableScore="1000" minHoldingRequiredBlocks={blocks} />);
-    for (const label of ['About insured token amount', 'About boosters to escrow']) {
+    for (const label of ['About protected token amount', 'About boosters to escrow']) {
       fireEvent.pointerEnter(screen.getByRole('button', { name: label }).closest('.dashboard-help'));
       const tooltip = screen.getAllByRole('tooltip').find(node => node.classList.contains('dashboard-help-tooltip--visible'));
       expect(tooltip).toHaveTextContent(blocks ? `${Number(blocks).toLocaleString('en-US')} blocks` : 'Holding window unavailable');
@@ -77,9 +77,9 @@ describe('FileClaimDialog', () => {
 
     const title = screen.getByRole('heading', { name: 'File a Claim' });
     expect(within(title).getByRole('img', { name: 'sGHO' })).toHaveAttribute('src', '/sgho.svg');
-    expect(screen.queryByRole('combobox', { name: 'Insured token' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('combobox', { name: 'Protected token' })).not.toBeInTheDocument();
     expect(screen.getByText('sGHO Amount')).toBeInTheDocument();
-    expect(screen.getByLabelText('Insured sGHO amount')).toHaveValue('345.123456');
+    expect(screen.getByLabelText('Protected sGHO amount')).toHaveValue('345.123456');
     expect(screen.queryByRole('button', { name: /Use full sGHO balance/ })).not.toBeInTheDocument();
     // Loss size is a personal cap, not a share of anything, so no percentage is offered.
     expect(screen.getByText(/345.12 available/).closest('small')).toHaveTextContent(
@@ -124,8 +124,8 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    expect(screen.getByLabelText('Insured sGHO amount').closest('.file-claim-field')).toHaveClass('file-claim-field--primary');
-    expect(screen.getByLabelText('Insurance Score to Spend').closest('.file-claim-field')).toHaveClass('file-claim-field--primary');
+    expect(screen.getByLabelText('Protected sGHO amount').closest('.file-claim-field')).toHaveClass('file-claim-field--primary');
+    expect(screen.getByLabelText('Protection Score to Spend').closest('.file-claim-field')).toHaveClass('file-claim-field--primary');
     expect(screen.getByLabelText('Boosters to Escrow').closest('.file-claim-field')).toHaveClass('file-claim-field--compact');
     expect(appStyles).toMatch(/\.file-claim-form-grid \{[\s\S]*grid-template-columns: 350px minmax\(160px, 1fr\);[\s\S]*column-gap: 64px;/);
     expect(appStyles).toMatch(/\.file-claim-field--primary input \{\s*width: 282px;/);
@@ -150,18 +150,18 @@ describe('FileClaimDialog', () => {
     );
 
     for (const label of [
-      'About insured token amount',
+      'About protected token amount',
       'About claim bond',
-      'About insurance score to spend',
+      'About protection score to spend',
       'About boosters to escrow',
     ]) {
       expect(screen.getByRole('button', { name: label })).toHaveTextContent('?');
     }
     expect(screen.getByRole('tooltip', {
-      name: /Boosters must meet the same pre-incident holding requirement as the insured token/,
+      name: /Boosters must meet the same pre-incident holding requirement as the protected token/,
     })).toBeInTheDocument();
 
-    expect(screen.getByLabelText('Insurance Score to Spend')).toHaveValue('2344322');
+    expect(screen.getByLabelText('Protection Score to Spend')).toHaveValue('2344322');
     expect(screen.getByLabelText('Boosters to Escrow')).toHaveValue(12);
     const claimBondField = screen.getByText('Claim Bond').closest('.file-claim-field');
     const claimBondAvailable = claimBondField.querySelector('small');
@@ -175,7 +175,7 @@ describe('FileClaimDialog', () => {
     expect(screen.getByText(/345.00 available/).closest('small')).toHaveTextContent(
       '345.00 available.',
     );
-    expect(screen.queryByRole('button', { name: /Use full insurance score/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Use full protection score/ })).not.toBeInTheDocument();
     expect(screen.getByText(/2344322.00 available/).closest('small')).toHaveTextContent(
       '2344322.00 available',
     );
@@ -206,7 +206,7 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    const score = screen.getByLabelText('Insurance Score to Spend');
+    const score = screen.getByLabelText('Protection Score to Spend');
     expect(score).toHaveAttribute('type', 'text');
     expect(score).toHaveValue('131239.80');
     fireEvent.change(score, { target: { value: '131239.8999' } });
@@ -228,8 +228,8 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    const amount = screen.getByLabelText('Insured sGHO amount');
-    const score = screen.getByLabelText('Insurance Score to Spend');
+    const amount = screen.getByLabelText('Protected sGHO amount');
+    const score = screen.getByLabelText('Protection Score to Spend');
     const submit = screen.getByRole('button', { name: 'File Claim' });
     fireEvent.change(amount, { target: { value: '1,000' } });
     expect(amount).toHaveValue('1,000');
@@ -273,14 +273,14 @@ describe('FileClaimDialog', () => {
     );
 
     const submit = screen.getByRole('button', { name: 'File Claim' });
-    fireEvent.change(screen.getByLabelText('Insured sGHO amount'), { target: { value: '' } });
-    expect(screen.getByLabelText('Insured sGHO amount')).toHaveValue('');
+    fireEvent.change(screen.getByLabelText('Protected sGHO amount'), { target: { value: '' } });
+    expect(screen.getByLabelText('Protected sGHO amount')).toHaveValue('');
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
     expect(document.getElementById(submit.getAttribute('aria-describedby')))
       .toHaveTextContent('Enter the sGHO amount you want to claim for.');
 
-    fireEvent.change(screen.getByLabelText('Insured sGHO amount'), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText('Protected sGHO amount'), { target: { value: '1' } });
     expect(document.getElementById(submit.getAttribute('aria-describedby'))).toBeNull();
   });
 
@@ -295,7 +295,7 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    fireEvent.change(screen.getByLabelText('Insured sGHO amount'), { target: { value: '345.1234567891' } });
+    fireEvent.change(screen.getByLabelText('Protected sGHO amount'), { target: { value: '345.1234567891' } });
     const submit = screen.getByRole('button', { name: 'File Claim' });
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
@@ -324,7 +324,7 @@ describe('FileClaimDialog', () => {
     expect(warning).toHaveTextContent('No qualifying 20% price drop was detected.');
     expect(warning).toHaveClass('wallet-notice');
 
-    fireEvent.change(screen.getByLabelText('Insured sGHO amount'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Protected sGHO amount'), { target: { value: '2' } });
     expect(onClearStatus).toHaveBeenCalledOnce();
   });
 
@@ -360,7 +360,7 @@ describe('FileClaimDialog', () => {
 
     expect(screen.queryByRole('combobox', { name: 'Approximate incident age' })).not.toBeInTheDocument();
     expect(screen.queryByRole('note')).not.toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText('Insured sGHO amount'), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText('Protected sGHO amount'), { target: { value: '1' } });
     fireEvent.click(screen.getByRole('button', { name: 'File Claim' }));
     expect(onSubmit).toHaveBeenCalledWith(expect.not.objectContaining({ incidentAgeHours: expect.anything() }));
   });
@@ -375,18 +375,18 @@ describe('FileClaimDialog', () => {
       />,
     );
 
-    const scoreInput = screen.getByLabelText('Insurance Score to Spend');
+    const scoreInput = screen.getByLabelText('Protection Score to Spend');
     expect(scoreInput).toBeEnabled();
     fireEvent.change(scoreInput, { target: { value: '12' } });
     expect(scoreInput).toHaveValue('12');
-    expect(screen.queryByRole('button', { name: /Use full insurance score/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Use full protection score/ })).not.toBeInTheDocument();
     expect(scoreInput.closest('.file-claim-field').querySelector('small')).toHaveTextContent('0 available');
-    expect(screen.queryByText('No available insurance score to spend.')).not.toBeInTheDocument();
+    expect(screen.queryByText('No available protection score to spend.')).not.toBeInTheDocument();
     expect(appStyles).not.toMatch(/\.file-claim-field input:disabled/);
     const submit = screen.getByRole('button', { name: 'File Claim' });
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
-    expect(screen.getByRole('alert')).toHaveTextContent('You do not have any available insurance score to spend.');
+    expect(screen.getByRole('alert')).toHaveTextContent('You do not have any available protection score to spend.');
   });
 
   it('shows the active claim amounts, lifecycle, and cancellation action', () => {
@@ -437,14 +437,14 @@ describe('FileClaimDialog', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close claim status' }));
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(within(dialog).getByRole('heading', { name: 'Your Claim Status' })).toBeInTheDocument();
-    expect(within(dialog).getByText('Insured Token Escrowed')).toBeInTheDocument();
+    expect(within(dialog).getByText('Protected Token Escrowed')).toBeInTheDocument();
     expect(within(dialog).getByText('345 sGHO')).toBeInTheDocument();
     expect(within(dialog).getByText('Claim Bond Escrowed')).toBeInTheDocument();
     expect(within(dialog).getByText('10 USD8')).toBeInTheDocument();
-    expect(within(dialog).getByText('Insurance Score to Spend')).toBeInTheDocument();
+    expect(within(dialog).getByText('Protection Score to Spend')).toBeInTheDocument();
     expect(within(dialog).getByText('2344322')).toBeInTheDocument();
     expect(within(dialog).getByText(
-      'Effective insurance score after boosters 2391208.44, 3% of all score committed',
+      'Effective protection score after boosters 2391208.44, 3% of all score committed',
     )).toHaveClass('claim-status-score-summary');
     expect(appStyles).toMatch(/\.claim-status-score-summary \{[\s\S]*?max-width: 100%;[\s\S]*?overflow-wrap: anywhere;/);
     expect(appStyles).not.toMatch(/\.claim-status-score-summary \{[^}]*white-space: nowrap;/);
@@ -486,7 +486,7 @@ describe('FileClaimDialog', () => {
 
     expect(screen.getByRole('heading', { name: 'Incident Status' })).toBeInTheDocument();
     expect(screen.getByText('Status - waiting for settlement, anyone can settle.')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Insured msLOSS amount')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Protected msLOSS amount')).not.toBeInTheDocument();
     expect(screen.queryByText('Claim Bond')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Settle All Claims' }));
     expect(onSettle).toHaveBeenCalledOnce();
@@ -648,7 +648,7 @@ describe('FileClaimDialog', () => {
     const dialog = screen.getByRole('dialog', { name: 'Claim Status for msLOSS' });
     expect(within(dialog).getByText('257.56')).toBeInTheDocument();
     expect(within(dialog).getByText('100% of all score committed')).toBeInTheDocument();
-    expect(within(dialog).queryByText(/Effective insurance score after boosters/)).not.toBeInTheDocument();
+    expect(within(dialog).queryByText(/Effective protection score after boosters/)).not.toBeInTheDocument();
 
     // "Claim Closed" is behind the active stage: filled bar, nothing left to wait for.
     const closed = within(dialog).getByRole('progressbar', { name: 'Claim Closed progress' });
@@ -698,10 +698,10 @@ describe('FileClaimDialog', () => {
     }));
 
     // Less claimed value: the 80% loss cap now binds (100 x 80% = $80).
-    fireEvent.change(screen.getByRole('textbox', { name: 'Insurance Score to Spend' }), { target: { value: '450' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Protection Score to Spend' }), { target: { value: '450' } });
     // 450 x 1.05 = 472.5 of 9,922.5 -> the pie follows the typed score.
     expect(screen.getByText('You: 472.5 (4.8%)')).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('textbox', { name: 'Insurance Score to Spend' }), { target: { value: '1000' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Protection Score to Spend' }), { target: { value: '1000' } });
     fireEvent.change(screen.getByLabelText(/msLOSS amount/i), { target: { value: '100' } });
     expect(screen.getByText('$80.00')).toBeInTheDocument();
     expect(screen.getByText('80 USD8')).toBeInTheDocument();

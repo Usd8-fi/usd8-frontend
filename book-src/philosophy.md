@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), founder and primary theoretician of anarcho-capit
 
 USD8 is rooted in the philosophical proposal of [anarcho-capitalism](https://en.wikipedia.org/wiki/Anarcho-capitalism) where a voluntary society would use insurance companies and private agencies to replace essential services provided by a centralized state system. Incentives are carefully aligned in this system using capitalism and game theory to achieve a functional society without central government presence.
 
-We adapted this model and made it crypto-native, to provide the last missing piece for DeFi and the whole crypto system. USD8 will be serving two major purposes - as insurance to cover users' losses and as an order-enforcing mechanism to recover hacked assets.
+We adapted this model and made it crypto-native, to provide the last missing piece for DeFi and the whole crypto system. USD8 will be serving two major purposes - as protection to cover users' losses and as an order-enforcing mechanism to recover hacked assets.
 
   
   
   
   
 
-## The Insurance
+## The Protection {#the-insurance}
 
-USD8 offers [free insurance](./defi-insurance.md) to DeFi users according to their insurance score based on USD8 usage history, covering a range of DeFi tokens vetted by our team and third party security partners. The more you use USD8, the more you are covered. If any insured DeFi token drops significantly (currently 20%), users can claim up to 80% value back.
+USD8 offers [free protection](./defi-insurance.md) to DeFi users according to their protection score based on USD8 usage history, covering a range of DeFi tokens vetted by our team and third party security partners. The more you use USD8, the more you are covered. If any protected DeFi token drops significantly (currently 20%), users can claim up to 80% value back.
 
 The actual payout depends on the user's USD8 history vs other claimers, and the Cover Pool size.
 
 Payouts come from USD8's [Cover Pools](cover-pools.md) which are public vaults with different asset types, incentivized by USD8's treasury revenue. Any LPs depositing into Cover Pools will get stablecoin yield in USD8; however, assets in the Cover Pool might be deployed to cover any potential losses.
 
-This insurance system is exciting because:
+This protection system is exciting because:
 
 1.  It is a first-in-the-industry coverage, free for all USD8 users, past and present.
 2.  It offers a new stream of yield in stablecoins for assets that traditionally lack yield sources, like wBTC, or even alts like AAVE, LINK, UNI... unlocking capital efficiency.

@@ -12,25 +12,26 @@ Typography: numbers come from code and keep English decimal points (0.8, never 0
 - **Claim → "Antrag"** (stellen, Antragsteller, Antragskaution, Antragsfrist). "Anspruch einreichen" was a calque; Germans "stellen einen Antrag" and "beantragen eine Erstattung". "Anspruch" is kept only where it means entitlement ("keinen Anspruch auf eine Auszahlung") and in "Anspruchsprüfung" (claim verification service — the check whether the claim is valid).
 - **Cover Pool stays "Cover Pool"** (der, pl. Cover Pools; compounds "Cover-Pool-Limit"): product/contract name shown on-chain and in the Addresses table; German DeFi users know "Pool". "Deckungspool" would be a coined word nobody searches for.
 - **White Hat Economy, Booster, Timelock stay English**: proper program/NFT/contract names; "Booster" and "Timelock" are common loanwords.
-- **Private-beta boost: "300% boosted" / "x300%" = 3× the normal rate → "dreifache Versicherungsscore-Rate (300 %)", flag "3× in der Private Beta".** Never "Boost von 300 %" or "+300 %": German readers take that as rate + 300 % (= 4×). Reason: money-adjacent promise, must be unambiguous.
+- **Private-beta boost: "300% boosted" / "x300%" = 3× the normal rate → "dreifache Schutzscore-Rate (300 %)", flag "3× in der Private Beta".** Never "Boost von 300 %" or "+300 %": German readers take that as rate + 300 % (= 4×). Reason: money-adjacent promise, must be unambiguous.
 - **FAQs → "FAQ"** everywhere (footer, docs sidebar, docs page title). "FAQ" is already plural in German usage; "FAQs" reads as an English leftover.
 - **Short day/hour abbreviations in buttons: "Tg." / "Std." / "Min."** ("noch 2 Tg. 5 Std."). A bare "T" is not a recognised German abbreviation outside chart toggles (7T/30T).
 - **Pool names in sentences take the masculine article** (all names end in "Cover Pool"): "im {pool}", "für den {pool}", "aus dem {pool}"; never "von {pool}" without article.
-- **Insurance Score → "Versicherungsscore"** (short "Score"): "Score" is an established German word (Schufa-Score); "Versicherungspunkte" sounds like a loyalty programme and undermines trust. Quantities: "einen Score von 100", "1 Score pro Tag".
+- **Protection Score → "Schutzscore"** (short "Score"): "Score" is an established German word (Schufa-Score); "Schutzpunkte" would sound like a loyalty programme and undermine trust. Quantities: "einen Score von 100", "1 Score pro Tag".
+- **No insurance wording for USD8.** The owner no longer calls the feature insurance in any language: the feature is "DeFi-Schutz" (der), Insurance Score is now "Schutzscore", insured token is now "geschützter Token". Never use "Versicherung", "versichert", "Versicherungsfall" or "Schadensfall" for USD8; "the insurance payout" is simply "die Auszahlung", money paid on claims is "Erstattungen". Kept on purpose: heading anchor ids and file names with "insurance" (old links), the contract name DefiInsurance, the "DeFi Insurance" row label in addresses.md (read by a script), and "Versicherungen" in philosophy.md where it means real insurance companies.
 
 | English | Deutsch |
 | --- | --- |
 | Cover Pool / Cover Pools | Cover Pool / Cover Pools (der Cover Pool) |
 | Cover Pool limit | Cover-Pool-Limit |
 | Cover Pool LP | Cover-Pool-LP (Pl. Cover-Pool-LPs) |
-| Insurance Score | Versicherungsscore (short: Score) |
+| Protection Score | Schutzscore (short: Score) |
 | Score to spend | Score-Einsatz |
 | available / maturing score | verfügbarer Score / Score in Wartezeit |
 | Score Rate | Score-Rate ("{rate} pro USD8 und Tag") |
 | Booster / Boosters | Booster / Booster |
 | Claim (noun) | Antrag (Pl. Anträge); the money: Erstattung |
 | File a claim (button) | Antrag stellen |
-| File insurance claims / File a claim (title) | Erstattung beantragen |
+| File claims / File a claim (title) | Erstattung beantragen |
 | Simulate claim | Erstattung simulieren |
 | Cancel claim | Antrag zurückziehen |
 | Claimer / claimant | Antragsteller |
@@ -45,10 +46,10 @@ Typography: numbers come from code and keep English decimal points (0.8, never 0
 | Return tokens (to the claimer) | Token zurückholen (never "zurückgeben" – that reads as the user giving them away) |
 | Payout | Auszahlung |
 | Payout window | Auszahlungsfrist |
-| Payout limit | Auszahlungslimit |
+| Payout limit | Auszahlungslimit (heading, formerly "Insurance Payout Limit") |
 | Reimbursement | Erstattung |
 | Loss cap | Deckungsgrenze |
-| Insured Token | versicherter Token (Pl. versicherte Token) |
+| Protected token | geschützter Token (Pl. geschützte Token) |
 | Max coverage | maximale Deckung (column: Max. Deckung) |
 | Bond | Kaution |
 | Escrow / escrowed | Hinterlegung / hinterlegt |
@@ -83,7 +84,7 @@ Typography: numbers come from code and keep English decimal points (0.8, never 0
 | Stablecoin | Stablecoin |
 | Onchain / Offchain / Open source | onchain / offchain / Open Source |
 | Deployed (on network) | verfügbar ("USD8 ist auf {network} nicht verfügbar") |
-| DeFi Insurance | DeFi-Versicherung |
+| DeFi Protection | DeFi-Schutz (der; "kostenloser DeFi-Schutz") |
 | System Stats | Systemstatus |
 | Legal | Rechtliches |
 | FAQs (footer) | FAQ |

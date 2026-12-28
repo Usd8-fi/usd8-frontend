@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 tidak tersedia di jaringan yang dipilih."
   },
   "score": {
-    "loadFailed": "Skor Asuransi gagal dimuat. Coba lagi untuk melihat skor tersedia Anda.",
-    "refreshFailed": "Skor Asuransi gagal diperbarui. Coba lagi untuk memperbarui skor tersedia Anda.",
-    "unavailableForClaim": "Skor Asuransi tidak tersedia. Muat ulang skor sebelum mengajukan klaim.",
+    "loadFailed": "Skor Perlindungan gagal dimuat. Coba lagi untuk melihat skor tersedia Anda.",
+    "refreshFailed": "Skor Perlindungan gagal diperbarui. Coba lagi untuk memperbarui skor tersedia Anda.",
+    "unavailableForClaim": "Skor Perlindungan tidak tersedia. Muat ulang skor sebelum mengajukan klaim.",
     "retry": "Muat Ulang Skor"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Token ini belum bisa diklaim di jaringan yang dipilih.",
     "tokenNoLongerEnabled": "{symbol} tidak lagi menerima klaim baru di {network}.",
     "invalidBoosterAmount": "Masukkan jumlah Booster yang valid.",
-    "insuredAmountPositive": "Jumlah token yang diasuransikan harus lebih dari nol.",
-    "scorePositive": "Skor asuransi yang digunakan harus lebih dari nol.",
+    "insuredAmountPositive": "Jumlah token yang dilindungi harus lebih dari nol.",
+    "scorePositive": "Skor perlindungan yang digunakan harus lebih dari nol.",
     "incidentChanged": "Insiden aktif berubah. Muat ulang detailnya sebelum mengajukan klaim.",
-    "insufficientUsd8ForAmountAndBond": "Saldo USD8 tidak cukup untuk jumlah yang diasuransikan ditambah jaminan klaim.",
+    "insufficientUsd8ForAmountAndBond": "Saldo USD8 tidak cukup untuk jumlah yang dilindungi ditambah jaminan klaim.",
     "insufficientUsd8ForBond": "Saldo USD8 tidak cukup untuk jaminan klaim.",
     "verifyingIncident": "Memverifikasi insiden di TEE. Klaim pertama bisa memakan waktu beberapa menit, mohon tunggu.",
     "checkingPriceDrop": "Memeriksa apakah ada penurunan harga yang memenuhi syarat.",

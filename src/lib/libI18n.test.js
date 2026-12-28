@@ -133,7 +133,7 @@ describe('cover-pool blockers', () => {
     const claimsPending = { inCooldown: '1', cooldownEndsAtMilliseconds: NOW - 1, activeIncidentId: '4' };
     expect(poolState(claimsPending).withdrawUnavailableReason).toBe('Waiting for claims to finish');
     expect(poolState({ mode: 'deposit', activeIncidentId: '4' }).amountUnavailableReason)
-      .toBe('Deposits are temporarily unavailable while insurance incident #4 is active. Try again after the incident is finalized.');
+      .toBe('Deposits are temporarily unavailable while incident #4 is active. Try again after the incident is finalized.');
     expect(poolState({ mode: 'deposit', capacityUncapped: false, remainingDepositCapacity: '0.5' }).amountUnavailableReason)
       .toBe("This deposit exceeds the cover pool's remaining capacity. You can deposit up to 0.5 wstETH.");
     await setLanguage('it');

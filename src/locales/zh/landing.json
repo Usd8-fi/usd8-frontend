@@ -5,6 +5,11 @@
     "switchNetwork": "切换到{network}",
     "retryData": "重新加载数据"
   },
+  "hero": {
+    "title": "守护DeFi的稳定币。",
+    "tokens": "已保障{count}种代币，更多即将加入",
+    "tokensLoading": "正在加载受保障代币"
+  },
   "wallet": {
     "connect": "连接钱包",
     "connecting": "连接中…",
@@ -14,7 +19,6 @@
     "homeLabel": "USD8首页（页脚）",
     "navLabel": "页脚导航",
     "videoExplainer": "1 分钟视频讲解",
-    "closeVideo": "关闭视频",
     "docs": "文档",
     "auditReport": "审计报告",
     "addresses": "合约地址",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "全部代码开源。数据更新于{time}"
   },
   "score": {
-    "title": "免费保险积分",
-    "intro": "持有USD8或sUSD8，每个区块都能免费获得保险积分。",
-    "total": "你的保险积分",
-    "totalHelpLabel": "关于保险积分总额",
-    "totalHelp": "你通过所有持仓累计获得的保险积分总额。以太坊区块需要等待最终确认，因此积分更新可能有约13–19分钟的延迟。",
-    "loading": "正在加载保险积分",
+    "title": "免费保障积分",
+    "intro": "持有USD8或sUSD8，每个区块都能免费获得保障积分。",
+    "total": "你的保障积分",
+    "totalHelpLabel": "关于保障积分总额",
+    "totalHelp": "你通过所有持仓累计获得的保障积分总额。以太坊区块需要等待最终确认，因此积分更新可能有约13–19分钟的延迟。",
+    "loading": "正在加载保障积分",
     "loadingNote": "可能需要一些时间…",
     "cooldownIn": "+{amount}将于{duration}后可用",
     "cooldownAfterHolding": "+{amount}将在持有期结束后可用",
     "holdingPeriod": "持有期"
   },
   "asset": {
-    "scoreEarningRate": "保险积分速率",
+    "scoreEarningRate": "保障积分速率",
     "scoreRateValue": "每天{rate}积分/{unit}",
     "scoreRateLoading": "正在加载积分速率",
     "scoreRateHelpLabel": "关于积分速率",
@@ -69,34 +73,34 @@
     "withdraw": "提取"
   },
   "claims": {
-    "title": "申请保险理赔",
-    "intro": "如果受保代币相对其底层资产下跌超过20%，你可以使用保险积分申请理赔。",
+    "title": "申请理赔",
+    "intro": "如果受保障代币相对其底层资产下跌超过20%，你可以使用保障积分申请理赔。",
     "available": "你的可用积分",
     "availableHelpLabel": "关于可用积分",
     "availableHelp": "积分获得后须经过{duration}才可使用，已用于理赔的积分会被扣除。"
   },
   "coverPools": {
-    "title": "承保池",
-    "helpLabel": "关于承保池",
-    "help": "存入承保池对应的代币（如wstETH），即可赚取USD8收益，资金来自USD8金库收益。作为交换，承保池为受保代币兜底：若某个受保代币下跌超过20%并触发理赔事件，承保池资产将用于支付有效理赔，每次事件的赔付以承保池一定比例为上限。提取需经过7天冷却期，等待提取的资产仍须承担理赔。",
-    "warning": "存入承保池，为受保代币提供保障并赚取收益。年化收益率可能较高，但请注意：一旦受保代币发生损失，承保池存款可能被用于支付理赔。请务必了解<link>其中的风险</link>。"
+    "title": "保障池",
+    "helpLabel": "关于保障池",
+    "help": "存入保障池对应的代币（如wstETH），即可赚取USD8收益，资金来自USD8金库收益。作为交换，保障池为受保障代币兜底：若某个受保障代币下跌超过20%并触发理赔事件，保障池资产将用于支付有效理赔，每次事件的赔付以保障池一定比例为上限。提取需经过7天冷却期，等待提取的资产仍须承担理赔。",
+    "warning": "存入保障池，为受保障代币提供后盾并赚取收益。年化收益率可能较高，但请注意：一旦受保障代币发生损失，保障池存款可能被用于支付理赔。请务必了解<link>其中的风险</link>。"
   },
   "whiteHat": {
     "title": "白帽经济",
-    "message": "等USD8通过理赔流程积累到相当数量的受保代币后，白帽经济将正式启动。<link>了解更多</link>。"
+    "message": "等USD8通过理赔流程积累到相当数量的受保障代币后，白帽经济将正式启动。<link>了解更多</link>。"
   },
   "pool": {
     "apyWindowLabel": "{pool}年化收益率统计周期",
     "apyHelpLabel": "关于{pool}的{days}日年化收益率",
-    "apyHelpSource": "以USD8发放，来自USD8金库收益：全部USD8背后的USDC储备投入DeFi赚取收益，其中一部分分配给承保池。",
-    "apyHelpWhyHigh": "承保池规模相对USD8供应量保持较小，同一份收益由少得多的存款分享，因此年化收益率可能较高。",
-    "yieldTarget": "承保池",
-    "loading": "正在加载承保池数据",
+    "apyHelpSource": "以USD8发放，来自USD8金库收益：全部USD8背后的USDC储备投入DeFi赚取收益，其中一部分分配给保障池。",
+    "apyHelpWhyHigh": "保障池规模相对USD8供应量保持较小，同一份收益由少得多的存款分享，因此年化收益率可能较高。",
+    "yieldTarget": "保障池",
+    "loading": "正在加载保障池数据",
     "filled": "容量使用率",
     "filledHelpLabel": "关于{pool}的容量使用率",
-    "filledHelpUncapped": "该承保池没有存款上限。",
-    "filledHelp": "该承保池存款占存款上限的比例。达到100%后将暂停接受存款，直到有人提取。",
-    "capacityLoading": "正在加载承保池容量",
+    "filledHelpUncapped": "该保障池没有存款上限。",
+    "filledHelp": "该保障池存款占存款上限的比例。达到100%后将暂停接受存款，直到有人提取。",
+    "capacityLoading": "正在加载保障池容量",
     "uncapped": "无上限",
     "uncappedLabel": "已存入{assets} {asset}，无上限",
     "capacityFilledLabel": "容量已使用{percent}%",
@@ -104,8 +108,8 @@
     "depositLoading": "正在加载你的存款",
     "earnings": "你的收益",
     "earningsHelpLabel": "关于你在{pool}的收益",
-    "earningsHelp": "收益以USD8发放，而非{asset}。收益不承担保险理赔，可随时提取。",
-    "earningsHelpUsd8": "收益以USD8发放。收益不承担保险理赔，可随时提取。",
+    "earningsHelp": "收益以USD8发放，而非{asset}。收益不承担理赔，可随时提取。",
+    "earningsHelpUsd8": "收益以USD8发放。收益不承担理赔，可随时提取。",
     "actions": {
       "deposit": "存入",
       "withdraw": "提取",

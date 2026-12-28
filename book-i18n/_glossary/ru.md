@@ -6,7 +6,7 @@ Source of truth for product terms in the Russian docs (`book-i18n/ru/`). Reuse t
 
 - Cover Pool -> пул покрытия (pl. пулы покрытия; title case in headings/buttons: «Пул покрытия»)
 - Cover Pool LP -> вкладчик пула покрытия (pl. вкладчики пулов покрытия); «поставщик ликвидности (LP)» only where the text is about LPs in general
-- Insurance Score -> страховые баллы (plural for the amount a user holds/spends: «Ваши страховые баллы», «Бесплатные страховые баллы»; singular «страховой балл» only for the concept/weight); "score" alone -> баллы
+- Protection Score (formerly Insurance Score) -> баллы защиты (plural for the amount a user holds/spends: «Ваши баллы защиты», «Бесплатные баллы защиты», «по баллам защиты»; singular «балл защиты» only for the concept/weight); "score" alone -> баллы
 - Score Rate -> начисление баллов; Score Earned -> начислено баллов
 - Available score -> доступные баллы
 - Booster -> бустер (pl. бустеры)
@@ -14,7 +14,7 @@ Source of truth for product terms in the Russian docs (`book-i18n/ru/`). Reuse t
 - Claimer -> заявитель
 - Payout -> выплата; Finalize Payouts -> завершение выплат
 - Settle / Settlement -> урегулировать / урегулирование; settlement root -> корень урегулирования (settlement root)
-- Insured Token -> застрахованный токен
+- Protected Token (formerly Insured Token) -> защищённый токен (pl. защищённые токены); predicate "is protected" -> защищён / под защитой («Я всё ещё под защитой?»); "tokens we protect" -> токены, которые мы берём под защиту
 - White Hat Economy -> экономика белых хакеров (title: «Экономика белых хакеров»)
 - Timelock -> таймлок in prose; keep "Timelock" as the contract name (address table, contract lists)
 - Admin -> администратор
@@ -26,11 +26,12 @@ Source of truth for product terms in the Russian docs (`book-i18n/ru/`). Reuse t
 - Beta -> бета (в период беты, после беты)
 - Incident -> инцидент
 - Max coverage -> максимальное покрытие
-- Insurance Payout Limit -> лимит страховых выплат
+- Payout Limit (formerly Insurance Payout Limit) -> лимит выплат; "insurance payout(s)" / "insurance claims" -> просто выплаты / выплаты по заявкам / заявки
 - Treasury -> казначейство (keep "Treasury" when naming the contract)
 - Deposit cap -> лимит депозитов
 - Strategy -> стратегия
-- DeFi Insurance -> DeFi-страхование (contract name stays "DefiInsurance"/"DeFi Insurance")
+- DeFi Protection (formerly DeFi Insurance) -> «Защита в DeFi» (title, feminine: «Защита в DeFi бесплатна»); in running text «бесплатная защита в DeFi»; contract name stays "DefiInsurance" and the address-table row label stays "DeFi Insurance"
+- Free protection -> бесплатная защита («бесплатную защиту»)
 - Stablecoin -> стейблкоин
 - Onchain / Offchain -> ончейн / офчейн (adjectives: ончейн-часть, офчейн-TEE)
 - Open-sourced -> с открытым кодом / открытый код
@@ -47,6 +48,7 @@ Source of truth for product terms in the Russian docs (`book-i18n/ru/`). Reuse t
 - FAQs -> Частые вопросы; Transparency -> Прозрачность; Legal -> Правовая информация
 - Check (booster checker button) -> Проверить
 - Private-beta boost ("x300%", "300% boosted" = 3x the normal rate) -> «×3», «по тройной ставке (300% от обычной)»; never «на 300%» / «повышенной на 300%» (that reads as 4x)
+- Never call the USD8 feature insurance: no «страхование», «страховка», «страховой», «застрахованный», «страховать» for USD8. These words stay only for real insurance companies (the anarcho-capitalism sentence in philosophy.md). Heading ids such as {#insured-tokens}, {#defi-insurance} and file names like defi-insurance.md stay unchanged
 - Booster lifecycle wording: boosters are ADDED to a claim (добавить к заявке) and BURNED only when the payout is accepted (сжигаются при принятии выплаты); never «сжечь при подаче заявки»
 
 ## Keep in English

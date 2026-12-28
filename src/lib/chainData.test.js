@@ -381,7 +381,7 @@ describe('fetchLandingChainData', () => {
     await expect(fetchLandingChainData(
       '0x0000000000000000000000000000000000000001',
       11155111,
-    )).rejects.toThrow('Invalid insurance configuration for usd8.');
+    )).rejects.toThrow('Invalid protection configuration for usd8.');
   });
 
   it('reports wstETH pool TVL in USD using the configured onchain oracle', async () => {

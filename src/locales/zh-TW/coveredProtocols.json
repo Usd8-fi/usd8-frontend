@@ -1,12 +1,12 @@
 {
-  "tableLabel": "受保代幣",
+  "tableLabel": "受保障代幣",
   "columns": {
-    "insuredToken": "受保代幣",
-    "insuredTokenHelpLabel": "關於受保代幣",
-    "insuredTokenHelp": "發生受保的損失事件後，可用來申請理賠的資產；能否獲賠仍須視保險積分與理賠規則而定。",
+    "insuredToken": "受保障代幣",
+    "insuredTokenHelpLabel": "關於受保障代幣",
+    "insuredTokenHelp": "發生保障範圍內的損失事件後，可用來申請理賠的資產；能否獲賠仍須視保障積分與理賠規則而定。",
     "maxCoverage": "最高理賠比例",
     "maxCoverageHelpLabel": "關於最高理賠比例",
-    "maxCoverageHelp": "各代幣目前在鏈上設定的最高理賠比例。實際理賠金額取決於使用者的保險積分與承保池理賠上限。",
+    "maxCoverageHelp": "各代幣目前在鏈上設定的最高理賠比例。實際理賠金額取決於使用者的保障積分與保障池理賠上限。",
     "claim": "理賠"
   },
   "openTokenSite": "前往{token}官網",

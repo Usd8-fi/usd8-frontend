@@ -82,7 +82,7 @@ export async function fetchInsuranceScore(account, { chainId, signal, refresh = 
       signal,
     });
     if (!response.ok) {
-      throw new Error(response.status === 503 ? 'Insurance Score is temporarily unavailable' : `Insurance Score request failed (${response.status})`);
+      throw new Error(response.status === 503 ? 'Protection Score is temporarily unavailable' : `Protection Score request failed (${response.status})`);
     }
     return response.json();
   };

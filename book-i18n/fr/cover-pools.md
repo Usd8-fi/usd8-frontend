@@ -7,13 +7,13 @@ Les pools de couverture sont des vaults publics dans lesquels chacun peut dépos
 - a une taille plafonnée.
 
 <div class="example-box">
-  Avertissement : les actifs du pool de couverture serviront à couvrir les demandes si un token assuré subit une baisse de prix de 20 % ou plus.
+  Avertissement : les actifs du pool de couverture serviront à couvrir les demandes si un token protégé subit une baisse de prix de 20 % ou plus.
 </div>
 
 
-## Tokens assurés {#insured-tokens}
+## Tokens protégés {#insured-tokens}
 
-Les tokens assurés sont soigneusement évalués, sélectionnés et ajustés en continu. USD8 accepte les audits de sécurité indépendants ou les certifications émanant des sources suivantes :
+Les tokens protégés sont soigneusement évalués, sélectionnés et ajustés en continu. USD8 accepte les audits de sécurité indépendants ou les certifications émanant des sources suivantes :
 
 - [OpenZeppelin](https://www.openzeppelin.com/) 
 - [Trail of Bits](https://trailofbits.com/)

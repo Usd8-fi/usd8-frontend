@@ -24,7 +24,7 @@ Bất kỳ ai cũng có thể dùng miễn phí logo USD8 và huy hiệu "Covere
 
 ## Huy hiệu "Covered by USD8" {#covered-by-usd8-badge}
 
-Các đối tác có token được USD8 bảo hiểm có thể hiển thị huy hiệu này trên website của mình. Hãy liên kết huy hiệu tới https://usd8.fi.
+Các đối tác có token được USD8 bảo vệ có thể hiển thị huy hiệu này trên website của mình. Hãy liên kết huy hiệu tới https://usd8.fi.
 
 <div class="brand-assets">
 <figure class="brand-asset">

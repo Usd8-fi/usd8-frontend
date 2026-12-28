@@ -15,10 +15,10 @@
   "requirement": "{symbol} deve perdere più del 20% del proprio valore rispetto al sottostante, confrontando il prezzo TWAP immediatamente prima e dopo il calo. <link>Scopri di più</link>.",
   "noClaimInIncident": "Non hai richieste in questo incidente. La presentazione delle richieste è chiusa, ma la liquidazione è aperta a tutti: chiunque può avviarla.",
   "validation": {
-    "noAvailableScore": "Non hai punteggio assicurativo disponibile da spendere.",
+    "noAvailableScore": "Non hai punteggio di protezione disponibile da spendere.",
     "amountExceedsBalance": "L’importo di {symbol} supera il tuo saldo disponibile.",
     "enterAmount": "Inserisci l’importo di {symbol} per cui chiedi il risarcimento.",
-    "enterScore": "Inserisci il punteggio assicurativo che vuoi spendere."
+    "enterScore": "Inserisci il punteggio di protezione che vuoi spendere."
   },
   "holdingRequirement": {
     "blocks": "{blocks} blocchi prima dell’incidente.",
@@ -59,11 +59,11 @@
     "fileClaim": "Presenta richiesta"
   },
   "metric": {
-    "insuredTokenEscrowed": "Token assicurato vincolato",
+    "insuredTokenEscrowed": "Token protetto vincolato",
     "claimBondEscrowed": "Cauzione vincolata",
     "bondFullyRefunded": "Sarà rimborsata per intero",
     "bondNotRefunded": "Non sarà rimborsata: condizioni non soddisfatte",
-    "insuranceScoreToSpend": "Punteggio assicurativo da spendere",
+    "insuranceScoreToSpend": "Punteggio di protezione da spendere",
     "effectiveScoreAfterBoosters": "Punteggio effettivo con i Booster: {score}, ",
     "scoreCommitted": "{percent} del punteggio totale impegnato",
     "boostersEscrowed": "Booster vincolati",
@@ -96,20 +96,20 @@
   "submissionStatus": "Stato dell’invio della richiesta",
   "form": {
     "tokenAmountLabel": "Importo {symbol}",
-    "tokenAmountHelpLabel": "Informazioni sull’importo del token assicurato",
+    "tokenAmountHelpLabel": "Informazioni sull’importo del token protetto",
     "tokenAmountHelp": "Devi aver detenuto {symbol} per almeno {holding} L’idoneità si basa sul tuo saldo minimo in quella finestra, quindi i token acquisiti dopo non contano. Se quel saldo è zero, non hai diritto al risarcimento e perdi la cauzione.",
-    "tokenAmountInput": "Importo di {symbol} assicurato",
+    "tokenAmountInput": "Importo di {symbol} protetto",
     "availableWithPeriod": "{amount} disponibili.",
     "available": "{amount} disponibili",
     "claimBond": "Cauzione della richiesta",
     "claimBondHelpLabel": "Informazioni sulla cauzione della richiesta",
     "claimBondHelp": "Per presentare la richiesta serve una cauzione anti-spam di 10 USD8, che non ti verrà restituita se non hai diritto al risarcimento.",
-    "scoreLabel": "Punteggio assicurativo da spendere",
-    "scoreHelpLabel": "Informazioni sul punteggio assicurativo da spendere",
+    "scoreLabel": "Punteggio di protezione da spendere",
+    "scoreHelpLabel": "Informazioni sul punteggio di protezione da spendere",
     "scoreHelp": "Il punteggio che chiedi di spendere. In liquidazione viene limitato al tuo punteggio disponibile e viene speso solo se accetti un indennizzo idoneo.",
     "boostersLabel": "Booster da vincolare",
     "boostersHelpLabel": "Informazioni sui Booster da vincolare",
-    "boostersHelp": "Facoltativi. I Booster devono rispettare lo stesso requisito di detenzione pre-incidente del token assicurato: {holding} Solo i Booster idonei aumentano il peso dell’indennizzo e vengono bruciati quando lo accetti. Quelli in eccesso ti vengono restituiti; se rifiuti, ti vengono restituiti tutti."
+    "boostersHelp": "Facoltativi. I Booster devono rispettare lo stesso requisito di detenzione pre-incidente del token protetto: {holding} Solo i Booster idonei aumentano il peso dell’indennizzo e vengono bruciati quando lo accetti. Quelli in eccesso ti vengono restituiti; se rifiuti, ti vengono restituiti tutti."
   },
   "estimate": {
     "label": "Rimborso stimato",

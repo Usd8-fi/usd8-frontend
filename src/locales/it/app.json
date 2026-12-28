@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 non è disponibile sulla rete selezionata."
   },
   "score": {
-    "loadFailed": "Impossibile caricare il punteggio assicurativo. Riprova per ottenere il tuo punteggio disponibile.",
-    "refreshFailed": "Impossibile aggiornare il punteggio assicurativo. Riprova per aggiornare il tuo punteggio disponibile.",
-    "unavailableForClaim": "Il punteggio assicurativo non è disponibile. Ricaricalo prima di presentare una richiesta di risarcimento.",
+    "loadFailed": "Impossibile caricare il punteggio di protezione. Riprova per ottenere il tuo punteggio disponibile.",
+    "refreshFailed": "Impossibile aggiornare il punteggio di protezione. Riprova per aggiornare il tuo punteggio disponibile.",
+    "unavailableForClaim": "Il punteggio di protezione non è disponibile. Ricaricalo prima di presentare una richiesta di risarcimento.",
     "retry": "Ricarica punteggio"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Questo token non è abilitato per le richieste di risarcimento sulla rete selezionata.",
     "tokenNoLongerEnabled": "{symbol} non è più abilitato per nuove richieste di risarcimento su {network}.",
     "invalidBoosterAmount": "Inserisci un numero di Booster valido.",
-    "insuredAmountPositive": "L’importo del token assicurato deve essere positivo.",
-    "scorePositive": "Il punteggio assicurativo da spendere deve essere positivo.",
+    "insuredAmountPositive": "L’importo del token protetto deve essere positivo.",
+    "scorePositive": "Il punteggio di protezione da spendere deve essere positivo.",
     "incidentChanged": "L’incidente attivo è cambiato. Aggiornane i dettagli prima di presentare una richiesta.",
-    "insufficientUsd8ForAmountAndBond": "Saldo USD8 insufficiente per coprire l’importo assicurato e la cauzione della richiesta.",
+    "insufficientUsd8ForAmountAndBond": "Saldo USD8 insufficiente per coprire l’importo protetto e la cauzione della richiesta.",
     "insufficientUsd8ForBond": "Saldo USD8 insufficiente per la cauzione della richiesta.",
     "verifyingIncident": "Verifica dell’incidente nel TEE in corso. Per la prima richiesta possono servire diversi minuti: attendi.",
     "checkingPriceDrop": "Ricerca di un calo di prezzo idoneo.",

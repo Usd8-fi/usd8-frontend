@@ -15,10 +15,10 @@
   "requirement": "Talep için {symbol} değerinin, dayanak varlığına göre %20'den fazla düşmüş olması gerekir. Düşüş, hemen öncesindeki ve sonrasındaki TWAP fiyatları karşılaştırılarak ölçülür. <link>Daha Fazla Bilgi</link>.",
   "noClaimInIncident": "Bu olayda talebiniz yok. Talep süresi kapandı ancak uzlaştırma herkese açık: İsteyen herkes uzlaştırabilir.",
   "validation": {
-    "noAvailableScore": "Harcayabileceğiniz kullanılabilir sigorta puanınız yok.",
+    "noAvailableScore": "Harcayabileceğiniz kullanılabilir koruma puanınız yok.",
     "amountExceedsBalance": "{symbol} tutarı kullanılabilir bakiyenizi aşıyor.",
     "enterAmount": "Talepte bulunmak istediğiniz {symbol} tutarını girin.",
-    "enterScore": "Harcamak istediğiniz sigorta puanını girin."
+    "enterScore": "Harcamak istediğiniz koruma puanını girin."
   },
   "holdingRequirement": {
     "blocks": "Elde tutma süresi: olaydan önceki en az {blocks} blok.",
@@ -59,12 +59,12 @@
     "fileClaim": "Talep Oluştur"
   },
   "metric": {
-    "insuredTokenEscrowed": "Emanetteki Sigortalı Token",
+    "insuredTokenEscrowed": "Emanetteki Korunan Token",
     "claimBondEscrowed": "Emanetteki Talep Depozitosu",
     "bondFullyRefunded": "Tamamı iade edilecek",
     "bondNotRefunded": "İade edilmeyecek: şartlar karşılanmadı",
-    "insuranceScoreToSpend": "Harcanacak Sigorta Puanı",
-    "effectiveScoreAfterBoosters": "Booster'larla etkin sigorta puanı: {score} · ",
+    "insuranceScoreToSpend": "Harcanacak Koruma Puanı",
+    "effectiveScoreAfterBoosters": "Booster'larla etkin koruma puanı: {score} · ",
     "scoreCommitted": "Olaydaki toplam puan içindeki payı: {percent}",
     "boostersEscrowed": "Emanetteki Booster",
     "loadingBoostersTaken": "Hesaba katılan Booster'lar yükleniyor",
@@ -96,20 +96,20 @@
   "submissionStatus": "Talep gönderim durumu",
   "form": {
     "tokenAmountLabel": "{symbol} Tutarı",
-    "tokenAmountHelpLabel": "Sigortalı token tutarı hakkında",
+    "tokenAmountHelpLabel": "Korunan token tutarı hakkında",
     "tokenAmountHelp": "Talep için {symbol} varlığını olaydan önce belirli bir süre boyunca elinizde tutmuş olmalısınız. {holding} Talep hakkınız, bu süre içindeki en düşük bakiyenize göre belirlenir; sonradan edindiğiniz token'lar sayılmaz. Bu bakiye sıfırsa talep hakkınız olmaz ve talep depozitonuz iade edilmez.",
-    "tokenAmountInput": "Sigortalı {symbol} tutarı",
+    "tokenAmountInput": "Korunan {symbol} tutarı",
     "availableWithPeriod": "Kullanılabilir: {amount}.",
     "available": "Kullanılabilir: {amount}",
     "claimBond": "Talep Depozitosu",
     "claimBondHelpLabel": "Talep depozitosu hakkında",
     "claimBondHelp": "Talepte bulunmak için 10 USD8 tutarında bir spam önleme depozitosu gerekir. Talep hakkınız yoksa depozito iade edilmez.",
-    "scoreLabel": "Harcanacak Sigorta Puanı",
-    "scoreHelpLabel": "Harcanacak sigorta puanı hakkında",
+    "scoreLabel": "Harcanacak Koruma Puanı",
+    "scoreHelpLabel": "Harcanacak koruma puanı hakkında",
     "scoreHelp": "Harcamak istediğiniz puan. Uzlaştırmada bu miktar kullanılabilir puanınızla sınırlanır ve puan yalnızca uygun bir ödemeyi kabul ederseniz harcanır.",
     "boostersLabel": "Emanete Verilecek Booster",
     "boostersHelpLabel": "Emanete verilecek Booster'lar hakkında",
-    "boostersHelp": "İsteğe bağlı. Booster'lar da sigortalı token'la aynı olay öncesi elde tutma şartını karşılamalıdır. {holding} Yalnızca uygun Booster'lar ödeme ağırlığını artırır ve ödeme kabul edildiğinde yakılır. Fazla Booster'lar iade edilir; ödemeyi reddederseniz tüm Booster'lar size geri döner."
+    "boostersHelp": "İsteğe bağlı. Booster'lar da korunan token'la aynı olay öncesi elde tutma şartını karşılamalıdır. {holding} Yalnızca uygun Booster'lar ödeme ağırlığını artırır ve ödeme kabul edildiğinde yakılır. Fazla Booster'lar iade edilir; ödemeyi reddederseniz tüm Booster'lar size geri döner."
   },
   "estimate": {
     "label": "Tahmini ödeme",

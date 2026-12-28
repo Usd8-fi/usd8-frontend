@@ -16,16 +16,16 @@ settlement root -> settlement root (technical)
 Bounty -> bounty
 
 ## Translated
-Insurance Score -> punteggio assicurativo (sentence case in UI: "Il tuo punteggio assicurativo")
+Protection Score -> punteggio di protezione (sentence case in UI: "Il tuo punteggio di protezione")
 Available score -> punteggio disponibile
 Score rate -> tasso di punteggio; "{rate} per {unit} al giorno"; earned -> maturato
 Claim (noun) -> richiesta di risarcimento (short UI form: "richiesta"); File a Claim (title) -> Richiedi un risarcimento; button "Presenta richiesta"; section "Richieste di risarcimento"
 Claimer -> richiedente
-Payout -> indennizzo; Reimbursement -> rimborso; Insurance Payout Limit -> limite di indennizzo
+Payout -> indennizzo; Reimbursement -> rimborso; Payout Limit -> limite di indennizzo
 Finalize Payouts -> finalizzare gli indennizzi; Accept payout -> accettare l'indennizzo
-Settle / Settlement -> liquidare / liquidazione (insurance sense)
-Insured Token -> token assicurato (pl. token assicurati); Max coverage -> copertura massima
-Escrow / escrowed -> vincolare / vincolato ("Token assicurato vincolato", "Cauzione vincolata", "Booster da vincolare")
+Settle / Settlement -> liquidare / liquidazione (claim-settlement sense)
+Protected token -> token protetto (pl. token protetti; "i token che proteggiamo"); Max coverage -> copertura massima
+Escrow / escrowed -> vincolare / vincolato ("Token protetto vincolato", "Cauzione vincolata", "Booster da vincolare")
 Return tokens (escrow back to the claimer) -> ritirare i token ("Ritira i token") — never "restituisci", which reads as the user giving tokens back
 Bond -> cauzione (refunded -> rimborsata; forfeited -> persa)
 Withdraw -> prelievo / prelevare; Withdraw Earnings -> Preleva guadagni; cooldown -> periodo di attesa ("Avvia periodo di attesa")
@@ -38,10 +38,13 @@ Treasury -> tesoreria (the contract name "Treasury" stays English)
 Pool Filled -> Riempimento pool; "{percent}% capacity filled" -> "Capacità utilizzata: {percent}%"
 deployed (on a network) -> disponibile ("USD8 non è disponibile su {network}"), not "distribuito"
 Beta -> beta; Admin -> admin
-System Stats -> Statistiche di sistema; Addresses -> Indirizzi; FAQs -> FAQ; Transparency -> Trasparenza; Philosophical Roots -> Radici filosofiche; DeFi Insurance -> Assicurazione DeFi; Legal -> Note legali
+System Stats -> Statistiche di sistema; Addresses -> Indirizzi; FAQs -> FAQ; Transparency -> Trasparenza; Philosophical Roots -> Radici filosofiche; DeFi Protection -> Protezione DeFi ("la protezione DeFi gratuita"); Legal -> Note legali
 Check (booster checker button) -> Verifica
 
 Keep in English: USD8, sUSD8, token symbols (USDC, wstETH, aUSDC...), protocol/company names (Aave, Morpho, Chainlink, Brevis, OpenZeppelin...), TEE, contract/function names (Registry, Treasury, DefiInsurance, endBetaMode), addresses, URLs, code.
+
+## No insurance wording
+The owner no longer calls the USD8 feature insurance in any language: Insurance Score is now "punteggio di protezione", insured token is now "token protetto", DeFi Insurance is now "Protezione DeFi". Never use "assicurazione", "assicurato", "assicurativo", "assicurare" for USD8; "the insurance payout" is simply "l'indennizzo". Kept on purpose: heading anchor ids and file names with "insurance" (old links), the contract name DefiInsurance, the "DeFi Insurance" row label in addresses.md (read by a script), "compagnie assicurative" in philosophy.md (real insurers), and "Assicurati di…" (= make sure).
 
 ## Style
 - Informal "tu" for the reader, "noi" for the team; gender-neutral where easy ("Ti diamo il benvenuto", "Non hai diritto all'indennizzo" instead of "non sei idoneo").

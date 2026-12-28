@@ -1,12 +1,12 @@
 {
-  "tableLabel": "Token yang diasuransikan",
+  "tableLabel": "Token yang dilindungi",
   "columns": {
-    "insuredToken": "Token Diasuransikan",
-    "insuredTokenHelpLabel": "Tentang token yang diasuransikan",
-    "insuredTokenHelp": "Aset yang bisa diklaim setelah terjadi insiden kerugian yang ditanggung, sesuai skor asuransi dan aturan klaim.",
+    "insuredToken": "Token Dilindungi",
+    "insuredTokenHelpLabel": "Tentang token yang dilindungi",
+    "insuredTokenHelp": "Aset yang bisa diklaim setelah terjadi insiden kerugian yang ditanggung, sesuai skor perlindungan dan aturan klaim.",
     "maxCoverage": "Cakupan Maks.",
     "maxCoverageHelpLabel": "Tentang cakupan maksimum",
-    "maxCoverageHelp": "Batas penggantian maksimum on-chain saat ini untuk setiap token yang terdaftar. Pembayaran sebenarnya bergantung pada skor asuransi pengguna dan batas pool proteksi.",
+    "maxCoverageHelp": "Batas penggantian maksimum on-chain saat ini untuk setiap token yang terdaftar. Pembayaran sebenarnya bergantung pada skor perlindungan pengguna dan batas pool proteksi.",
     "claim": "Klaim"
   },
   "openTokenSite": "Buka {token} di situs resminya",

@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 n’est pas déployé sur le réseau sélectionné."
   },
   "score": {
-    "loadFailed": "Impossible de charger votre score d’assurance. Réessayez pour obtenir votre score disponible.",
-    "refreshFailed": "Impossible d’actualiser votre score d’assurance. Réessayez pour mettre à jour votre score disponible.",
-    "unavailableForClaim": "Score d’assurance indisponible. Rechargez-le avant de déposer une demande.",
+    "loadFailed": "Impossible de charger votre score de protection. Réessayez pour obtenir votre score disponible.",
+    "refreshFailed": "Impossible d’actualiser votre score de protection. Réessayez pour mettre à jour votre score disponible.",
+    "unavailableForClaim": "Score de protection indisponible. Rechargez-le avant de déposer une demande.",
     "retry": "Recharger le score"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Ce token n’est pas ouvert aux demandes d’indemnisation sur le réseau sélectionné.",
     "tokenNoLongerEnabled": "{symbol} n’accepte plus de nouvelles demandes sur {network}.",
     "invalidBoosterAmount": "Veuillez saisir un nombre de Boosters valide.",
-    "insuredAmountPositive": "Le montant de tokens assurés doit être supérieur à zéro.",
-    "scorePositive": "Le score d’assurance à utiliser doit être supérieur à zéro.",
+    "insuredAmountPositive": "Le montant de tokens protégés doit être supérieur à zéro.",
+    "scorePositive": "Le score de protection à utiliser doit être supérieur à zéro.",
     "incidentChanged": "L’incident actif a changé. Actualisez ses détails avant de déposer une demande.",
-    "insufficientUsd8ForAmountAndBond": "Solde USD8 insuffisant pour couvrir le montant assuré et la caution.",
+    "insufficientUsd8ForAmountAndBond": "Solde USD8 insuffisant pour couvrir le montant protégé et la caution.",
     "insufficientUsd8ForBond": "Solde USD8 insuffisant pour la caution.",
     "verifyingIncident": "Vérification de l’incident dans le TEE. La première demande peut prendre plusieurs minutes, merci de patienter.",
     "checkingPriceDrop": "Recherche d’une baisse de prix éligible.",

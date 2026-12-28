@@ -1,7 +1,7 @@
 [book]
 title = "USD8 docs"
 authors = ["USD8"]
-description = "USD8 protocol, insurance, cover pools, and ecosystem documentation"
+description = "USD8 protocol, DeFi protection, cover pools, and ecosystem documentation"
 src = "book-src"
 language = "en"
 

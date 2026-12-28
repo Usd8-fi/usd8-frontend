@@ -11,7 +11,7 @@ El administrador puede realizar ajustes del sistema como
 
 El Timelock gestiona los ajustes sensibles del sistema
 - Añadir o retirar administradores, o sustituir el Timelock
-- Configurar pools, tokens asegurados, puntuación, oráculos, plazos de los incidentes y de las salidas, fianzas de reclamación y firmantes del TEE
+- Configurar pools, tokens protegidos, puntuación, oráculos, plazos de los incidentes y de las salidas, fianzas de reclamación y firmantes del TEE
 - Gestionar las estrategias de Treasury y el reparto de los ingresos.
 - Llamar a endBetaMode, lo que desactiva para siempre las actualizaciones y las correcciones de liquidación de la beta
 
@@ -26,14 +26,14 @@ La beta incluye algunas medidas de seguridad provisionales que dan privilegios a
 Ambas desaparecerán cuando termine la beta.
 
 
-## Seguro DeFi {#defi-insurance}
-El seguro DeFi es gratuito para todos los usuarios de USD8/sUSD8, pero el importe de la indemnización puede variar según la puntuación de seguro de los reclamantes y el límite de tamaño del pool de cobertura. 
+## Protección DeFi {#defi-insurance}
+La protección DeFi es gratuita para todos los usuarios de USD8/sUSD8, pero el importe de la indemnización puede variar según la puntuación de protección de los reclamantes y el límite de tamaño del pool de cobertura. 
 
 Por eso diseñamos un proceso en el que cada usuario puede aceptar o rechazar la indemnización si no cumple sus expectativas.
 
 
 ## Pool de cobertura {#cover-pool}
-Los pools de cobertura son más arriesgados porque se usan para cubrir reclamaciones. Nuestro equipo evalúa con cuidado cada token que aseguramos para reducir el riesgo todo lo posible; consulta [¿Cómo reducen el riesgo para los LP de los pools de cobertura?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk). 
+Los pools de cobertura son más arriesgados porque se usan para cubrir reclamaciones. Nuestro equipo evalúa con cuidado cada token que protegemos para reducir el riesgo todo lo posible; consulta [¿Cómo reducen el riesgo para los LP de los pools de cobertura?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk). 
 
 Los LP de los pools de cobertura deben conocer este riesgo.
 

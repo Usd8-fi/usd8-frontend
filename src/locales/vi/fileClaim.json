@@ -15,10 +15,10 @@
   "requirement": "{symbol} phải mất hơn 20% giá trị so với tài sản cơ sở, tính theo giá TWAP ngay trước và ngay sau đợt giảm. <link>Tìm hiểu thêm</link>.",
   "noClaimInIncident": "Bạn không có yêu cầu bồi thường nào trong sự cố này. Sự cố đã ngừng nhận yêu cầu, nhưng quyết toán thì mở cho tất cả — bất kỳ ai cũng có thể thực hiện.",
   "validation": {
-    "noAvailableScore": "Bạn không còn điểm bảo hiểm khả dụng nào để sử dụng.",
+    "noAvailableScore": "Bạn không còn điểm bảo vệ khả dụng nào để sử dụng.",
     "amountExceedsBalance": "Số lượng {symbol} vượt quá số dư khả dụng của bạn.",
     "enterAmount": "Hãy nhập số lượng {symbol} bạn muốn yêu cầu bồi thường.",
-    "enterScore": "Hãy nhập số điểm bảo hiểm bạn muốn sử dụng."
+    "enterScore": "Hãy nhập số điểm bảo vệ bạn muốn sử dụng."
   },
   "holdingRequirement": {
     "blocks": "từ ít nhất {blocks} block trước sự cố.",
@@ -63,7 +63,7 @@
     "claimBondEscrowed": "Tiền cọc đã ký quỹ",
     "bondFullyRefunded": "Sẽ được hoàn lại toàn bộ",
     "bondNotRefunded": "Không được hoàn lại: chưa đáp ứng điều kiện",
-    "insuranceScoreToSpend": "Điểm bảo hiểm sẽ dùng",
+    "insuranceScoreToSpend": "Điểm bảo vệ sẽ dùng",
     "effectiveScoreAfterBoosters": "Điểm thực tế sau Booster: {score}, ",
     "scoreCommitted": "chiếm {percent} tổng số điểm đã cam kết",
     "boostersEscrowed": "Booster đã ký quỹ",
@@ -96,20 +96,20 @@
   "submissionStatus": "Trạng thái gửi yêu cầu bồi thường",
   "form": {
     "tokenAmountLabel": "Số lượng {symbol}",
-    "tokenAmountHelpLabel": "Về số lượng token được bảo hiểm",
+    "tokenAmountHelpLabel": "Về số lượng token được bảo vệ",
     "tokenAmountHelp": "Bạn phải nắm giữ {symbol} {holding} Điều kiện được xét theo số dư thấp nhất của bạn trong khoảng thời gian đó, nên token có thêm sau đó sẽ không được tính. Nếu số dư này bằng 0, bạn không đủ điều kiện và sẽ mất khoản cọc yêu cầu bồi thường.",
-    "tokenAmountInput": "Số lượng {symbol} được bảo hiểm",
+    "tokenAmountInput": "Số lượng {symbol} được bảo vệ",
     "availableWithPeriod": "Khả dụng: {amount}.",
     "available": "Khả dụng: {amount}",
     "claimBond": "Tiền cọc yêu cầu",
     "claimBondHelpLabel": "Về tiền cọc yêu cầu bồi thường",
     "claimBondHelp": "Để gửi yêu cầu, bạn cần đặt cọc 10 USD8 nhằm chống spam. Khoản cọc này sẽ không được hoàn lại nếu bạn không đủ điều kiện bồi thường.",
-    "scoreLabel": "Điểm bảo hiểm sẽ dùng",
-    "scoreHelpLabel": "Về số điểm bảo hiểm sẽ dùng",
+    "scoreLabel": "Điểm bảo vệ sẽ dùng",
+    "scoreHelpLabel": "Về số điểm bảo vệ sẽ dùng",
     "scoreHelp": "Số điểm bạn muốn dùng. Khi quyết toán, số này được giới hạn trong mức điểm khả dụng của bạn, và điểm chỉ bị trừ khi bạn chấp nhận một khoản chi trả hợp lệ.",
     "boostersLabel": "Booster ký quỹ",
     "boostersHelpLabel": "Về Booster ký quỹ",
-    "boostersHelp": "Không bắt buộc. Booster phải đáp ứng cùng yêu cầu nắm giữ trước sự cố như token được bảo hiểm, tức là phải được nắm giữ {holding} Chỉ Booster đủ điều kiện mới tăng trọng số chi trả và sẽ bị đốt khi bạn nhận chi trả. Booster dư sẽ được trả lại. Nếu bạn từ chối chi trả, toàn bộ Booster được trả lại."
+    "boostersHelp": "Không bắt buộc. Booster phải đáp ứng cùng yêu cầu nắm giữ trước sự cố như token được bảo vệ, tức là phải được nắm giữ {holding} Chỉ Booster đủ điều kiện mới tăng trọng số chi trả và sẽ bị đốt khi bạn nhận chi trả. Booster dư sẽ được trả lại. Nếu bạn từ chối chi trả, toàn bộ Booster được trả lại."
   },
   "estimate": {
     "label": "Khoản chi trả ước tính",

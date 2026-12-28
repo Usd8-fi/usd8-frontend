@@ -5,20 +5,20 @@
   },
   "dialogLabel": {
     "status": "{symbol}の請求ステータス",
-    "file": "{symbol}の保険金を請求"
+    "file": "{symbol}の補償を請求"
   },
   "title": {
     "yourClaimStatus": "あなたの請求ステータス",
     "incidentStatus": "インシデントのステータス",
-    "fileClaim": "保険金の請求"
+    "fileClaim": "補償の請求"
   },
   "requirement": "請求するには、{symbol}の価値が原資産に対して20%を超えて下落している必要があります。下落幅は、下落直前と直後のTWAP価格で測定します。<link>詳しくはこちら</link>",
   "noClaimInIncident": "このインシデントにあなたの請求はありません。請求の受付は終了しましたが、精算はパーミッションレスで、誰でも実行できます。",
   "validation": {
-    "noAvailableScore": "使用できる保険スコアがありません。",
+    "noAvailableScore": "使用できる保護スコアがありません。",
     "amountExceedsBalance": "{symbol}の数量が利用可能な残高を超えています。",
     "enterAmount": "請求する{symbol}の数量を入力してください。",
-    "enterScore": "使用する保険スコアを入力してください。"
+    "enterScore": "使用する保護スコアを入力してください。"
   },
   "holdingRequirement": {
     "blocks": "インシデントの{blocks}ブロック以上前から保有している必要があります。",
@@ -59,11 +59,11 @@
     "fileClaim": "請求を提出"
   },
   "metric": {
-    "insuredTokenEscrowed": "エスクロー中の保険対象トークン",
+    "insuredTokenEscrowed": "エスクロー中の保護対象トークン",
     "claimBondEscrowed": "エスクロー中の請求保証金",
     "bondFullyRefunded": "全額返金されます",
     "bondNotRefunded": "返金されません（条件未達）",
-    "insuranceScoreToSpend": "使用する保険スコア",
+    "insuranceScoreToSpend": "使用する保護スコア",
     "effectiveScoreAfterBoosters": "ブースター適用後の実効スコア：{score}、",
     "scoreCommitted": "全請求者が投入したスコアの{percent}",
     "boostersEscrowed": "エスクロー中のブースター",
@@ -96,20 +96,20 @@
   "submissionStatus": "請求の送信ステータス",
   "form": {
     "tokenAmountLabel": "{symbol}の数量",
-    "tokenAmountHelpLabel": "保険対象トークンの数量について",
+    "tokenAmountHelpLabel": "保護対象トークンの数量について",
     "tokenAmountHelp": "{symbol}を{holding}対象かどうかはその期間中の最低残高で判定されるため、後から取得したトークンは算入されません。その残高がゼロの場合は対象外となり、請求保証金は没収されます。",
-    "tokenAmountInput": "保険対象の{symbol}の数量",
+    "tokenAmountInput": "保護対象の{symbol}の数量",
     "availableWithPeriod": "利用可能：{amount}",
     "available": "利用可能：{amount}",
     "claimBond": "請求保証金",
     "claimBondHelpLabel": "請求保証金について",
     "claimBondHelp": "請求には、スパム防止のための10 USD8の保証金が必要です。請求の対象外だった場合、保証金は返金されません。",
-    "scoreLabel": "使用する保険スコア",
-    "scoreHelpLabel": "使用する保険スコアについて",
+    "scoreLabel": "使用する保護スコア",
+    "scoreHelpLabel": "使用する保護スコアについて",
     "scoreHelp": "使用したいスコアを指定します。精算時には利用可能なスコアが上限となり、スコアが実際に使用されるのは、対象となる支払いを受け取った場合のみです。",
     "boostersLabel": "エスクローに預けるブースター",
     "boostersHelpLabel": "エスクローに預けるブースターについて",
-    "boostersHelp": "任意です。ブースターも保険対象トークンと同じく、{holding}支払いウェイトを高めるのは対象となるブースターのみで、支払いを受け取るとバーンされます。余ったブースターは返還され、支払いを辞退した場合はすべて返還されます。"
+    "boostersHelp": "任意です。ブースターも保護対象トークンと同じく、{holding}支払いウェイトを高めるのは対象となるブースターのみで、支払いを受け取るとバーンされます。余ったブースターは返還され、支払いを辞退した場合はすべて返還されます。"
   },
   "estimate": {
     "label": "推定支払額",

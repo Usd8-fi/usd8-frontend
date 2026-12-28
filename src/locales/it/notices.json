@@ -1,7 +1,7 @@
 {
   "site": {
     "ariaLabel": "Avviso beta privata",
-    "message": "<strong>Ti diamo il benvenuto nella beta privata di USD8.</strong> Durante la beta privata i tuoi USD8 accumulano punteggio assicurativo al triplo del tasso normale e alla fine della beta riceverai 3 Booster. Feedback o problemi? Scrivici nel nostro <link>gruppo Telegram</link>."
+    "message": "<strong>Ti diamo il benvenuto nella beta privata di USD8.</strong> Durante la beta privata i tuoi USD8 accumulano punteggio di protezione al triplo del tasso normale e alla fine della beta riceverai 3 Booster. Feedback o problemi? Scrivici nel nostro <link>gruppo Telegram</link>."
   },
   "wallet": {
     "defaultLabel": "Notifica",

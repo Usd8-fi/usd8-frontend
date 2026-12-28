@@ -9,8 +9,8 @@
     "windowApy": "{window}年化"
   },
   "pools": {
-    "wsteth": "wstETH承保池",
-    "usd8": "USD8承保池",
-    "msloss": "msLOSS承保池"
+    "wsteth": "wstETH保障池",
+    "usd8": "USD8保障池",
+    "msloss": "msLOSS保障池"
   }
 }

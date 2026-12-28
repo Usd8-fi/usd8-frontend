@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), pendiri sekaligus teoretikus utama anarko-kapital
 
 USD8 berakar pada gagasan filosofis [anarko-kapitalisme](https://en.wikipedia.org/wiki/Anarcho-capitalism): masyarakat sukarela yang memakai perusahaan asuransi dan lembaga swasta untuk menggantikan layanan esensial yang biasanya disediakan oleh sistem negara terpusat. Dalam sistem ini, insentif diselaraskan dengan cermat lewat kapitalisme dan teori permainan, sehingga masyarakat tetap dapat berfungsi tanpa kehadiran pemerintah pusat.
 
-Kami mengadaptasi model ini dan menjadikannya kripto-native, untuk melengkapi kepingan terakhir yang hilang bagi DeFi dan seluruh sistem kripto. USD8 akan menjalankan dua peran utama — sebagai asuransi yang menanggung kerugian pengguna, dan sebagai mekanisme penegakan ketertiban untuk memulihkan aset yang diretas.
+Kami mengadaptasi model ini dan menjadikannya kripto-native, untuk melengkapi kepingan terakhir yang hilang bagi DeFi dan seluruh sistem kripto. USD8 akan menjalankan dua peran utama — sebagai perlindungan untuk menutup kerugian pengguna, dan sebagai mekanisme penegakan ketertiban untuk memulihkan aset yang diretas.
 
   
   
   
   
 
-## Asuransi {#the-insurance}
+## Perlindungan {#the-insurance}
 
-USD8 menawarkan [asuransi gratis](./defi-insurance.md) kepada pengguna DeFi berdasarkan skor asuransi yang dihitung dari riwayat penggunaan USD8. Asuransi ini mencakup berbagai token DeFi yang telah diseleksi oleh tim kami dan mitra keamanan pihak ketiga. Makin sering Anda memakai USD8, makin besar perlindungan Anda. Jika token DeFi yang diasuransikan anjlok signifikan (saat ini 20%), pengguna dapat mengklaim kembali hingga 80% nilainya.
+USD8 menawarkan [perlindungan gratis](./defi-insurance.md) kepada pengguna DeFi berdasarkan skor perlindungan yang dihitung dari riwayat penggunaan USD8. Perlindungan ini mencakup berbagai token DeFi yang telah diseleksi oleh tim kami dan mitra keamanan pihak ketiga. Makin sering Anda memakai USD8, makin besar cakupan Anda. Jika token DeFi yang dilindungi anjlok signifikan (saat ini 20%), pengguna dapat mengklaim kembali hingga 80% nilainya.
 
 Besar pembayaran sebenarnya bergantung pada riwayat USD8 pengguna dibandingkan pengaju klaim lain, serta ukuran Pool Proteksi.
 
 Dana pembayaran berasal dari [Pool Proteksi](cover-pools.md) milik USD8, yaitu vault publik dengan berbagai jenis aset yang diberi insentif dari pendapatan treasury USD8. LP yang menyetor ke Pool Proteksi mendapat imbal hasil stablecoin dalam USD8, tetapi aset di Pool Proteksi dapat dipakai untuk menutup potensi kerugian.
 
-Sistem asuransi ini menarik karena:
+Sistem perlindungan ini menarik karena:
 
 1.  Ini adalah perlindungan pertama di industri, gratis bagi semua pengguna USD8, baik dulu maupun sekarang.
 2.  Ini membuka sumber imbal hasil baru dalam stablecoin bagi aset yang selama ini minim sumber imbal hasil, seperti wBTC, bahkan altcoin seperti AAVE, LINK, UNI... sehingga modal dapat dimanfaatkan dengan lebih efisien.

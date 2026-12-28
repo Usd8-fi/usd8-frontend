@@ -4,24 +4,24 @@ Neutral international Spanish, informal "tú" throughout (e.g. "Puedes", "Introd
 
 ## Capitalization
 
-Spanish capitalizes far less than English. Generic product terms are lowercase in running text and headings use sentence case: "pool de cobertura", "Pools de cobertura" (title), "puntuación de seguro", "Tu puntuación de seguro", "seguro DeFi". Capitalize only proper names: USD8, Booster (NFT name), Timelock (when it means the contract), Economía White Hat (named program), contract names (Registry, Treasury, DefiInsurance).
+Spanish capitalizes far less than English. Generic product terms are lowercase in running text and headings use sentence case: "pool de cobertura", "Pools de cobertura" (title), "puntuación de protección", "Tu puntuación de protección", "protección DeFi". Capitalize only proper names: USD8, Booster (NFT name), Timelock (when it means the contract), Economía White Hat (named program), contract names (Registry, Treasury, DefiInsurance).
 
 ## Product terms (English -> Spanish)
 
 Cover Pool -> pool de cobertura (plural: pools de cobertura; short: el pool). Never "fondo de cobertura" (= hedge fund). A named pool: "Pool de cobertura de wstETH" / "de USD8" / "de msLOSS"; in sentences "el {pool}" ("Acerca de tus ganancias en el {pool}").
-Insurance Score -> puntuación de seguro (short: "puntuación"; units: "1 punto al día")
+Protection Score -> puntuación de protección (short: "puntuación"; units: "1 punto al día")
 Booster -> Booster (plural: Boosters; NFT name, kept in English and capitalized)
 Claim (noun) -> reclamación; File a Claim -> Presentar una reclamación; claim for X -> reclamar por X; claimer -> reclamante
 Claim window / payout window / settlement window / dispute window -> plazo de reclamación / plazo de indemnización / plazo de liquidación / plazo de impugnación ("plazo", not the literal "ventana")
 Payout -> indemnización (Accept Payout -> Aceptar indemnización; Finalize Payouts -> Finalizar las indemnizaciones)
-Insured Token -> token asegurado
+Protected Token -> token protegido (plural: tokens protegidos; "¿sigo protegido?")
 White Hat Economy -> Economía White Hat
 Timelock -> el Timelock (contract); a generic time lock -> un timelock
 Cover Pool LP -> LP de los pools de cobertura
 Escrow / escrowed -> depósito en garantía / en garantía ("los tokens que tienes en garantía")
 Exit queue -> cola de salida; exit epoch -> época de salida
 Beta -> beta ("durante la beta")
-DeFi Insurance -> seguro DeFi (page title: "Seguro DeFi")
+DeFi Protection -> protección DeFi (feminine: "la protección DeFi", "protección DeFi gratuita"; page title: "Protección DeFi")
 Settle / Settlement -> liquidar / liquidación (settlement root -> raíz de liquidación)
 Dispute -> impugnar / impugnación
 Bond -> fianza (claim bond -> fianza de reclamación)
@@ -67,3 +67,7 @@ USD8, sUSD8, token symbols (USDC, wstETH, aUSDC...), protocol/company names (Aav
 ## Update: private beta boost
 
 The English source now says "3x for private beta" and "at 3x the normal rate … at the end of the beta". Current wording lives in `src/locales/es/landing.json` (`usd8.flag`) and `notices.json` (`site.message`); it supersedes any "300%"/"x300%" wording above.
+
+## Protection, not insurance
+
+USD8 no longer calls its feature insurance. Never use "seguro", "asegurado" or "asegurar" for it: Protection Score -> puntuación de protección, protected token -> token protegido, DeFi Protection -> protección DeFi (feminine, so fix articles and agreement: "la protección, por sí sola, es reactiva"), "tokens we insure" -> "tokens que protegemos". "The insurance payout" is just "la indemnización" (payout stays "indemnización", as in the app) and "insurance claims" are just "reclamaciones". Cover Pool stays "pool de cobertura". Unrelated words stay: "seguridad" (security/safety), "enclave seguro" (secure enclave), "asegurarse" (make sure). Exceptions that keep the insurance wording: real insurers in philosophy.md ("compañías de seguros"), the contract name DefiInsurance, the "DeFi Insurance" row label in addresses.md, and English heading ids such as {#defi-insurance} / {#insured-tokens}.

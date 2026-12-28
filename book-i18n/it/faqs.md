@@ -1,8 +1,8 @@
 <h1 id="faqs" class="faq-title">FAQ</h1>
 
-## Quindi con USD8 e sUSD8 ho un'assicurazione gratuita? {#so-i-get-free-insurance-from-usd8--susd8}
+## Quindi con USD8 e sUSD8 ho una protezione gratuita? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Sì, è questo il vantaggio di USD8 rispetto alle altre stablecoin. Maturi punteggio assicurativo a ogni blocco: più USD8/sUSD8 detieni e più a lungo li tieni, più punteggio accumuli.
+Sì, è questo il vantaggio di USD8 rispetto alle altre stablecoin. Maturi punteggio di protezione a ogni blocco: più USD8/sUSD8 detieni e più a lungo li tieni, più punteggio accumuli.
 
 Il ritmo di accumulo cambia da token a token: attualmente 1 USD8 ti fa guadagnare 1 punto al giorno, mentre 1 sUSD8 ne fa guadagnare 0.1.
 
@@ -11,29 +11,29 @@ Il ritmo di accumulo cambia da token a token: attualmente 1 USD8 ti fa guadagnar
 
 Gli indennizzi arrivano dai [Cover Pool](./cover-pools.md), vault di token aperti in cui chiunque può depositare. Oggi ce ne sono due: [uno con wstETH e uno con USD8](https://usd8.fi/#cover-pools).
 
-Chi deposita viene ricompensato con un rendimento elevato, finanziato dal rendimento della tesoreria di USD8. Tuttavia, i depositi possono essere usati per pagare le richieste di risarcimento se un token assicurato perde più del 20% rispetto al sottostante, e ogni incidente può impiegare fino al 50% del saldo di ciascun Cover Pool. Alto rischio, alto rendimento.
+Chi deposita viene ricompensato con un rendimento elevato, finanziato dal rendimento della tesoreria di USD8. Tuttavia, i depositi possono essere usati per pagare le richieste di risarcimento se un token protetto perde più del 20% rispetto al sottostante, e ogni incidente può impiegare fino al 50% del saldo di ciascun Cover Pool. Alto rischio, alto rendimento.
 
 
-## Quando posso usare il mio punteggio assicurativo per una richiesta? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Quando posso usare il mio punteggio di protezione per una richiesta? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Il punteggio assicurativo diventa disponibile 7 giorni dopo essere stato maturato, e per una richiesta di risarcimento si può usare solo il punteggio disponibile.
+Il punteggio di protezione diventa disponibile 7 giorni dopo essere stato maturato, e per una richiesta di risarcimento si può usare solo il punteggio disponibile.
   
-## Avevo USD8 ma ora non più: sono ancora assicurato? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Avevo USD8 ma ora non più: sono ancora protetto? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Sì. Dovresti aver accumulato un po' di punteggio assicurativo, e il punteggio non scade. Puoi presentare richieste di risarcimento purché il tuo punteggio sia stato maturato da almeno 7 giorni.
+Sì. Dovresti aver accumulato un po' di punteggio di protezione, e il punteggio non scade. Puoi presentare richieste di risarcimento purché il tuo punteggio sia stato maturato da almeno 7 giorni.
 
 ## Quanto ricevo di indennizzo? {#how-much-payout-do-i-get}
 
-Dipende da: 1. il tuo punteggio assicurativo rispetto a quello di chi presenta richieste nello stesso momento; 2. il limite di dimensione del Cover Pool.
+Dipende da: 1. il tuo punteggio di protezione rispetto a quello di chi presenta richieste nello stesso momento; 2. il limite di dimensione del Cover Pool.
 
-Più punteggio assicurativo hai, più peso ha la tua richiesta. L'indennizzo massimo è l'80%: con un punteggio basso potresti ricevere meno, ma se l'indennizzo finale ti sembra troppo basso puoi sempre rifiutarlo e conservare il punteggio per il futuro.
+Più punteggio di protezione hai, più peso ha la tua richiesta. L'indennizzo massimo è l'80%: con un punteggio basso potresti ricevere meno, ma se l'indennizzo finale ti sembra troppo basso puoi sempre rifiutarlo e conservare il punteggio per il futuro.
 
 
 
 ## Cosa serve per presentare una richiesta di risarcimento? {#whats-needed-when-filing-a-claim}
 
-- il token assicurato per cui chiedi il risarcimento
-- punteggio assicurativo
+- il token protetto per cui chiedi il risarcimento
+- punteggio di protezione
 - una cauzione di 10 USD8, rimborsata dopo la richiesta se soddisfi i requisiti
 - Booster (facoltativi)
 
@@ -43,7 +43,7 @@ Più punteggio assicurativo hai, più peso ha la tua richiesta. L'indennizzo mas
 ## Come riducete il rischio per chi fornisce liquidità ai Cover Pool? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Gli asset dei Cover Pool possono essere usati per coprire le richieste di risarcimento: per questo sono più rischiosi e offrono un rendimento più alto. Per ridurre il rischio dei Cover Pool, il nostro team:
-- valuta in modo indipendente ogni protocollo prima di offrire l'assicurazione
+- valuta in modo indipendente ogni protocollo prima di offrire protezione
 - esamina gli audit di terze parti di ciascun protocollo
 - modifica o revoca la copertura di ciascun protocollo in base a un monitoraggio continuo
 

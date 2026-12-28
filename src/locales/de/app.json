@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 ist im ausgewählten Netzwerk nicht verfügbar."
   },
   "score": {
-    "loadFailed": "Ihr Versicherungsscore konnte nicht geladen werden. Laden Sie ihn erneut, um Ihren verfügbaren Score abzurufen.",
-    "refreshFailed": "Ihr Versicherungsscore konnte nicht aktualisiert werden. Laden Sie ihn erneut, um Ihren verfügbaren Score zu aktualisieren.",
-    "unavailableForClaim": "Ihr Versicherungsscore ist nicht verfügbar. Laden Sie ihn erneut, bevor Sie einen Antrag stellen.",
+    "loadFailed": "Ihr Schutzscore konnte nicht geladen werden. Laden Sie ihn erneut, um Ihren verfügbaren Score abzurufen.",
+    "refreshFailed": "Ihr Schutzscore konnte nicht aktualisiert werden. Laden Sie ihn erneut, um Ihren verfügbaren Score zu aktualisieren.",
+    "unavailableForClaim": "Ihr Schutzscore ist nicht verfügbar. Laden Sie ihn erneut, bevor Sie einen Antrag stellen.",
     "retry": "Score neu laden"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Für diesen Token sind im ausgewählten Netzwerk keine Anträge möglich.",
     "tokenNoLongerEnabled": "Für {symbol} können auf {network} keine neuen Anträge mehr gestellt werden.",
     "invalidBoosterAmount": "Bitte geben Sie eine gültige Anzahl an Boostern ein.",
-    "insuredAmountPositive": "Der Betrag des versicherten Tokens muss größer als null sein.",
+    "insuredAmountPositive": "Der Betrag des geschützten Tokens muss größer als null sein.",
     "scorePositive": "Der Score-Einsatz muss größer als null sein.",
     "incidentChanged": "Der aktive Vorfall hat sich geändert. Aktualisieren Sie die Details, bevor Sie einen Antrag stellen.",
-    "insufficientUsd8ForAmountAndBond": "Nicht genügend USD8 für den versicherten Betrag und die Antragskaution.",
+    "insufficientUsd8ForAmountAndBond": "Nicht genügend USD8 für den geschützten Betrag und die Antragskaution.",
     "insufficientUsd8ForBond": "Nicht genügend USD8 für die Antragskaution.",
     "verifyingIncident": "Der Vorfall wird in der TEE geprüft. Beim ersten Antrag kann das einige Minuten dauern – bitte haben Sie etwas Geduld.",
     "checkingPriceDrop": "Es wird geprüft, ob ein maßgeblicher Kursrückgang vorliegt.",

@@ -15,10 +15,10 @@
   "requirement": "Nilai {symbol} harus turun lebih dari 20% terhadap aset dasarnya, diukur dari harga TWAP sesaat sebelum dan sesudah penurunan. <link>Pelajari lebih lanjut</link>.",
   "noClaimInIncident": "Anda tidak memiliki klaim dalam insiden ini. Pengajuan sudah ditutup, tetapi penyelesaian terbuka untuk umum — siapa pun dapat melakukannya.",
   "validation": {
-    "noAvailableScore": "Anda tidak memiliki skor asuransi tersedia untuk digunakan.",
+    "noAvailableScore": "Anda tidak memiliki skor perlindungan tersedia untuk digunakan.",
     "amountExceedsBalance": "Jumlah {symbol} melebihi saldo Anda yang tersedia.",
     "enterAmount": "Masukkan jumlah {symbol} yang ingin Anda klaim.",
-    "enterScore": "Masukkan skor asuransi yang ingin Anda gunakan."
+    "enterScore": "Masukkan skor perlindungan yang ingin Anda gunakan."
   },
   "holdingRequirement": {
     "blocks": "{blocks} blok sebelum insiden.",
@@ -59,12 +59,12 @@
     "fileClaim": "Ajukan Klaim"
   },
   "metric": {
-    "insuredTokenEscrowed": "Token Diasuransikan di Escrow",
+    "insuredTokenEscrowed": "Token Dilindungi di Escrow",
     "claimBondEscrowed": "Jaminan Klaim di Escrow",
     "bondFullyRefunded": "Akan dikembalikan penuh",
     "bondNotRefunded": "Tidak akan dikembalikan: syarat tidak terpenuhi",
-    "insuranceScoreToSpend": "Skor Asuransi yang Digunakan",
-    "effectiveScoreAfterBoosters": "Skor asuransi efektif setelah Booster: {score}, ",
+    "insuranceScoreToSpend": "Skor Perlindungan yang Digunakan",
+    "effectiveScoreAfterBoosters": "Skor perlindungan efektif setelah Booster: {score}, ",
     "scoreCommitted": "{percent} dari total skor yang diajukan",
     "boostersEscrowed": "Booster di Escrow",
     "loadingBoostersTaken": "Memuat Booster yang diperhitungkan",
@@ -96,20 +96,20 @@
   "submissionStatus": "Status pengajuan klaim",
   "form": {
     "tokenAmountLabel": "Jumlah {symbol}",
-    "tokenAmountHelpLabel": "Tentang jumlah token yang diasuransikan",
+    "tokenAmountHelpLabel": "Tentang jumlah token yang dilindungi",
     "tokenAmountHelp": "Anda harus sudah memegang {symbol} minimal selama {holding} Kelayakan dihitung dari saldo terendah Anda selama periode itu, jadi token yang baru diperoleh setelahnya tidak dihitung. Jika saldo terendah itu nol, Anda tidak memenuhi syarat dan jaminan klaim Anda hangus.",
-    "tokenAmountInput": "Jumlah {symbol} yang diasuransikan",
+    "tokenAmountInput": "Jumlah {symbol} yang dilindungi",
     "availableWithPeriod": "{amount} tersedia.",
     "available": "{amount} tersedia",
     "claimBond": "Jaminan Klaim",
     "claimBondHelpLabel": "Tentang jaminan klaim",
     "claimBondHelp": "Untuk mengajukan klaim, Anda perlu menyetor jaminan anti-spam sebesar 10 USD8. Jaminan ini tidak dikembalikan jika Anda ternyata tidak memenuhi syarat klaim.",
-    "scoreLabel": "Skor Asuransi yang Digunakan",
-    "scoreHelpLabel": "Tentang skor asuransi yang digunakan",
+    "scoreLabel": "Skor Perlindungan yang Digunakan",
+    "scoreHelpLabel": "Tentang skor perlindungan yang digunakan",
     "scoreHelp": "Jumlah skor yang ingin Anda gunakan. Saat penyelesaian, jumlah ini dibatasi sebesar skor tersedia Anda, dan skor baru benar-benar terpakai jika Anda menerima pembayaran yang memenuhi syarat.",
     "boostersLabel": "Booster untuk Escrow",
     "boostersHelpLabel": "Tentang Booster untuk escrow",
-    "boostersHelp": "Opsional. Booster harus memenuhi syarat kepemilikan pra-insiden yang sama dengan token yang diasuransikan, yaitu dimiliki minimal selama {holding} Hanya Booster yang memenuhi syarat yang menambah bobot pembayaran, dan Booster tersebut dibakar saat pembayaran diterima. Kelebihan Booster dikembalikan. Jika pembayaran ditolak, semua Booster dikembalikan."
+    "boostersHelp": "Opsional. Booster harus memenuhi syarat kepemilikan pra-insiden yang sama dengan token yang dilindungi, yaitu dimiliki minimal selama {holding} Hanya Booster yang memenuhi syarat yang menambah bobot pembayaran, dan Booster tersebut dibakar saat pembayaran diterima. Kelebihan Booster dikembalikan. Jika pembayaran ditolak, semua Booster dikembalikan."
   },
   "estimate": {
     "label": "Perkiraan pembayaran",

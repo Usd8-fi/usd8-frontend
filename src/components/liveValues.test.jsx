@@ -54,7 +54,7 @@ describe('live values', () => {
 
     const rendersBefore = tooltipRenders.count;
     act(() => vi.advanceTimersByTime(3_000));
-    expect(screen.getByText('Your Insurance Score').parentElement).toHaveTextContent('128600.6');
+    expect(screen.getByText('Your Protection Score').parentElement).toHaveTextContent('128600.6');
     expect(screen.getByText('Your Earnings').nextElementSibling).toHaveTextContent('1.6 USD8');
     expect(tooltipRenders.count).toBe(rendersBefore);
 

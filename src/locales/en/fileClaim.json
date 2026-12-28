@@ -15,10 +15,10 @@
   "requirement": "{symbol} must lose more than 20% of its value against its underlying, measured between its TWAP price immediately before and after the drop. <link>Learn More</link>.",
   "noClaimInIncident": "You have no claim in this incident. Filing has closed, but settlement is permissionless — anyone can settle it.",
   "validation": {
-    "noAvailableScore": "You do not have any available insurance score to spend.",
+    "noAvailableScore": "You do not have any available protection score to spend.",
     "amountExceedsBalance": "The {symbol} amount exceeds your available balance.",
     "enterAmount": "Enter the {symbol} amount you want to claim for.",
-    "enterScore": "Enter the insurance score you want to spend."
+    "enterScore": "Enter the protection score you want to spend."
   },
   "holdingRequirement": {
     "blocks": "{blocks} blocks before the incident.",
@@ -59,12 +59,12 @@
     "fileClaim": "File Claim"
   },
   "metric": {
-    "insuredTokenEscrowed": "Insured Token Escrowed",
+    "insuredTokenEscrowed": "Protected Token Escrowed",
     "claimBondEscrowed": "Claim Bond Escrowed",
     "bondFullyRefunded": "Will be fully refunded",
     "bondNotRefunded": "Will not be refunded: conditions not met",
-    "insuranceScoreToSpend": "Insurance Score to Spend",
-    "effectiveScoreAfterBoosters": "Effective insurance score after boosters {score}, ",
+    "insuranceScoreToSpend": "Protection Score to Spend",
+    "effectiveScoreAfterBoosters": "Effective protection score after boosters {score}, ",
     "scoreCommitted": "{percent} of all score committed",
     "boostersEscrowed": "Boosters Escrowed",
     "loadingBoostersTaken": "Loading boosters taken into account",
@@ -96,20 +96,20 @@
   "submissionStatus": "Claim submission status",
   "form": {
     "tokenAmountLabel": "{symbol} Amount",
-    "tokenAmountHelpLabel": "About insured token amount",
+    "tokenAmountHelpLabel": "About protected token amount",
     "tokenAmountHelp": "You must have held {symbol} for at least {holding} Eligibility uses your lowest balance over that window, so tokens acquired later do not count. If that balance is zero you are not eligible and your claim bond is forfeited.",
-    "tokenAmountInput": "Insured {symbol} amount",
+    "tokenAmountInput": "Protected {symbol} amount",
     "availableWithPeriod": "{amount} available.",
     "available": "{amount} available",
     "claimBond": "Claim Bond",
     "claimBondHelpLabel": "About claim bond",
     "claimBondHelp": "A 10 USD8 anti-spam bond is required to file. It will not be returned if you are not eligible for a claim.",
-    "scoreLabel": "Insurance Score to Spend",
-    "scoreHelpLabel": "About insurance score to spend",
+    "scoreLabel": "Protection Score to Spend",
+    "scoreHelpLabel": "About protection score to spend",
     "scoreHelp": "Requested score spend. Settlement caps it to your available score, and score is spent only if an eligible payout is accepted.",
     "boostersLabel": "Boosters to Escrow",
     "boostersHelpLabel": "About boosters to escrow",
-    "boostersHelp": "Optional. Boosters must meet the same pre-incident holding requirement as the insured token: {holding} Only eligible boosters increase payout weight and are burned on acceptance. Excess boosters are returned. Declining returns all boosters."
+    "boostersHelp": "Optional. Boosters must meet the same pre-incident holding requirement as the protected token: {holding} Only eligible boosters increase payout weight and are burned on acceptance. Excess boosters are returned. Declining returns all boosters."
   },
   "estimate": {
     "label": "Estimated Payout",

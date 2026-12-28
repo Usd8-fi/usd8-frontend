@@ -35,24 +35,24 @@ Murray Rothbard (1926–1995), người sáng lập và là nhà lý luận chí
 
 USD8 bắt nguồn từ đề xuất triết học của [chủ nghĩa tư bản vô chính phủ](https://en.wikipedia.org/wiki/Anarcho-capitalism), trong đó một xã hội tự nguyện sẽ dùng các công ty bảo hiểm và tổ chức tư nhân để thay thế những dịch vụ thiết yếu vốn do bộ máy nhà nước tập trung cung cấp. Trong hệ thống này, các động lực được sắp đặt cẩn thận nhờ chủ nghĩa tư bản và lý thuyết trò chơi, để xã hội vẫn vận hành được mà không cần chính quyền trung ương.
 
-Chúng tôi điều chỉnh mô hình này cho phù hợp với crypto, nhằm bổ sung mảnh ghép cuối cùng còn thiếu cho DeFi và toàn bộ hệ sinh thái crypto. USD8 sẽ phục vụ hai mục đích chính: làm bảo hiểm để bù đắp tổn thất cho người dùng, và làm cơ chế thực thi trật tự để thu hồi tài sản bị hack.
+Chúng tôi điều chỉnh mô hình này cho phù hợp với crypto, nhằm bổ sung mảnh ghép cuối cùng còn thiếu cho DeFi và toàn bộ hệ sinh thái crypto. USD8 sẽ phục vụ hai mục đích chính: làm cơ chế bảo vệ để bù đắp tổn thất cho người dùng, và làm cơ chế thực thi trật tự để thu hồi tài sản bị hack.
 
   
   
   
   
 
-## Bảo hiểm {#the-insurance}
+## Bảo vệ {#the-insurance}
 
-USD8 cung cấp [bảo hiểm miễn phí](./defi-insurance.md) cho người dùng DeFi dựa trên điểm bảo hiểm, vốn được tính từ lịch sử sử dụng USD8 của họ. Phạm vi bảo hiểm bao gồm nhiều token DeFi đã được đội ngũ của chúng tôi và các đối tác bảo mật bên thứ ba thẩm định. Bạn dùng USD8 càng nhiều, mức bảo hiểm càng cao. Nếu bất kỳ token DeFi nào được bảo hiểm giảm giá mạnh (hiện tại là 20%), người dùng có thể yêu cầu bồi thường tối đa 80% giá trị.
+USD8 cung cấp [cơ chế bảo vệ miễn phí](./defi-insurance.md) cho người dùng DeFi dựa trên điểm bảo vệ, vốn được tính từ lịch sử sử dụng USD8 của họ. Phạm vi bảo vệ bao gồm nhiều token DeFi đã được đội ngũ của chúng tôi và các đối tác bảo mật bên thứ ba thẩm định. Bạn dùng USD8 càng nhiều, mức bảo vệ càng cao. Nếu bất kỳ token DeFi nào được bảo vệ giảm giá mạnh (hiện tại là 20%), người dùng có thể yêu cầu bồi thường tối đa 80% giá trị.
 
-Khoản chi trả thực tế phụ thuộc vào lịch sử nắm giữ USD8 của người dùng so với những người yêu cầu bồi thường khác, và vào quy mô pool bảo hiểm.
+Khoản chi trả thực tế phụ thuộc vào lịch sử nắm giữ USD8 của người dùng so với những người yêu cầu bồi thường khác, và vào quy mô pool bảo vệ.
 
-Tiền chi trả đến từ các [pool bảo hiểm](cover-pools.md) của USD8 — những vault công khai với nhiều loại tài sản khác nhau, có phần thưởng lấy từ doanh thu ngân quỹ của USD8. Bất kỳ LP nào nạp vào pool bảo hiểm đều nhận lợi suất stablecoin bằng USD8, nhưng tài sản trong pool có thể được dùng để bù đắp các khoản tổn thất phát sinh.
+Tiền chi trả đến từ các [pool bảo vệ](cover-pools.md) của USD8 — những vault công khai với nhiều loại tài sản khác nhau, có phần thưởng lấy từ doanh thu ngân quỹ của USD8. Bất kỳ LP nào nạp vào pool bảo vệ đều nhận lợi suất stablecoin bằng USD8, nhưng tài sản trong pool có thể được dùng để bù đắp các khoản tổn thất phát sinh.
 
-Hệ thống bảo hiểm này đáng chú ý vì:
+Hệ thống bảo vệ này đáng chú ý vì:
 
-1.  Đây là hình thức bảo hiểm đầu tiên trong ngành, miễn phí cho mọi người dùng USD8, cả trước đây lẫn hiện tại.
+1.  Đây là hình thức bảo vệ đầu tiên trong ngành, miễn phí cho mọi người dùng USD8, cả trước đây lẫn hiện tại.
 2.  Nó mở ra một nguồn lợi suất mới bằng stablecoin cho những tài sản vốn ít có nguồn sinh lời, như wBTC, hay cả các altcoin như AAVE, LINK, UNI... giúp khai thác hiệu quả vốn tốt hơn.
 
   

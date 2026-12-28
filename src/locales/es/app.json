@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8 no está desplegado en la red seleccionada."
   },
   "score": {
-    "loadFailed": "No se pudo cargar la puntuación de seguro. Vuelve a intentarlo para ver tu puntuación disponible.",
-    "refreshFailed": "No se pudo actualizar la puntuación de seguro. Vuelve a intentarlo para ver tu puntuación disponible al día.",
-    "unavailableForClaim": "La puntuación de seguro no está disponible. Vuelve a cargarla antes de presentar una reclamación.",
+    "loadFailed": "No se pudo cargar la puntuación de protección. Vuelve a intentarlo para ver tu puntuación disponible.",
+    "refreshFailed": "No se pudo actualizar la puntuación de protección. Vuelve a intentarlo para ver tu puntuación disponible al día.",
+    "unavailableForClaim": "La puntuación de protección no está disponible. Vuelve a cargarla antes de presentar una reclamación.",
     "retry": "Reintentar puntuación"
   },
   "data": {
@@ -78,10 +78,10 @@
     "tokenNotEnabled": "Este token no está habilitado para reclamaciones en la red seleccionada.",
     "tokenNoLongerEnabled": "{symbol} ya no está habilitado para nuevas reclamaciones en {network}.",
     "invalidBoosterAmount": "Introduce una cantidad válida de Boosters.",
-    "insuredAmountPositive": "La cantidad de tokens asegurados debe ser mayor que cero.",
-    "scorePositive": "La puntuación de seguro a gastar debe ser mayor que cero.",
+    "insuredAmountPositive": "La cantidad de tokens protegidos debe ser mayor que cero.",
+    "scorePositive": "La puntuación de protección a gastar debe ser mayor que cero.",
     "incidentChanged": "El incidente activo ha cambiado. Actualiza sus detalles antes de presentar una reclamación.",
-    "insufficientUsd8ForAmountAndBond": "No tienes suficiente USD8 para cubrir la cantidad asegurada y la fianza de reclamación.",
+    "insufficientUsd8ForAmountAndBond": "No tienes suficiente USD8 para cubrir la cantidad protegida y la fianza de reclamación.",
     "insufficientUsd8ForBond": "No tienes suficiente USD8 para la fianza de reclamación.",
     "verifyingIncident": "Verificando el incidente en el TEE. Si es la primera reclamación, puede tardar varios minutos. Espera, por favor.",
     "checkingPriceDrop": "Comprobando si hay una caída de precio que cumpla los requisitos.",

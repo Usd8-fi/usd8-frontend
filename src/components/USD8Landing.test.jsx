@@ -48,6 +48,58 @@ const USD8_POOL = {
   assets: '1',
 };
 
+describe('landing hero', () => {
+  const tokens = () => [...document.querySelectorAll('.landing-hero-tokens img')].map((image) => image.alt);
+
+  it('shows a plain picture until the explainer is clicked, then plays it, then returns to the picture', () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    render(<USD8Landing />);
+    expect(document.querySelector('.landing-hero video')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '1-Min Video Explainer' }));
+    const video = screen.getByLabelText('1-Min Video Explainer');
+    expect(video).toHaveAttribute('src', './assets/video/usd8-explainer.mp4');
+    expect(video.controls).toBe(true);
+    expect(play).toHaveBeenCalledTimes(1);
+    fireEvent.ended(video);
+    expect(screen.getByRole('button', { name: '1-Min Video Explainer' })).toBeInTheDocument();
+    play.mockRestore();
+  });
+
+  it('counts and shows only the tokens protected on chain', () => {
+    render(<USD8Landing insuredTokenStates={{
+      usd8: { enabled: true, maxCoverageBps: 8000n },
+      'aave-sgho': { enabled: true, maxCoverageBps: 8000n },
+      'sky-susds': { enabled: false, maxCoverageBps: 8000n },
+    }} />);
+    expect(screen.getByRole('heading', { level: 1, name: 'The stablecoin that protects DeFi.' })).toBeInTheDocument();
+    expect(screen.getByText('2 tokens in protection with more to come')).toBeInTheDocument();
+    expect(tokens()).toEqual(['USD8', 'sGHO']);
+  });
+
+  it('simulates a claim from each token row, already set to that token', () => {
+    render(<USD8Landing insuredTokenStates={{
+      usd8: { enabled: true, maxCoverageBps: 8000n },
+      'aave-sgho': { enabled: true, maxCoverageBps: 7000n },
+    }} />);
+    expect(screen.getAllByRole('button', { name: /^Simulate Claim for/ })).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Simulate Claim for sGHO' }));
+    const dialog = screen.getByRole('dialog', { name: 'Simulate Claim for sGHO' });
+    expect(within(dialog).getByText('B. Loss Cap (70%)')).toBeInTheDocument();
+    expect(within(dialog).queryByRole('combobox')).toBeNull();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close claim simulator' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('spins while the list loads and claims nothing when it is unavailable', () => {
+    const { rerender } = render(<USD8Landing poolLoading />);
+    expect(screen.getByRole('status', { name: 'Loading protected tokens' })).toBeInTheDocument();
+    rerender(<USD8Landing />);
+    expect(screen.queryByRole('status', { name: 'Loading protected tokens' })).toBeNull();
+    expect(screen.queryByText(/tokens in protection/)).toBeNull();
+    expect(tokens()).toEqual([]);
+  });
+});
+
 describe('USD8 landing navigation', () => {
   it('shows the connected network beside the shortened wallet address', () => {
     render(
@@ -100,14 +152,9 @@ describe('USD8 landing navigation', () => {
     expect(within(footerNav).getByRole('link', { name: 'Anti-Scam Check' })).toHaveAttribute('href', './docs/branding.html#anti-scam-check');
     expect(within(footerNav).getByRole('link', { name: 'Anti-Scam Check' })).toHaveAttribute('target', '_blank');
     expect(within(footerNav).getByRole('link', { name: 'Docs' })).toHaveAttribute('href', './docs/');
-    const videoLink = within(footerNav).getByRole('link', { name: '1-Min Video Explainer' });
-    expect(videoLink).toHaveAttribute('href', 'https://x.com/usd8_fi/status/2123476354700079544');
-    expect(footerNav.children[0].firstElementChild).toBe(videoLink);
-    fireEvent.click(videoLink);
-    const videoDialog = screen.getByRole('dialog', { name: '1-Min Video Explainer' });
-    expect(videoDialog.querySelector('video')).toHaveAttribute('src', './assets/video/usd8-explainer.mp4');
-    fireEvent.click(within(videoDialog).getByRole('button', { name: 'Close video' }));
-    expect(screen.queryByRole('dialog', { name: '1-Min Video Explainer' })).not.toBeInTheDocument();
+    // The explainer plays in the hero, so the footer does not repeat it.
+    expect(footerNav.children[0]).toHaveTextContent(/^DocsGitHubTelegramX\.com$/);
+    expect(screen.getByRole('button', { name: '1-Min Video Explainer' })).toBeInTheDocument();
     expect(within(footerNav).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Usd8-fi/usd8-core');
     expect(within(footerNav).getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/+e84i2oYk1ao1MTk1');
     expect(within(footerNav).getByRole('link', { name: 'X.com' })).toHaveAttribute('href', 'https://x.com/usd8_fi');
@@ -145,16 +192,16 @@ describe('USD8 landing navigation', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
     expect(screen.queryByRole('navigation', { name: 'USD8 products' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Free Insurance Score', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('Earn free insurance score every block by holding USD8 or sUSD8.')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'File Insurance Claims', level: 1 })).toBeInTheDocument();
-    expect(screen.getByText('Use your insurance score to file a claim if an insured token drops more than 20% against its underlying asset.', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Free Protection Score', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('Earn free protection score every block by holding USD8 or sUSD8.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'File Claims', level: 1 })).toBeInTheDocument();
+    expect(screen.getByText('Use your protection score to file a claim if a protected token drops more than 20% against its underlying asset.', { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cover Pools', level: 2 })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About Cover Pools' })).toBeInTheDocument();
-    expect(screen.getByText(/the pool backs insured tokens: if one drops more than 20%/)).toBeInTheDocument();
+    expect(screen.getByText(/the pool backs protected tokens: if one drops more than 20%/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'wstETH Cover Pool' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'White Hat Economy', level: 2 })).toBeInTheDocument();
-    expect(screen.getByText(/The White Hat Economy will launch once USD8 holds a meaningful amount of insured tokens acquired through the claim process\./)).toBeInTheDocument();
+    expect(screen.getByText(/The White Hat Economy will launch once USD8 holds a meaningful amount of protected tokens acquired through the claim process\./)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Learn More' })).toHaveAttribute('href', './docs/white-hat-economy.html');
   });
 
@@ -195,7 +242,7 @@ describe('USD8 landing navigation', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
     expect(screen.getByRole('heading', { name: 'Cover Pools' })).toBeInTheDocument();
-    expect(screen.getByText(/if an insured token suffers a loss, pool deposits may be used to pay claims/)).toBeInTheDocument();
+    expect(screen.getByText(/if a protected token suffers a loss, pool deposits may be used to pay claims/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'risks involved' })).toHaveAttribute('href', './docs/cover-pools.html');
     expect(screen.getByText('wstETH Cover Pool')).toBeInTheDocument();
   });
@@ -237,7 +284,7 @@ describe('USD8 landing navigation', () => {
     unmount();
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    expect(screen.getByRole('heading', { name: 'Free Insurance Score' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Free Protection Score' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Cover Pools' })).toBeInTheDocument();
   });
 
@@ -381,7 +428,7 @@ describe('USD8 landing navigation', () => {
       />,
     );
 
-    expect(screen.getByText('Your Insurance Score').parentElement).toHaveTextContent('7123.9');
+    expect(screen.getByText('Your Protection Score').parentElement).toHaveTextContent('7123.9');
     expect(screen.getByText('Your Available Score').parentElement).toHaveTextContent('7123456.9');
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
     const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
@@ -453,7 +500,7 @@ describe('USD8 landing navigation', () => {
       />,
     );
 
-    const total = screen.getByText('Your Insurance Score').parentElement.querySelector('strong');
+    const total = screen.getByText('Your Protection Score').parentElement.querySelector('strong');
     const available = screen.getByText('Your Available Score').parentElement.querySelector('strong');
     expect(total).toHaveTextContent('0');
     expect(available).toHaveTextContent(total.textContent);
@@ -481,7 +528,7 @@ describe('USD8 landing navigation', () => {
       />,
     );
 
-    const total = screen.getByText('Your Insurance Score').parentElement;
+    const total = screen.getByText('Your Protection Score').parentElement;
     const available = screen.getByText('Your Available Score').parentElement;
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
     const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
@@ -523,7 +570,7 @@ describe('USD8 landing navigation', () => {
       />,
     );
 
-    const total = screen.getByText('Your Insurance Score').parentElement;
+    const total = screen.getByText('Your Protection Score').parentElement;
     const available = screen.getByText('Your Available Score').parentElement;
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
     const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
@@ -550,7 +597,7 @@ describe('USD8 landing navigation', () => {
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
     const rate = usd8Card.querySelector('.insurance-asset-rate');
     expect(rate.previousElementSibling.tagName).toBe('HEADER');
-    expect(rate).toHaveTextContent(/^Insurance Score Rate\?/);
+    expect(rate).toHaveTextContent(/^Protection Score Rate\?/);
     const value = rate.querySelector('.insurance-asset-rate-value strong');
     expect(value).toHaveTextContent('3 per USD8 per day');
     expect(value.querySelector('small')).toHaveTextContent('per USD8 per day');
@@ -635,7 +682,7 @@ describe('USD8 landing navigation', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} scoreMaturitySeconds={604_800}
       scoreRatesPerTokenPerDay={{ usd8: '1', savings: '0.1' }} />);
 
-    expect(screen.getByRole('button', { name: 'About total insurance score' })).toHaveTextContent('?');
+    expect(screen.getByRole('button', { name: 'About total protection score' })).toHaveTextContent('?');
     const scoreRateHelp = screen.getAllByRole('button', { name: 'About score rate' });
     expect(scoreRateHelp).toHaveLength(2);
     expect(scoreRateHelp[0].closest('.insurance-asset-rate')).toHaveTextContent('1 per USD8 per day');
@@ -647,7 +694,7 @@ describe('USD8 landing navigation', () => {
       name: 'You get 0.1 score per day for every sUSD8 you hold. Rewarded every block.',
     })).toBeInTheDocument();
     expect(screen.getByRole('tooltip', {
-      name: 'Your total insurance score earned across all holdings. Score updates may be delayed by around 13–19 minutes while Ethereum blocks finalize.',
+      name: 'Your total protection score earned across all holdings. Score updates may be delayed by around 13–19 minutes while Ethereum blocks finalize.',
     })).toBeInTheDocument();
     expect(screen.getByRole('tooltip', { name: /score becomes available to use after 7 days, minus any score already spent on claims/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About available score' })).toHaveTextContent('?');
@@ -656,7 +703,7 @@ describe('USD8 landing navigation', () => {
     expect(screen.getByRole('tooltip', { name: /treasury yield[\s\S]*kept small compared with USD8's supply/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About your earnings in wstETH Cover Pool' })).toHaveTextContent('?');
     expect(screen.getByRole('tooltip', {
-      name: 'Earnings are paid in USD8, not wstETH. Earnings are not exposed to insurance claims and can be withdrawn at any time.',
+      name: 'Earnings are paid in USD8, not wstETH. Earnings are not exposed to claims and can be withdrawn at any time.',
     })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About how full wstETH Cover Pool is' })).toHaveTextContent('?');
   });
@@ -664,10 +711,10 @@ describe('USD8 landing navigation', () => {
   it('does not say paid in USD8, not USD8 on the USD8 cover pool', () => {
     render(<USD8Landing wallet={wallet} pools={[...POOLS, USD8_POOL]} />);
     expect(screen.getByRole('tooltip', {
-      name: 'Earnings are paid in USD8. Earnings are not exposed to insurance claims and can be withdrawn at any time.',
+      name: 'Earnings are paid in USD8. Earnings are not exposed to claims and can be withdrawn at any time.',
     })).toBeInTheDocument();
     expect(screen.getByRole('tooltip', {
-      name: 'Earnings are paid in USD8, not wstETH. Earnings are not exposed to insurance claims and can be withdrawn at any time.',
+      name: 'Earnings are paid in USD8, not wstETH. Earnings are not exposed to claims and can be withdrawn at any time.',
     })).toBeInTheDocument();
     expect(screen.queryByText(/not USD8/)).toBeNull();
   });
@@ -686,7 +733,7 @@ describe('Free insurance table', () => {
       />,
     );
 
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
     expect(within(table).getByRole('button', { name: 'File claim for usd8' })).toBeInTheDocument();
     expect(within(table).getByText('75.5%')).toBeInTheDocument();
     expect(within(table).queryByRole('button', { name: 'File claim for test-msloss' })).not.toBeInTheDocument();
@@ -715,14 +762,14 @@ describe('Free insurance table', () => {
   it('fails closed instead of showing static coverage when insurance state is missing', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
-    expect(screen.getByRole('button', { name: 'About insured token' })).toBeInTheDocument();
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
+    expect(screen.getByRole('button', { name: 'About protected token' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'About max coverage' })).toBeInTheDocument();
     expect(screen.getByText(/asset eligible for a claim after a covered loss incident/i)).toBeInTheDocument();
     expect(within(table).queryAllByText('80%')).toHaveLength(0);
     expect(within(table).queryByRole('button', { name: /file claim for/i })).not.toBeInTheDocument();
     expect(screen.getByText(/current onchain maximum reimbursement for each listed token/i)).toBeInTheDocument();
-    expect(screen.getByText(/actual payout depends on the user's insurance score and cover pool limits/i)).toBeInTheDocument();
+    expect(screen.getByText(/actual payout depends on the user's protection score and cover pool limits/i)).toBeInTheDocument();
   });
 
   it('uses the insured-token sUSD8 artwork for the savings vault card', () => {
@@ -808,7 +855,7 @@ describe('Free insurance table', () => {
       />,
     );
 
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
     expect(within(table).getByText('Max Coverage')).toBeInTheDocument();
     expect(within(table).getByRole('columnheader', { name: 'Claim' })).toBeInTheDocument();
     expect(within(table).getAllByRole('button', { name: /file claim/i }).length).toBeGreaterThan(0);
@@ -888,7 +935,7 @@ describe('Free insurance table', () => {
   it('omits Lido stETH from the insured-token list', () => {
     render(<USD8Landing wallet={wallet} pools={POOLS} />);
 
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
     expect(within(table).queryByText('Lido stETH')).not.toBeInTheDocument();
   });
 });

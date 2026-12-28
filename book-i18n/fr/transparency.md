@@ -11,7 +11,7 @@ L’administrateur peut effectuer des réglages système tels que :
 
 Le Timelock gère les réglages système sensibles :
 - ajouter ou retirer des administrateurs, ou remplacer le timelock
-- configurer les pools, les tokens assurés, le calcul du score, les oracles, les délais liés aux incidents et aux sorties, les cautions de demande et les signataires TEE
+- configurer les pools, les tokens protégés, le calcul du score, les oracles, les délais liés aux incidents et aux sorties, les cautions de demande et les signataires TEE
 - gérer les stratégies de la trésorerie (Treasury) et la répartition des revenus
 - appeler endBetaMode, de façon définitive, ce qui désactive les mises à niveau et les corrections de règlement propres à la bêta
 
@@ -26,14 +26,14 @@ La bêta comporte quelques garde-fous supplémentaires, qui donnent à l’admin
 Ces deux privilèges seront supprimés à la fin de la bêta.
 
 
-## Assurance DeFi {#defi-insurance}
-L’assurance DeFi est gratuite pour tous les utilisateurs d’USD8/sUSD8 ; le montant de l’indemnisation peut toutefois varier selon le score d’assurance des demandeurs et le plafond de taille du pool de couverture.
+## Protection DeFi {#defi-insurance}
+La protection DeFi est gratuite pour tous les utilisateurs d’USD8/sUSD8 ; le montant de l’indemnisation peut toutefois varier selon le score de protection des demandeurs et le plafond de taille du pool de couverture.
 
 Nous avons conçu un processus qui laisse aux utilisateurs la liberté d’accepter ou de refuser l’indemnisation si elle n’est pas à la hauteur de leurs attentes.
 
 
 ## Pool de couverture {#cover-pool}
-Les pools de couverture sont plus risqués, car ils servent à couvrir les demandes. Notre équipe examine soigneusement chaque token que nous assurons pour réduire ce risque autant que possible ; voir [Comment réduisez-vous le risque pour les LP des pools de couverture ?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
+Les pools de couverture sont plus risqués, car ils servent à couvrir les demandes. Notre équipe examine soigneusement chaque token que nous protégeons pour réduire ce risque autant que possible ; voir [Comment réduisez-vous le risque pour les LP des pools de couverture ?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
 
 Les LP des pools de couverture doivent avoir conscience de ce risque.
 

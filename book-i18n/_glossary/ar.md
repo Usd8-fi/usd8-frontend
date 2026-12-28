@@ -11,9 +11,10 @@ Typography: Western digits 0-9 and "." decimals exactly as English; Arabic punct
 - **APY → "العائد السنوي"** (labels and prose). The usual Arabic rendering of annual percentage yield in Arabic finance/earn copy; a bare Latin "APY" inside RTL Arabic UI reads as an untranslated leftover. Windowed label: "العائد السنوي ({window})".
 - **7D / 30D toggles → "7 أيام" / "30 يومًا"**: short, grammatical (3–10 take the plural أيام, 11–99 take يومًا), no unfamiliar abbreviation on a tappable button.
 - **TVL → "القيمة المقفلة"** in the small stat label (short form of the standard "إجمالي القيمة المقفلة (TVL)" used by Arabic crypto media).
-- **Claim → "مطالبة"** (تقديم مطالبة، صاحب المطالبة، ضمان المطالبة): the standard Arabic insurance term (مطالبة تأمينية).
-- **Payout / Reimbursement → "التعويض"**: Arabic insurance wording for the money paid out on a claim.
-- **Insurance Score → "نقاط التأمين"** (score alone: "النقاط"): reads as an earned balance; "درجة" would sound like a grade/rating.
+- **Claim → "مطالبة"** (تقديم مطالبة، صاحب المطالبة، ضمان المطالبة): the standard Arabic word for a compensation claim; never add "تأمينية" (USD8 is not called insurance).
+- **Payout / Reimbursement → "التعويض"**: the usual Arabic word for the money paid out on a claim. "Insurance payout(s)" is simply "التعويض" / "التعويضات"; "insurance claims" is simply "المطالبات".
+- **Protection, not insurance.** The USD8 feature is never called insurance. DeFi Protection → "حماية DeFi" (feminine: "حماية DeFi مجانية"، "الحماية وحدها تكتفي…"); protected token → "الرمز المحمي" (pl. "الرموز المحمية"; indefinite "رمز محمي" / "رموزًا محمية"; "للرمز المحمي"); to protect a token → "يحمي" ("كل رمز نحميه"، "تحمي رموز DeFi"); "am I still protected?" → "هل ما زلت محميًا؟"; offering protection → "توفير الحماية". "تأمين" stays only for real insurers (philosophy.md: "شركات التأمين"). Heading ids such as {#defi-insurance}, {#insured-tokens}, {#insurance-payout-limit}, file names, the DefiInsurance contract and the "DeFi Insurance" address-table label stay unchanged.
+- **Protection Score → "نقاط الحماية"** (score alone: "النقاط"): reads as an earned balance; "درجة" would sound like a grade/rating.
 - **Cover Pool → "مجمع التغطية"** (pl. مجمعات التغطية; "مجمع تغطية wstETH"): "مجمع" is the established Arabic DeFi word for pool (مجمع السيولة).
 - **Booster → "معزِّز"** (pl. معززات): natural Arabic noun for a boost item.
 - **Cooldown → "فترة الانتظار"** ("بدء فترة الانتظار", "في فترة الانتظار"): plain and unambiguous; "فترة التهدئة" is a calque.
@@ -27,12 +28,12 @@ Typography: Western digits 0-9 and "." decimals exactly as English; Arabic punct
 | --- | --- |
 | Cover Pool / Cover Pools | مجمع التغطية / مجمعات التغطية |
 | Cover Pool limit | سقف مجمع التغطية |
-| Insurance Payout Limit | سقف التعويضات التأمينية |
+| Payout Limit | سقف التعويضات |
 | Cover Pool LP | مزوّد السيولة في مجمع التغطية |
 | Cover Pool budget (simulator) | ميزانية مجمعات التغطية |
-| Insurance Score | نقاط التأمين |
+| Protection Score | نقاط الحماية |
 | Available score | النقاط المتاحة |
-| Score to spend | نقاط التأمين المستخدمة |
+| Score to spend | نقاط الحماية المستخدمة |
 | Score Rate | معدل النقاط ("{rate} لكل {unit} يوميًا") |
 | Score weight | وزن النقاط |
 | Booster / Boosters | معزز / معززات |
@@ -55,7 +56,7 @@ Typography: Western digits 0-9 and "." decimals exactly as English; Arabic punct
 | Reimbursement | التعويض (estimated: التعويض التقديري) |
 | Loss cap | سقف الخسارة |
 | Loss value | قيمة الخسارة |
-| Insured Token | الرمز المؤمَّن (pl. الرموز المؤمَّنة) |
+| Protected Token | الرمز المحمي (pl. الرموز المحمية) |
 | Max coverage | أقصى تغطية / التغطية القصوى |
 | Escrow / escrowed | احتجاز / محتجز |
 | Forfeit | يتنازل عن (bond: يخسر الضمان) |
@@ -89,7 +90,7 @@ Typography: Western digits 0-9 and "." decimals exactly as English; Arabic punct
 | Block / finalized block | كتلة / كتلة مؤكَّدة نهائيًا |
 | Wallet / network / transaction | محفظة / شبكة / معاملة |
 | Oracle | أوراكل |
-| DeFi Insurance | تأمين DeFi |
+| DeFi Protection | حماية DeFi |
 | Philosophical Roots | الجذور الفلسفية |
 | Transparency | الشفافية |
 | System Stats | إحصاءات النظام |

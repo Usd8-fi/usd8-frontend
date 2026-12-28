@@ -23,13 +23,13 @@ Typography: numbers come from code and keep English formatting ("0.3", "$2250", 
 | Cover Pool / Cover Pools | Pool Proteksi (prose lowercase: pool proteksi) |
 | Cover Pool limit | batas Pool Proteksi |
 | Cover Pool LP | LP Pool Proteksi |
-| Insurance Score | Skor Asuransi (short: skor) |
+| Protection Score | Skor Perlindungan (prose: skor perlindungan; short: skor) |
 | Available score | skor tersedia ("Skor Tersedia Anda") |
-| Score to spend | Skor Asuransi yang Digunakan |
+| Score to spend | Skor Perlindungan yang Digunakan |
 | Score Rate | Laju Skor ("{rate} per USD8 per hari") |
 | Booster / Boosters | Booster |
 | Claim (noun) / File a claim | klaim / Ajukan Klaim |
-| File insurance claims (title) | Ajukan Klaim Asuransi |
+| File claims (title) | Ajukan Klaim |
 | Simulate claim | Simulasi Klaim |
 | Cancel claim | Batalkan Klaim |
 | Claimer / claimant | pengaju klaim |
@@ -47,8 +47,8 @@ Typography: numbers come from code and keep English formatting ("0.3", "$2250", 
 | Payout limit | batas pembayaran |
 | Reimbursement | penggantian |
 | Loss cap / loss value | batas kerugian / nilai kerugian |
-| Insured token | token yang diasuransikan (label: Token Diasuransikan) |
-| Insured (yes/no) | Diasuransikan — "YA, dengan batas" |
+| Protected token | token yang dilindungi (label: Token Dilindungi; before a relative clause: "token dilindungi yang …", to avoid a double "yang") |
+| Protected (yes/no) | Dilindungi — "YA, dengan batas" |
 | Max coverage / coverage | cakupan maksimum (column: Cakupan Maks.) / cakupan |
 | Bond | jaminan |
 | Escrow / escrowed | escrow / di escrow, dititipkan di escrow |
@@ -82,7 +82,7 @@ Typography: numbers come from code and keep English formatting ("0.3", "$2250", 
 | Onchain / Offchain / Open source | on-chain / off-chain / open source |
 | Deployed on network | tersedia ("USD8 tidak tersedia di {network}") |
 | Finalized block / finality | blok final / finalitas |
-| DeFi Insurance | Asuransi DeFi |
+| DeFi Protection | Perlindungan DeFi |
 | Philosophical Roots | Akar Filosofis |
 | Transparency | Transparansi |
 | System Stats | Statistik Sistem |
@@ -93,3 +93,7 @@ Typography: numbers come from code and keep English formatting ("0.3", "$2250", 
 | Learn More | Pelajari lebih lanjut |
 | Retry / Retry Data | Coba Lagi / Muat Ulang Data |
 | Check (booster button) | Cek |
+
+## Protection, not insurance
+
+USD8 no longer calls its feature insurance. Never use "asuransi", "diasuransikan" or "mengasuransikan" for it: Protection Score -> Skor Perlindungan (prose: skor perlindungan), protected token -> token yang dilindungi, DeFi Protection -> Perlindungan DeFi, "tokens we insure" -> "token yang kami lindungi", "am I still insured?" -> "apakah saya masih terlindungi?". "The insurance payout" is just "pembayaran" and "insurance claims" are just "klaim". Cover Pool stays "Pool Proteksi" (the pool name was never "asuransi"). Exceptions that keep the insurance wording: real insurers in philosophy.md ("perusahaan asuransi"), the contract name DefiInsurance, the "DeFi Insurance" row label in addresses.md, and English heading ids such as {#defi-insurance} / {#insured-tokens}.

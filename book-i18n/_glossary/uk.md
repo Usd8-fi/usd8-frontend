@@ -10,11 +10,12 @@ Style: «ви» (lowercase), neutral product tone; «» quotes; apostrophe ’ (
 - **7D / 30D toggle → «7Д» / «30Д»**: the short chart-period convention in Ukrainian trading UIs; fits the small buttons. Label without toggle: «Річна дохідність (30Д)». Tooltip: «за даними 30 дн.».
 - **TVL → «Обсяг пулу»**: the pool card label; plain Ukrainian, no English acronym. «Pool Filled» → «Заповненість».
 - **Cover Pool → «пул покриття»** (pl. пули покриття; «Пул покриття wstETH», «Пул покриття USD8»). «Покриття» is the standard insurance term for coverage; «пул» is established in DeFi.
-- **Insurance Score → «страхові бали»** (plural for an amount; «бал» = point is native Ukrainian). «бали» alone for score. Score Rate → «Нарахування балів»; Score Earned → «Нараховано балів»; available score → «доступні бали».
+- **Protection Score (formerly Insurance Score) → «бали захисту»** (plural for an amount; «бал» = point is native Ukrainian). «бали» alone for score. Score Rate → «Нарахування балів»; Score Earned → «Нараховано балів»; available score → «доступні бали».
 - **Claim → «заявка»** (подати заявку, подання заявки); claimant → «заявник». «Вимога»/«позов» sound legal-adversarial; «заявка» is what Ukrainian insurers' apps use for a payout request.
 - **Settle / Settlement → «врегулювати / врегулювання»**: the Ukrainian insurance term («врегулювання збитків»). Settlement root → «корінь врегулювання (settlement root)».
 - **Windows → «строк»** (строк подання заявок, строк врегулювання, строк виплати, строк оскарження): legal Ukrainian for a deadline period; «вікно» is a calque.
 - **Cooldown → «період очікування»**; Start Cooldown (button) → «Запросити виведення» (what the user actually does; short). Holding period / requirement → «період утримання» / «вимога щодо утримання».
+- **No insurance wording for USD8 → «захист»**: the feature is never called «страхування»/«страховка», tokens and users are never «застраховані», and «страхові» is not used for points, payouts, claims or incidents. Protected token → «захищений токен»; "am I still protected?" → «Чи я досі під захистом?»; "tokens we protect" → «токени, які ми беремо під захист»; "insurance payout(s)/claims" → just «виплати» / «виплати за заявками» / «заявки». DeFi Protection → «Захист у DeFi» (masculine: «Захист у DeFi безкоштовний», «Сам лише захист…»). «Страхові компанії» stays only in the anarcho-capitalism sentence in philosophy.md (real insurers). Heading ids like {#insured-tokens}/{#defi-insurance}, the file name defi-insurance.md, the contract DefiInsurance and the address-table label "DeFi Insurance" stay unchanged.
 - **Treasury → «скарбниця»** (native word, used for DAO treasuries); contract name stays «Treasury».
 
 ## Term list
@@ -23,8 +24,9 @@ Style: «ви» (lowercase), neutral product tone; «» quotes; apostrophe ’ (
 | --- | --- |
 | Cover Pool / Cover Pools | пул покриття / пули покриття |
 | Cover Pool LP / depositor | LP пулів покриття / вкладник |
-| Insurance Score | страхові бали (concept: страховий бал) |
-| Score to spend | страхові бали до списання |
+| Protection Score | бали захисту (concept: бал захисту) |
+| Score to spend | бали захисту до списання |
+| DeFi Protection | захист у DeFi (title: Захист у DeFi; free protection: безкоштовний захист) |
 | Booster | бустер (NFT-бустер) |
 | Claim / file a claim | заявка / подати заявку |
 | Claimant | заявник |
@@ -36,9 +38,9 @@ Style: «ви» (lowercase), neutral product tone; «» quotes; apostrophe ’ (
 | Accept / decline payout | прийняти виплату / відмовитися від виплати |
 | Return tokens | повернути токени |
 | Reimbursement / loss cap | відшкодування / ліміт відшкодування |
-| Insured token | застрахований токен |
+| Protected token | захищений токен (pl. захищені токени) |
 | Max coverage | максимальне покриття (column: Макс. покриття) |
-| Insurance Payout Limit / Cover Pool limit | ліміт страхових виплат / ліміт пулу покриття |
+| Payout Limit / Cover Pool limit | ліміт виплат / ліміт пулу покриття |
 | Incident | інцидент |
 | Underlying asset | базовий актив |
 | Deposit / deposit cap | внести, депозит / ліміт депозитів |

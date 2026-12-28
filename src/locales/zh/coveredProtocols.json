@@ -1,12 +1,12 @@
 {
-  "tableLabel": "受保代币",
+  "tableLabel": "受保障代币",
   "columns": {
-    "insuredToken": "受保代币",
-    "insuredTokenHelpLabel": "关于受保代币",
-    "insuredTokenHelp": "发生受保损失事件后可申请理赔的资产，须符合保险积分和理赔规则。",
+    "insuredToken": "受保障代币",
+    "insuredTokenHelpLabel": "关于受保障代币",
+    "insuredTokenHelp": "发生保障范围内的损失事件后可申请理赔的资产，须符合保障积分和理赔规则。",
     "maxCoverage": "最高赔付比例",
     "maxCoverageHelpLabel": "关于最高赔付比例",
-    "maxCoverageHelp": "各代币当前在链上设定的最高赔付比例。实际赔付取决于用户的保险积分和承保池赔付上限。",
+    "maxCoverageHelp": "各代币当前在链上设定的最高赔付比例。实际赔付取决于用户的保障积分和保障池赔付上限。",
     "claim": "理赔"
   },
   "openTokenSite": "在{token}官网打开",

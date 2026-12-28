@@ -5,6 +5,11 @@
     "switchNetwork": "{network} ağına geç",
     "retryData": "Verileri Yenile"
   },
+  "hero": {
+    "title": "DeFi'yi koruyan stablecoin.",
+    "tokens": "{count} token koruma altında, yenileri yolda",
+    "tokensLoading": "Korunan token'lar yükleniyor"
+  },
   "wallet": {
     "connect": "Cüzdan Bağla",
     "connecting": "Bağlanıyor...",
@@ -14,7 +19,6 @@
     "homeLabel": "USD8 alt bilgi ana sayfa bağlantısı",
     "navLabel": "Alt bilgi",
     "videoExplainer": "1 dakikalık tanıtım videosu",
-    "closeVideo": "Videoyu kapat",
     "docs": "Belgeler",
     "auditReport": "Denetim Raporu",
     "addresses": "Adresler",
@@ -30,19 +34,19 @@
     "openSourceWithDataTime": "Tüm kodlar açık kaynak. Veriler {time} itibarıyla"
   },
   "score": {
-    "title": "Ücretsiz Sigorta Puanı",
-    "intro": "USD8 veya sUSD8 tutarak her blokta ücretsiz sigorta puanı kazanın.",
-    "total": "Sigorta Puanınız",
-    "totalHelpLabel": "Toplam sigorta puanı hakkında",
-    "totalHelp": "Tüm varlıklarınızdan kazandığınız toplam sigorta puanı. Ethereum blokları kesinleşirken puan güncellemeleri yaklaşık 13–19 dakika gecikebilir.",
-    "loading": "Sigorta puanı yükleniyor",
+    "title": "Ücretsiz Koruma Puanı",
+    "intro": "USD8 veya sUSD8 tutarak her blokta ücretsiz koruma puanı kazanın.",
+    "total": "Koruma Puanınız",
+    "totalHelpLabel": "Toplam koruma puanı hakkında",
+    "totalHelp": "Tüm varlıklarınızdan kazandığınız toplam koruma puanı. Ethereum blokları kesinleşirken puan güncellemeleri yaklaşık 13–19 dakika gecikebilir.",
+    "loading": "Koruma puanı yükleniyor",
     "loadingNote": "Biraz sürebilir…",
     "cooldownIn": "+{amount} puan {duration} sonra kullanılabilir",
     "cooldownAfterHolding": "+{amount} puan elde tutma süresi dolunca kullanılabilir",
     "holdingPeriod": "elde tutma süresinden"
   },
   "asset": {
-    "scoreEarningRate": "Sigorta Puanı Oranı",
+    "scoreEarningRate": "Koruma Puanı Oranı",
     "scoreRateValue": "Günde {unit} başına {rate}",
     "scoreRateLoading": "Puan oranı yükleniyor",
     "scoreRateHelpLabel": "Puan oranı hakkında",
@@ -69,8 +73,8 @@
     "withdraw": "Çek"
   },
   "claims": {
-    "title": "Sigorta Tazminatı Talep Edin",
-    "intro": "Sigortalı bir token dayanak varlığına göre %20'den fazla değer kaybederse, sigorta puanınızı kullanarak tazminat talebinde bulunun.",
+    "title": "Tazminat Talep Edin",
+    "intro": "Korunan bir token dayanak varlığına göre %20'den fazla değer kaybederse, koruma puanınızı kullanarak tazminat talebinde bulunun.",
     "available": "Kullanılabilir Puanınız",
     "availableHelpLabel": "Kullanılabilir puan hakkında",
     "availableHelp": "Kazandığınız puan {duration} sonra kullanılabilir hâle gelir; taleplerde harcadığınız puan bundan düşülür."
@@ -78,12 +82,12 @@
   "coverPools": {
     "title": "Teminat Havuzları",
     "helpLabel": "Teminat Havuzları hakkında",
-    "help": "Bir havuzun token'ını (ör. wstETH) yatırın ve USD8 hazinesinin kazancından USD8 cinsinden getiri elde edin. Karşılığında havuz, sigortalı token'ları güvence altına alır: Bunlardan biri %20'den fazla düşer ve bir olay açılırsa geçerli talepler havuz varlıklarından ödenir; her olayda kullanılabilecek tutar havuzun belirli bir payıyla sınırlıdır. Çekimlerde 7 günlük bekleme süresi vardır ve çekilmeyi bekleyen varlıklar da talepleri karşılamaya devam eder.",
-    "warning": "Sigortalı token'ları güvence altına almak ve getiri kazanmak için bir Teminat Havuzuna yatırın. Yıllık getiriler yüksek olabilir ama dikkat: Sigortalı bir token kayba uğrarsa havuza yatırılan varlıklar talepleri ödemek için kullanılabilir. <link>İlgili riskleri</link> anladığınızdan emin olun."
+    "help": "Bir havuzun token'ını (ör. wstETH) yatırın ve USD8 hazinesinin kazancından USD8 cinsinden getiri elde edin. Karşılığında havuz, korunan token'ları güvence altına alır: Bunlardan biri %20'den fazla düşer ve bir olay açılırsa geçerli talepler havuz varlıklarından ödenir; her olayda kullanılabilecek tutar havuzun belirli bir payıyla sınırlıdır. Çekimlerde 7 günlük bekleme süresi vardır ve çekilmeyi bekleyen varlıklar da talepleri karşılamaya devam eder.",
+    "warning": "Korunan token'ları güvence altına almak ve getiri kazanmak için bir Teminat Havuzuna yatırın. Yıllık getiriler yüksek olabilir ama dikkat: Korunan bir token kayba uğrarsa havuza yatırılan varlıklar talepleri ödemek için kullanılabilir. <link>İlgili riskleri</link> anladığınızdan emin olun."
   },
   "whiteHat": {
     "title": "Beyaz Şapka Ekonomisi",
-    "message": "Beyaz Şapka Ekonomisi, USD8 talep süreci yoluyla anlamlı miktarda sigortalı token biriktirdiğinde hayata geçecek. <link>Daha Fazla Bilgi</link>."
+    "message": "Beyaz Şapka Ekonomisi, USD8 talep süreci yoluyla anlamlı miktarda korunan token biriktirdiğinde hayata geçecek. <link>Daha Fazla Bilgi</link>."
   },
   "pool": {
     "apyWindowLabel": "Yıllık getiri dönemi: {pool}",
@@ -104,8 +108,8 @@
     "depositLoading": "Yatırımınız yükleniyor",
     "earnings": "Kazancınız",
     "earningsHelpLabel": "Kazancınız hakkında: {pool}",
-    "earningsHelp": "Kazançlar {asset} olarak değil, USD8 olarak ödenir. Kazançlar sigorta taleplerinden etkilenmez ve istediğiniz zaman çekilebilir.",
-    "earningsHelpUsd8": "Kazançlar USD8 olarak ödenir. Kazançlar sigorta taleplerinden etkilenmez ve istediğiniz zaman çekilebilir.",
+    "earningsHelp": "Kazançlar {asset} olarak değil, USD8 olarak ödenir. Kazançlar taleplerden etkilenmez ve istediğiniz zaman çekilebilir.",
+    "earningsHelpUsd8": "Kazançlar USD8 olarak ödenir. Kazançlar taleplerden etkilenmez ve istediğiniz zaman çekilebilir.",
     "actions": {
       "deposit": "Yatır",
       "withdraw": "Çek",

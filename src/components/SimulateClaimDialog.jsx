@@ -86,14 +86,13 @@ function SliderField({ id, label, helpLabel, help, value, onChange, max, step, p
 
 export default function SimulateClaimDialog({
   onClose,
-  insuredTokens = [],
+  token = null,
   pools = [],
 }) {
   const { t } = useTranslation();
   const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
   const [claimedValue, setClaimedValue] = useState('2000');
   const [weight, setWeight] = useState('85');
-  const [tokenId, setTokenId] = useState(insuredTokens[0]?.id ?? '');
   const [params, setParams] = useState({ payoutBps: DEFAULT_PAYOUT_BPS, feeShareBps: DEFAULT_FEE_SHARE_BPS, live: false });
 
   useEffect(() => {
@@ -105,8 +104,7 @@ export default function SimulateClaimDialog({
     return () => { cancelled = true; };
   }, []);
 
-  // Coverage is a per-token setting, read from the chosen insured token.
-  const token = insuredTokens.find((entry) => entry.id === tokenId) ?? insuredTokens[0];
+  // Coverage is a per-token setting, read from the token whose button was pressed.
   const coverageBps = token?.maxCoverageBps ?? 8000;
   const insuredAddress = token?.address ?? '';
   const poolInputs = useMemo(() => pools.filter((pool) => pool.balance > 0n && pool.price > 0n), [pools]);
@@ -128,6 +126,10 @@ export default function SimulateClaimDialog({
     });
   }, [insuredAddress, claimedValue, coverageBps, weightPercent, poolInputs, params]);
 
+  const title = token
+    ? t('coveredProtocols.actions.actionFor', { action: t('simulateClaim.title'), token: token.symbol })
+    : t('simulateClaim.title');
+
   // Slider tops out ~20% above the live claimant budget; typing a larger value still works.
   const claimantBudgetNumber = Number(formatUnits(result.claimantBudgetUsd, 18));
   const claimedMax = Math.max(1_000, Math.ceil((claimantBudgetNumber * 1.2) / 100) * 100);
@@ -140,35 +142,19 @@ export default function SimulateClaimDialog({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={t('simulateClaim.title')}
+        aria-label={title}
       >
         <button className="app-dialog-close" type="button" aria-label={t('simulateClaim.close')} onClick={onClose}>×</button>
-        <h2 className="file-claim-title"><span>{t('simulateClaim.title')}</span></h2>
+        <h2 className="file-claim-title">
+          {token?.iconSrc ? <img src={token.iconSrc} alt="" /> : null}
+          <span>{title}</span>
+        </h2>
         <p className="file-claim-requirement">
           {t('simulateClaim.intro')}
         </p>
 
         <div className="claim-simulator-layout">
           <div className="claim-simulator-inputs">
-            {insuredTokens.length ? (
-              <div className="claim-simulator-field">
-                <span className="metric-label-with-help">
-                  <label htmlFor="claim-simulator-token">{t('simulateClaim.insuredToken.label')}</label>
-                  <InfoTooltip ariaLabel={t('simulateClaim.insuredToken.helpLabel')} floating>
-                    {t('simulateClaim.insuredToken.help')}
-                  </InfoTooltip>
-                </span>
-                <select
-                  id="claim-simulator-token"
-                  value={token?.id ?? ''}
-                  onChange={(event) => setTokenId(event.target.value)}
-                >
-                  {insuredTokens.map((entry) => (
-                    <option key={entry.id} value={entry.id}>{entry.symbol}</option>
-                  ))}
-                </select>
-              </div>
-            ) : null}
             <SliderField
               id="claim-simulator-value"
               label={t('simulateClaim.lossValue.label')}

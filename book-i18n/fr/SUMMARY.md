@@ -2,7 +2,7 @@
 
 - [USD8](usd8.md)
 - [Racines philosophiques](philosophy.md)
-- [Assurance DeFi](defi-insurance.md)
+- [Protection DeFi](defi-insurance.md)
 - [Pools de couverture](cover-pools.md)
 - [White Hat Economy](white-hat-economy.md)
 - [FAQ](faqs.md)

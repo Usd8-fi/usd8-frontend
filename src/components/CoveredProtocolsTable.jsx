@@ -1,5 +1,4 @@
 import { UNKNOWN_VALUE } from '../lib/units.js';
-import { Fragment } from 'react';
 // Token icons (not protocol logos), from each issuer's app or the Curve/CoinGecko token lists.
 // Raster icons stay separate cached files; base64-inlining them would add
 // incompressible data to the public page's first-load JS.
@@ -222,15 +221,7 @@ export default function CoveredProtocolsTable({
   )), insuredTokenStates);
 
   return (
-    <Fragment>
-      {onSimulate ? (
-        <div className="covered-protocols-toolbar">
-          <button className="covered-protocols-simulate-link" type="button" onClick={onSimulate}>
-            {t('coveredProtocols.simulateClaim')}
-          </button>
-        </div>
-      ) : null}
-      <div className="landing-table-shell">
+    <div className="landing-table-shell">
         <table
           className="cover-table covered-protocols-table covered-protocols-table--claims"
           aria-label={t('coveredProtocols.tableLabel')}
@@ -289,22 +280,33 @@ export default function CoveredProtocolsTable({
               </span>
             </td>
             <td className="table-action-cell covered-protocols-action-cell">
-              <AvailabilityAction
-                unavailableReason={fileClaimUnavailableReason}
-                className={`dashboard-action-button dashboard-table-action-button${actionPhase === FILE_CLAIM ? '' : ' dashboard-table-action-button--claim-status'}`}
-                type="button"
-                onClick={() => onFileClaim?.(row)}
-                aria-label={actionAriaLabel}
-              >
-                {actionLabel}
-              </AvailabilityAction>
+              <div className="covered-protocols-actions">
+                {onSimulate && insuranceState?.enabled ? (
+                  <button
+                    className="dashboard-action-button dashboard-table-simulate-button"
+                    type="button"
+                    onClick={() => onSimulate(row)}
+                    aria-label={t('coveredProtocols.actions.actionFor', { action: t('coveredProtocols.simulateClaim'), token: row.symbol })}
+                  >
+                    {t('coveredProtocols.simulateClaim')}
+                  </button>
+                ) : null}
+                <AvailabilityAction
+                  unavailableReason={fileClaimUnavailableReason}
+                  className={`dashboard-action-button dashboard-table-action-button${actionPhase === FILE_CLAIM ? '' : ' dashboard-table-action-button--claim-status'}`}
+                  type="button"
+                  onClick={() => onFileClaim?.(row)}
+                  aria-label={actionAriaLabel}
+                >
+                  {actionLabel}
+                </AvailabilityAction>
+              </div>
             </td>
           </tr>
           );
         })}
       </tbody>
         </table>
-      </div>
-    </Fragment>
+    </div>
   );
 }

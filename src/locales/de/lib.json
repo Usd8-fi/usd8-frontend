@@ -60,7 +60,7 @@
     "existingWithdrawalRequest": "Bitte schließen Sie die laufende Abhebung ab, bevor Sie eine neue starten.",
     "withdrawalAmountsUnavailable": "Die Abhebungsbeträge sind nicht verfügbar. Klicken Sie auf „Daten neu laden“, um fortzufahren.",
     "noEarnings": "Keine Erträge zum Abheben.",
-    "depositsPausedForIncident": "Solange Versicherungsvorfall #{incident} aktiv ist, sind Einzahlungen vorübergehend gesperrt. Versuchen Sie es erneut, sobald der Vorfall abgeschlossen ist.",
+    "depositsPausedForIncident": "Solange Vorfall #{incident} aktiv ist, sind Einzahlungen vorübergehend gesperrt. Versuchen Sie es erneut, sobald der Vorfall abgeschlossen ist.",
     "exceedsCapacity": "Diese Einzahlung übersteigt die verbleibende Kapazität des Cover Pools. Sie können höchstens {amount} {symbol} einzahlen.",
     "full": "Der Cover Pool ist voll und nimmt keine weiteren {symbol}-Einzahlungen an.",
     "waitingForEstimate": "Warten auf eine gültige Schätzung des Abhebungsbetrags.",

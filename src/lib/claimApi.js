@@ -102,7 +102,7 @@ function validJobId(value) {
 
 function resumableJobKey(operation, chainId, registry, module, identity, attempt = '') {
   return ['claim-job', operation, chainId, canonicalAddress(registry, 'Registry').toLowerCase(),
-    canonicalAddress(module, 'insurance contract').toLowerCase(), identity, attempt];
+    canonicalAddress(module, 'protection contract').toLowerCase(), identity, attempt];
 }
 
 function rememberedJob(key) {
@@ -182,10 +182,10 @@ function validateAuthorization(payload, expected) {
     throw new Error('Claim service returned an authorization for another Registry.');
   }
   if (!sameAddress(artifact.defiInsurance, expected.defiInsurance)) {
-    throw new Error('Claim service returned an authorization for another insurance contract.');
+    throw new Error('Claim service returned an authorization for another protection contract.');
   }
   if (!sameAddress(artifact.insuredToken, expected.insuredToken)) {
-    throw new Error('Claim service returned an authorization for another insured token.');
+    throw new Error('Claim service returned an authorization for another protected token.');
   }
   if (!Number.isSafeInteger(artifact.referenceBlock) || artifact.referenceBlock <= 0) {
     throw new Error('Claim service returned an invalid reference block.');
@@ -468,7 +468,7 @@ async function prepareSettlementUncached(incidentId, {
         'settlements',
         chainId,
         canonicalAddress(registry, 'Registry').toLowerCase(),
-        canonicalAddress(defiInsurance, 'insurance contract').toLowerCase(),
+        canonicalAddress(defiInsurance, 'protection contract').toLowerCase(),
         incidentIdText,
         expectedRoot.toLowerCase(),
       ].join('/');
@@ -589,7 +589,7 @@ export async function checkIncidentOpen(insuredToken, {
   onStatus,
 } = {}) {
   if (!claimApiConfigured) throw new Error(t('lib.claimService.notConfigured'));
-  const canonicalToken = canonicalAddress(insuredToken, 'insured token');
+  const canonicalToken = canonicalAddress(insuredToken, 'protected token');
   const expected = { chainId, registry, defiInsurance, insuredToken: canonicalToken };
   let advisory = validAdvisory(previousAdvisory, expected);
   const busyMessage = () => advisoryBusyMessage(validAdvisory(advisory, expected));
@@ -635,7 +635,7 @@ export async function prepareIncidentOpen(insuredToken, {
   onStatus,
 } = {}) {
   if (!claimApiConfigured) throw new Error(t('lib.claimService.notConfigured'));
-  const canonicalToken = canonicalAddress(insuredToken, 'insured token');
+  const canonicalToken = canonicalAddress(insuredToken, 'protected token');
   const expected = { chainId, registry, defiInsurance, insuredToken: canonicalToken };
   let advisory = validAdvisory(previousAdvisory, expected);
   const busyMessage = () => advisoryBusyMessage(validAdvisory(advisory, expected));

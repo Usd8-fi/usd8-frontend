@@ -121,12 +121,12 @@ describe('shared text-link styling', () => {
     expect(appStyles).toMatch(/\.usd8-dialog-amount small,[\s\S]*?\.claim-status-step small \{[\s\S]*?font-size: var\(--font-small\);/);
     expect(appStyles).toMatch(/\.landing-section-title \{[\s\S]*?font-size: var\(--font-large\);\s+font-weight: 200;/);
     expect(appStyles).toMatch(/\.cover-pool-warning,\s+\.white-hat-economy-message \{\s+width: 100%;/);
-    expect(appStyles).toMatch(/\.landing-header::before \{[\s\S]*?width: 100vw;[\s\S]*?height: 159px;[\s\S]*?background: #1d1d1d;/);
+    expect(appStyles).toMatch(/\.landing-top-band \{[\s\S]*?width: 100vw;[\s\S]*?background: linear-gradient\(/);
     expect(appStyles).toMatch(/\.insurance-assets \{[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
     expect(appStyles).toMatch(/\.cover-pool-card \{[\s\S]*?width: 100%;/);
     expect(appStyles).toMatch(/\.cover-pool-card \+ \.cover-pool-card \{\s+margin-top: 112px;/);
     expect(appStyles).toMatch(/\.cover-pool-card header img \{[\s\S]*?top: -32px;[\s\S]*?width: 64px;[\s\S]*?height: 64px;/);
-    expect(appStyles).toMatch(/\.free-insurance-page > \.landing-section-title:first-child \{[\s\S]*?margin-top: 172px;/);
+    expect(appStyles).toMatch(/\.free-insurance-page > \.landing-section-title:first-child \{\s+margin-top: 86px;/);
     expect(appStyles).not.toMatch(/\.cover-pool-actions > \.action-button-shell:nth-child\(3\)\s*\{[^}]*width:/);
     expect(`${appStyles}\n${docsStyles}`).not.toMatch(/#(?:dc9900|cd9d34|b8892c|f2c158|d2a137|eab308)/i);
     expect(appStyles).toMatch(/\.landing-wallet-button,[\s\S]*?background: var\(--button\);\s+color: var\(--link-inverse\);/);

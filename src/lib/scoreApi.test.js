@@ -182,7 +182,7 @@ describe('fetchInsuranceScore', () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 503 });
 
     await expect(fetchInsuranceScore('0x1111111111111111111111111111111111111111', { chainId: 11155111 }))
-      .rejects.toThrow('Insurance Score is temporarily unavailable');
+      .rejects.toThrow('Protection Score is temporarily unavailable');
   });
 });
 

@@ -60,7 +60,7 @@
     "existingWithdrawalRequest": "新しい引き出しを始める前に、既存の引き出しリクエストを完了してください。",
     "withdrawalAmountsUnavailable": "引き出し額を取得できません。「データを再取得」を押してから続けてください。",
     "noEarnings": "引き出せる収益はありません。",
-    "depositsPausedForIncident": "保険インシデント#{incident}の対応中は、預け入れを一時停止しています。インシデントの確定後に再度お試しください。",
+    "depositsPausedForIncident": "インシデント#{incident}の対応中は、預け入れを一時停止しています。インシデントの確定後に再度お試しください。",
     "exceedsCapacity": "この預け入れはカバープールの残り容量を超えています。預け入れできるのは最大{amount} {symbol}です。",
     "full": "カバープールが上限に達しているため、これ以上{symbol}を預け入れできません。",
     "waitingForEstimate": "有効な引き出し見積もりを待っています。",

@@ -4,7 +4,7 @@
 
 USD8 là một stablecoin được bảo chứng 1:1 bằng USDC.
 
-USD8 ra đời để sửa lại cơ chế khuyến khích đang lệch lạc trong DeFi hiện nay, với 2 chức năng chính: [Bảo hiểm DeFi miễn phí](./defi-insurance.md) và [Kinh tế Mũ trắng](./white-hat-economy.md). Bạn có thể đọc thêm về [nền tảng triết lý](./philosophy.md) của chúng tôi.
+USD8 ra đời để sửa lại cơ chế khuyến khích đang lệch lạc trong DeFi hiện nay, với 2 chức năng chính: [Bảo vệ DeFi miễn phí](./defi-insurance.md) và [Kinh tế Mũ trắng](./white-hat-economy.md). Bạn có thể đọc thêm về [nền tảng triết lý](./philosophy.md) của chúng tôi.
 
 
 ## Vì sao chọn USD8 {#why-usd8}
@@ -13,15 +13,15 @@ USD8 ra đời để sửa lại cơ chế khuyến khích đang lệch lạc tr
 | --- | --- | --- |
 | Giá trị ổn định | <span class="comparison-yes" aria-label="Có">✓</span><br><small>Bảo chứng 1:1 bằng USDC</small> | <span class="comparison-yes" aria-label="Có">✓</span> |
 | Cơ hội sinh lợi suất | <span class="comparison-yes" aria-label="Có">✓</span> | <span class="comparison-yes" aria-label="Có">✓</span> |
-| Bản thân stablecoin được bảo hiểm | <span class="comparison-yes" aria-label="Có">✓</span><br><small>Giới hạn theo pool bảo hiểm</small> | <span class="comparison-no" aria-label="Không">✕</span> |
-| Bảo hiểm cho các token DeFi được chọn khác | <span class="comparison-yes" aria-label="Có">✓</span> | <span class="comparison-no" aria-label="Không">✕</span> |
+| Bản thân stablecoin được bảo vệ | <span class="comparison-yes" aria-label="Có">✓</span><br><small>Giới hạn theo pool bảo vệ</small> | <span class="comparison-no" aria-label="Không">✕</span> |
+| Bảo vệ các token DeFi được chọn khác | <span class="comparison-yes" aria-label="Có">✓</span> | <span class="comparison-no" aria-label="Không">✕</span> |
 | Góp phần ngăn chặn các vụ hack DeFi trong tương lai | <span class="comparison-yes" aria-label="Có">✓</span><br><small>Thông qua Kinh tế Mũ trắng</small> | <span class="comparison-no" aria-label="Không">✕</span> |
 
 ## Cách sử dụng USD8 {#how-to-use-usd8}
 
-Người dùng DeFi ưa an toàn: chỉ cần nắm giữ USD8 hoặc dùng USD8 để sinh lợi suất là bạn được bảo hiểm DeFi miễn phí cho nhiều token và vị thế DeFi, kể cả chính USD8.
+Người dùng DeFi ưa an toàn: chỉ cần nắm giữ USD8 hoặc dùng USD8 để sinh lợi suất là bạn được bảo vệ miễn phí cho nhiều token và vị thế DeFi, kể cả chính USD8.
 
-Người săn APY cao, chấp nhận rủi ro lớn: nạp vào các pool bảo hiểm của USD8 để nhận APY cao, đồng thời đứng ra bảo chứng cho hệ thống bảo hiểm DeFi.
+Người săn APY cao, chấp nhận rủi ro lớn: nạp vào các pool bảo vệ của USD8 để nhận APY cao, đồng thời đứng ra bảo chứng cho cơ chế bảo vệ DeFi.
 
 ## Onchain + mã nguồn mở {#onchain--open-sourced}
 Hệ thống USD8 gồm hai phần, onchain và offchain, toàn bộ mã nguồn đều mở. Phần onchain tuân theo thông lệ chung của DeFi: các thiết lập nhạy cảm phải đi qua timelock. Phần offchain dùng TEE chạy thuật toán mã nguồn mở để tính toán, và bất kỳ ai cũng có thể kiểm chứng kết quả.

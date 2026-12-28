@@ -474,7 +474,7 @@ describe('App', () => {
   it('shows zero wallet-specific values while disconnected', () => {
     render(<App />);
 
-    expect(screen.getByText('Your Insurance Score').parentElement).toHaveTextContent('0.0');
+    expect(screen.getByText('Your Protection Score').parentElement).toHaveTextContent('0.0');
     expect(screen.getByText('Your Available Score').nextElementSibling).toHaveTextContent('0.0');
 
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
@@ -544,7 +544,7 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
     const firstClaim = screen.getByRole('button', { name: 'File claim for usd8' });
     const secondClaim = screen.getByRole('button', { name: 'File claim for susd8' });
 
@@ -630,7 +630,7 @@ describe('App', () => {
 
     render(<App />);
 
-    expect(screen.getAllByRole('status', { name: 'Loading insurance score' })).toHaveLength(4);
+    expect(screen.getAllByRole('status', { name: 'Loading protection score' })).toHaveLength(4);
     expect(screen.getAllByRole('status', { name: 'Loading wallet balance' })).toHaveLength(2);
     const usd8Card = screen.getByRole('heading', { name: 'USD8' }).closest('article');
     const savingsCard = screen.getByRole('heading', { name: 'USD8 Protected Savings (sUSD8)' }).closest('article');
@@ -663,17 +663,17 @@ describe('App', () => {
     render(<App />);
 
     const warning = await screen.findByRole('alert', { name: 'Notification' });
-    const total = screen.getByText('Your Insurance Score').parentElement.querySelector('strong');
+    const total = screen.getByText('Your Protection Score').parentElement.querySelector('strong');
     const available = screen.getByText('Your Available Score').parentElement.querySelector('strong');
     expect(total).toHaveTextContent('0');
     expect(available).toHaveTextContent(total.textContent);
     expect(available).not.toHaveTextContent('—');
-    expect(warning).toHaveTextContent('Insurance Score could not be loaded. Retry to get your available score.');
+    expect(warning).toHaveTextContent('Protection Score could not be loaded. Retry to get your available score.');
     expect(within(warning).getByRole('button', { name: 'Retry Score' })).toBeEnabled();
 
     fireEvent.click(await screen.findByRole('button', { name: /Claim Open.*for test-msloss/ }));
     const dialog = await screen.findByRole('dialog', { name: 'File claim for msLOSS' });
-    const scoreField = within(dialog).getByLabelText('Insurance Score to Spend').closest('.file-claim-field');
+    const scoreField = within(dialog).getByLabelText('Protection Score to Spend').closest('.file-claim-field');
     expect(within(scoreField).getByText('0.00 available')).toBeInTheDocument();
     expect(within(scoreField).queryByText('— available')).not.toBeInTheDocument();
   });
@@ -1204,7 +1204,7 @@ describe('App', () => {
     const dialog = await screen.findByRole('dialog', { name: 'Claim Status for msLOSS' });
     await within(dialog).findByText(`10 base units of ${payoutAsset}`);
     expect(within(dialog).getByText(
-      'Effective insurance score after boosters 1650, 31% of all score committed',
+      'Effective protection score after boosters 1650, 31% of all score committed',
     )).toBeInTheDocument();
     // Once settled, the score shown is what accepting spends (the enclave row), not the filed 2,000.
     expect(within(dialog).getByText(/^1,?500$/)).toBeInTheDocument();
@@ -1561,9 +1561,9 @@ describe('App', () => {
 
     render(<App />);
 
-    const total = screen.getByText('Your Insurance Score').parentElement;
+    const total = screen.getByText('Your Protection Score').parentElement;
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalled());
-    expect(within(total).getByRole('status', { name: 'Loading insurance score' })).toBeInTheDocument();
+    expect(within(total).getByRole('status', { name: 'Loading protection score' })).toBeInTheDocument();
     expect(total).toHaveTextContent('May take a while…');
     expect(total).not.toHaveTextContent('100.0');
 
@@ -1673,7 +1673,7 @@ describe('App', () => {
       '0x0000000000000000000000000000000000000002',
       expect.objectContaining({ chainId: 11155111 }),
     ));
-    const total = screen.getByText('Your Insurance Score').parentElement;
+    const total = screen.getByText('Your Protection Score').parentElement;
     await waitFor(() => expect(total).toHaveTextContent('222.0'));
 
     await act(async () => oldRefresh.resolve(tokenScore('111', '30000000000000000000')));
@@ -1717,8 +1717,8 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalledTimes(2));
-    const total = screen.getByText('Your Insurance Score').parentElement;
-    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading insurance score' })).not.toBeInTheDocument());
+    const total = screen.getByText('Your Protection Score').parentElement;
+    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading protection score' })).not.toBeInTheDocument());
     const scoreAfterRefresh = total.textContent;
 
     await new Promise((resolve) => window.setTimeout(resolve, 1_100));
@@ -1765,8 +1765,8 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalledTimes(2));
-    const total = screen.getByText('Your Insurance Score').parentElement;
-    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading insurance score' })).not.toBeInTheDocument());
+    const total = screen.getByText('Your Protection Score').parentElement;
+    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading protection score' })).not.toBeInTheDocument());
     expect(total).toHaveTextContent('0.0');
 
     await new Promise((resolve) => window.setTimeout(resolve, 1_100));
@@ -1777,7 +1777,7 @@ describe('App', () => {
   it('starts a provisional score simulation when the finalized score API is unavailable', async () => {
     mocks.account.address = '0x8ca72D405CFa5128f2623AAB437A8741c57983a7';
     mocks.account.isConnected = true;
-    mocks.fetchInsuranceScore.mockRejectedValue(new Error('Insurance Score is temporarily unavailable'));
+    mocks.fetchInsuranceScore.mockRejectedValue(new Error('Protection Score is temporarily unavailable'));
     const mintTimestampMilliseconds = Date.now() - 60_000;
     mocks.fetchLandingChainData.mockResolvedValueOnce({
       balances: { usdc: '0', usd8: '1000', savings: '0', coverAsset: '0', poolShares: '0' },
@@ -1792,8 +1792,8 @@ describe('App', () => {
     render(<App />);
 
     await waitFor(() => expect(mocks.fetchInsuranceScore).toHaveBeenCalledTimes(1));
-    const total = screen.getByText('Your Insurance Score').parentElement;
-    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading insurance score' })).not.toBeInTheDocument());
+    const total = screen.getByText('Your Protection Score').parentElement;
+    await waitFor(() => expect(within(total).queryByRole('status', { name: 'Loading protection score' })).not.toBeInTheDocument());
     expect(total).toHaveTextContent('60.0');
 
     await new Promise((resolve) => window.setTimeout(resolve, 1_100));
@@ -2056,7 +2056,7 @@ describe('App', () => {
     fireEvent.click(submit);
 
     expect(availabilityTooltip(submit)).toHaveTextContent(
-      'Deposits are temporarily unavailable while insurance incident #1 is active. Try again after the incident is finalized.',
+      'Deposits are temporarily unavailable while incident #1 is active. Try again after the incident is finalized.',
     );
     expect(mocks.writeContractAsync).not.toHaveBeenCalled();
   });
@@ -2200,7 +2200,7 @@ describe('App', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Withdraw Earnings' }));
 
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalledTimes(2));
-    const table = screen.getByRole('table', { name: 'Insured tokens' });
+    const table = screen.getByRole('table', { name: 'Protected tokens' });
     expect(within(table).getByRole('button', { name: 'File claim for usd8' })).toBeInTheDocument();
     expect(await screen.findByText(/Transaction confirmed/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View transaction' })).toHaveAttribute('href', expect.stringContaining('/tx/0xaaaa'));
@@ -2716,8 +2716,8 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: /Claim Open .* for test-msloss/ }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for msLOSS' });
-    fireEvent.change(within(dialog).getByLabelText('Insured msLOSS amount'), { target: { value: '10' } });
-    fireEvent.change(within(dialog).getByLabelText('Insurance Score to Spend'), { target: { value: '25' } });
+    fireEvent.change(within(dialog).getByLabelText('Protected msLOSS amount'), { target: { value: '10' } });
+    fireEvent.change(within(dialog).getByLabelText('Protection Score to Spend'), { target: { value: '25' } });
     fireEvent.change(within(dialog).getByLabelText('Boosters to Escrow'), { target: { value: '3' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
@@ -2799,8 +2799,8 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: /Claim Open .* for test-msloss/ }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for msLOSS' });
-    fireEvent.change(within(dialog).getByLabelText('Insured msLOSS amount'), { target: { value: '10' } });
-    fireEvent.change(within(dialog).getByLabelText('Insurance Score to Spend'), { target: { value: '25' } });
+    fireEvent.change(within(dialog).getByLabelText('Protected msLOSS amount'), { target: { value: '10' } });
+    fireEvent.change(within(dialog).getByLabelText('Protection Score to Spend'), { target: { value: '25' } });
     fireEvent.change(within(dialog).getByLabelText('Boosters to Escrow'), { target: { value: '2' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
@@ -2858,8 +2858,8 @@ describe('App', () => {
     await act(async () => {});
     fireEvent.click(screen.getByRole('button', { name: 'File claim for usd8' }));
     const dialog = await screen.findByRole('dialog', { name: 'File claim for USD8' });
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('100'));
-    fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('100'));
+    fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
     expect(await within(dialog).findByText(/busy\. Stale check; display only\./)).toBeInTheDocument();
     expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument();
@@ -2886,8 +2886,8 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: 'File claim for usd8' }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('128600'));
-    fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('128600'));
+    fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
     expect(await screen.findByText(/No qualifying >20% price drop was detected/)).toBeInTheDocument();
@@ -2921,12 +2921,12 @@ describe('App', () => {
     fireEvent.click(claim);
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
     expect(within(dialog).getByRole('heading', { name: 'File a Claim' })).toBeInTheDocument();
-    expect(within(dialog).queryByRole('combobox', { name: 'Insured token' })).not.toBeInTheDocument();
-    expect(within(dialog).getByLabelText('Insured USD8 amount')).toBeInTheDocument();
+    expect(within(dialog).queryByRole('combobox', { name: 'Protected token' })).not.toBeInTheDocument();
+    expect(within(dialog).getByLabelText('Protected USD8 amount')).toBeInTheDocument();
     expect(within(dialog).queryByRole('combobox', { name: 'Approximate incident age' })).not.toBeInTheDocument();
     expect(within(dialog).queryByRole('note')).not.toBeInTheDocument();
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('128600'));
-    fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('128600'));
+    fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
     const submit = within(dialog).getByRole('button', { name: 'File Claim' });
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
@@ -3009,7 +3009,7 @@ describe('App', () => {
     const startClaim = async () => {
       fireEvent.click(await screen.findByRole('button', { name: 'File claim for usd8' }));
       const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-      fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+      fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
       const submit = within(dialog).getByRole('button', { name: 'File Claim' });
       fireEvent.click(submit);
       return { dialog, submit };
@@ -3076,7 +3076,7 @@ describe('App', () => {
     const startClaim = async () => {
       fireEvent.click(await screen.findByRole('button', { name: 'File claim for usd8' }));
       const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-      fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+      fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
       fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
       return dialog;
     };
@@ -3118,7 +3118,7 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(await screen.findByRole('button', { name: 'File claim for usd8' }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+    fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
@@ -3147,7 +3147,7 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: 'File claim for usd8' }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('128600'));
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('128600'));
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
@@ -3179,8 +3179,8 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: 'File claim for usd8' }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('128600'));
-    fireEvent.change(within(dialog).getByLabelText('Insured USD8 amount'), { target: { value: '1' } });
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('128600'));
+    fireEvent.change(within(dialog).getByLabelText('Protected USD8 amount'), { target: { value: '1' } });
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
@@ -3285,11 +3285,11 @@ describe('App', () => {
     await waitFor(() => expect(mocks.fetchLandingChainData).toHaveBeenCalled());
     fireEvent.click(screen.getByRole('button', { name: 'File claim for usd8' }));
     const dialog = screen.getByRole('dialog', { name: 'File claim for USD8' });
-    await waitFor(() => expect(within(dialog).getByLabelText('Insurance Score to Spend')).toHaveValue('128600'));
+    await waitFor(() => expect(within(dialog).getByLabelText('Protection Score to Spend')).toHaveValue('128600'));
     fireEvent.click(within(dialog).getByRole('button', { name: 'File Claim' }));
 
     expect(await within(dialog).findByRole('alert')).toHaveTextContent(
-      'Insufficient USD8 balance for the insured amount and claim bond.',
+      'Insufficient USD8 balance for the protected amount and claim bond.',
     );
     expect(mocks.writeContractAsync).not.toHaveBeenCalled();
     expect(mocks.prepareIncidentOpen).not.toHaveBeenCalled();

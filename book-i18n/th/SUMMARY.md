@@ -2,7 +2,7 @@
 
 - [USD8](usd8.md)
 - [รากฐานทางปรัชญา](philosophy.md)
-- [ประกัน DeFi](defi-insurance.md)
+- [ความคุ้มครอง DeFi](defi-insurance.md)
 - [พูลคุ้มครอง](cover-pools.md)
 - [เศรษฐกิจหมวกขาว](white-hat-economy.md)
 - [คำถามที่พบบ่อย](faqs.md)

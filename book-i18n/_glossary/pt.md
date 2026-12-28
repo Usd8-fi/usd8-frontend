@@ -13,7 +13,7 @@ Typography: numbers come from code and keep English formatting (0.3, never 0,3).
 - **TVL → "TVL"**: standard in Brazilian DeFi; no short native equivalent ("valor total bloqueado" only as an explanation).
 - **Claim → "pedido de indenização"** (short "pedido"); file a claim → "pedir indenização" (button "Pedir indenização"). "Sinistro" is the loss event in Brazilian insurance, and would clash with "incidente"; "reivindicação" is a calque. "Pedir/solicitar indenização" is how Brazilian insurers phrase it.
 - **Payout → "indenização"**: the Brazilian insurance term for the amount paid out. Reimbursement (simulator) also "indenização" for consistency.
-- **Insurance Score → "score de seguro"** (short "score", masculine): Brazilians know "score" from Serasa/credit score; "pontuação" sounds like a loyalty programme. Fixed quantities in prose: "1 ponto de score por dia".
+- **Protection Score → "score de proteção"** (short "score", masculine): Brazilians know "score" from Serasa/credit score; "pontuação" sounds like a loyalty programme. Fixed quantities in prose: "1 ponto de score por dia".
 - **Cover Pool → "pool de cobertura"** (masculine, pl. "pools de cobertura"); named pools "Pool de cobertura de wstETH". "Pool" is standard Brazilian crypto vocabulary (pool de liquidez); never "fundo de cobertura" (= hedge fund). In the tiny SVG box of the APY tooltip the pool target is just "Pool" (the full term does not fit 84 px).
 - **Cooldown → "período de espera"**; the "Start Cooldown" button is **"Solicitar saque"** — how Brazilians describe the step that starts the wait (request withdrawal, then withdraw); the adjacent text names the "Período de espera de 7 dias". In cooldown → "em período de espera"; ready → "saque liberado".
 - **Withdraw → "sacar" / "saque"**; withdraw escrow / return tokens → "retirar (os tokens em custódia)" / button "Retirar tokens" ("devolver" would read as the user giving tokens away).
@@ -27,8 +27,8 @@ Typography: numbers come from code and keep English formatting (0.3, never 0,3).
 | Cover Pool / Cover Pools | pool de cobertura / pools de cobertura (o pool) |
 | Cover Pool limit | limite do pool de cobertura |
 | Cover Pool LP | LP dos pools de cobertura (pl. LPs) |
-| Insurance Score | score de seguro (short: score) |
-| Score to spend | score de seguro a usar |
+| Protection Score | score de proteção (short: score) |
+| Score to spend | score de proteção a usar |
 | Available score | score disponível |
 | Score Rate | taxa de score ("{rate} por USD8 por dia") |
 | Score Weight | peso do score |
@@ -49,13 +49,13 @@ Typography: numbers come from code and keep English formatting (0.3, never 0,3).
 | Finalize payout | concluir indenização |
 | Accept / decline payout | aceitar / recusar indenização |
 | Payout window | prazo de indenização |
-| Insurance Payout Limit | limite de indenização do seguro |
+| Payout Limit | limite de indenização |
 | Reimbursement | indenização |
 | Loss cap | teto de cobertura |
 | Loss value | valor da perda |
 | Max coverage | cobertura máxima (column: Cobertura máx.) |
-| Insured Token | token segurado |
-| Insured (yes/no) | Segurado — "SIM, com limites" |
+| Protected Token | token protegido |
+| Protected (yes/no) | Protegido — "SIM, com limites" |
 | Incident | incidente |
 | Holding requirement / window | requisito de posse / período de posse |
 | Holding period (score) | período de carência |
@@ -96,7 +96,7 @@ Typography: numbers come from code and keep English formatting (0.3, never 0,3).
 | Attestation | atestação |
 | Strategy | estratégia |
 | Upgrade | upgrade (fazer upgrade) |
-| DeFi Insurance | seguro DeFi (title: Seguro DeFi) |
+| DeFi Protection | proteção DeFi (feminine: "a proteção DeFi", "proteção DeFi gratuita"; title: Proteção DeFi) |
 | Philosophical Roots | Raízes filosóficas |
 | Transparency | Transparência |
 | System Stats | Estatísticas do sistema |
@@ -119,3 +119,7 @@ Typography: numbers come from code and keep English formatting (0.3, never 0,3).
 ## Update: private beta boost
 
 The English source now says "3x for private beta" and "at 3x the normal rate … at the end of the beta". Current wording lives in `src/locales/pt/landing.json` (`usd8.flag`) and `notices.json` (`site.message`); it supersedes any "300%"/"x300%" wording above.
+
+## Protection, not insurance
+
+USD8 no longer calls its feature insurance. Never use "seguro", "segurado" or "segurar" for it: Protection Score -> score de proteção, protected token -> token protegido, DeFi Protection -> proteção DeFi (feminine, so fix articles and agreement: "a proteção, sozinha, é reativa"), "tokens we insure" -> "tokens que protegemos". "The insurance payout" is just "a indenização" (payout and claim keep "indenização" / "pedido de indenização", as in the app) and "insurance claims" are just "pedidos". Cover Pool stays "pool de cobertura". Unrelated words stay: "segurança" (security/safety), "enclave seguro" (secure enclave). Exceptions that keep the insurance wording: real insurers in philosophy.md ("seguradoras"), the contract name DefiInsurance, the "DeFi Insurance" row label in addresses.md, and English heading ids such as {#defi-insurance} / {#insured-tokens}.

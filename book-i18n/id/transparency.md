@@ -11,7 +11,7 @@ Admin dapat menjalankan pengaturan sistem seperti
 
 Timelock mengelola pengaturan sistem yang sensitif
 - Menambah/menghapus admin atau mengganti timelock
-- Mengonfigurasi pool, token yang diasuransikan, penilaian skor, oracle, waktu insiden/keluar, jaminan klaim, dan penanda tangan TEE
+- Mengonfigurasi pool, token yang dilindungi, penilaian skor, oracle, waktu insiden/keluar, jaminan klaim, dan penanda tangan TEE
 - Mengelola strategi Treasury dan distribusi pendapatan.
 - Memanggil endBetaMode, yang secara permanen menonaktifkan upgrade dan koreksi penyelesaian khusus beta
 
@@ -26,14 +26,14 @@ Selama beta ada beberapa "roda bantu" pengaman tambahan yang memberi admin dan t
 Keduanya akan dihapus begitu beta berakhir.
 
 
-## Asuransi DeFi {#defi-insurance}
-Asuransi DeFi gratis untuk semua pengguna USD8/sUSD8, tetapi besar pembayarannya bisa berbeda-beda, tergantung skor asuransi para pengaju klaim dan batas ukuran Pool Proteksi.
+## Perlindungan DeFi {#defi-insurance}
+Perlindungan DeFi gratis untuk semua pengguna USD8/sUSD8, tetapi besar pembayarannya bisa berbeda-beda, tergantung skor perlindungan para pengaju klaim dan batas ukuran Pool Proteksi.
 
 Kami merancang prosesnya agar pengguna bebas menerima atau menolak pembayaran jika hasilnya tidak sesuai harapan.
 
 
 ## Pool Proteksi {#cover-pool}
-Pool proteksi lebih berisiko karena dipakai untuk menanggung klaim. Tim kami menyeleksi dengan cermat setiap token yang kami asuransikan untuk menekan risiko sebisa mungkin, lihat [Bagaimana cara Anda mengurangi risiko LP Pool Proteksi?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
+Pool proteksi lebih berisiko karena dipakai untuk menanggung klaim. Tim kami menyeleksi dengan cermat setiap token yang kami lindungi untuk menekan risiko sebisa mungkin, lihat [Bagaimana cara Anda mengurangi risiko LP Pool Proteksi?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
 
 LP Pool Proteksi perlu menyadari risiko ini.
 

@@ -60,7 +60,7 @@
     "existingWithdrawalRequest": "Please finish the existing withdrawal request before starting a new one.",
     "withdrawalAmountsUnavailable": "Withdrawal amounts are unavailable. Retry Data to continue.",
     "noEarnings": "No earnings to withdraw.",
-    "depositsPausedForIncident": "Deposits are temporarily unavailable while insurance incident #{incident} is active. Try again after the incident is finalized.",
+    "depositsPausedForIncident": "Deposits are temporarily unavailable while incident #{incident} is active. Try again after the incident is finalized.",
     "exceedsCapacity": "This deposit exceeds the cover pool's remaining capacity. You can deposit up to {amount} {symbol}.",
     "full": "The cover pool is full and cannot accept additional {symbol} deposits.",
     "waitingForEstimate": "Waiting for a valid withdrawal estimate.",

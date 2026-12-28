@@ -14,9 +14,9 @@
     "notDeployedSelected": "USD8尚未在所选网络上部署。"
   },
   "score": {
-    "loadFailed": "保险积分加载失败，请重试以获取你的可用积分。",
-    "refreshFailed": "保险积分刷新失败，请重试以更新你的可用积分。",
-    "unavailableForClaim": "保险积分暂不可用，请先重新加载再申请理赔。",
+    "loadFailed": "保障积分加载失败，请重试以获取你的可用积分。",
+    "refreshFailed": "保障积分刷新失败，请重试以更新你的可用积分。",
+    "unavailableForClaim": "保障积分暂不可用，请先重新加载再申请理赔。",
     "retry": "重新加载积分"
   },
   "data": {
@@ -37,16 +37,16 @@
     "inProgress": "已有一笔交易正在处理中。"
   },
   "pool": {
-    "noneConfigured": "当前网络未配置承保池。",
-    "fallbackName": "承保池",
+    "noneConfigured": "当前网络未配置保障池。",
+    "fallbackName": "保障池",
     "depositPositive": "存入金额必须大于零。",
     "approveAsset": "请在钱包中授权{symbol}。",
-    "confirmDeposit": "请在钱包中确认存入承保池。",
+    "confirmDeposit": "请在钱包中确认存入保障池。",
     "depositConfirmed": "存入已在{network}上确认。",
     "sharePositive": "请输入大于零的份额数量。",
-    "shareBalanceChanged": "你的承保池份额余额已变化，请刷新金额后重试。",
+    "shareBalanceChanged": "你的保障池份额余额已变化，请刷新金额后重试。",
     "confirmCooldown": "请在钱包中确认冷却申请。",
-    "cooldownStarted": "冷却期已开始。这部分资产将停止产生收益；若承保池在你退出结算前支付理赔，金额可能减少。",
+    "cooldownStarted": "冷却期已开始。这部分资产将停止产生收益；若保障池在你退出结算前支付理赔，金额可能减少。",
     "completeWithdrawal": "请在钱包中确认提取冷却期已满的资产。",
     "withdrawalCompleted": "提取已在{network}上完成。",
     "confirmRewardClaim": "请在钱包中确认领取USD8收益。",
@@ -78,8 +78,8 @@
     "tokenNotEnabled": "该代币在所选网络上暂未开放理赔。",
     "tokenNoLongerEnabled": "{symbol}在{network}上已不再接受新的理赔。",
     "invalidBoosterAmount": "请输入有效的加成卡数量。",
-    "insuredAmountPositive": "受保代币数量必须大于零。",
-    "scorePositive": "使用的保险积分必须大于零。",
+    "insuredAmountPositive": "受保障代币数量必须大于零。",
+    "scorePositive": "使用的保障积分必须大于零。",
     "incidentChanged": "当前理赔事件已变化，请刷新事件详情后再申请理赔。",
     "insufficientUsd8ForAmountAndBond": "USD8余额不足以同时支付申请理赔的数量和理赔保证金。",
     "insufficientUsd8ForBond": "USD8余额不足，无法支付理赔保证金。",
@@ -147,7 +147,7 @@
         "InvalidBoostedScore": "结算中的赔付权重与合格加成卡不符，请刷新赔付详情后重试。",
         "UnauthorizedClaim": "当前钱包无权确认此理赔，请检查已连接的账户并刷新。",
         "ClaimAlreadyResolved": "该理赔已处理完毕，请刷新理赔状态。",
-        "PayoutCapExceeded": "赔付金额超过了承保池剩余的可赔付额度，请刷新赔付详情后重试。"
+        "PayoutCapExceeded": "赔付金额超过了保障池剩余的可赔付额度，请刷新赔付详情后重试。"
       }
     }
   },

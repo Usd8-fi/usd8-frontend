@@ -53,12 +53,12 @@
     "existingWithdrawalRequest": "请先完成现有的提取申请，再发起新的申请。",
     "withdrawalAmountsUnavailable": "提取数量暂不可用，请点击“重新加载数据”后继续。",
     "noEarnings": "暂无可提取的收益。",
-    "depositsPausedForIncident": "保险理赔事件#{incident}处理期间暂停存入，请在该事件完结后重试。",
-    "exceedsCapacity": "本次存入超出承保池剩余容量。你最多可存入{amount} {symbol}。",
-    "full": "承保池已满，无法再存入{symbol}。",
+    "depositsPausedForIncident": "理赔事件#{incident}处理期间暂停存入，请在该事件完结后重试。",
+    "exceedsCapacity": "本次存入超出保障池剩余容量。你最多可存入{amount} {symbol}。",
+    "full": "保障池已满，无法再存入{symbol}。",
     "waitingForEstimate": "正在等待有效的提取估算。",
     "waitingForClaims": "等待理赔完结",
-    "noWithdrawal": "暂无可提取的承保池资产。"
+    "noWithdrawal": "暂无可提取的保障池资产。"
   },
   "claimStage": {
     "claimOpen": "开放申请",

@@ -1,5 +1,6 @@
 import WalletNoticeProvider, { NoticeMessage } from './WalletNotice.jsx';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import coverWsteth from '../assets/cover-wsteth.png';
 import sUsd8Logo from '../assets/sUSD8.svg';
 import usd8Logo from '../assets/usd8Logo.svg';
@@ -12,16 +13,16 @@ import { visibleDecimals } from '../lib/displayAvailableBalance.js';
 import { docsUrl } from '../lib/docsLinks.js';
 import { durationPhrase } from '../lib/durations.js';
 import AvailabilityAction, { CONNECT_WALLET_REASON } from './AvailabilityAction.jsx';
-import CoveredProtocolsTable, { COVERED_PROTOCOL_ROWS } from './CoveredProtocolsTable.jsx';
+import CoveredProtocolsTable, { COVERED_PROTOCOL_ROWS, sortByMaxCoverage } from './CoveredProtocolsTable.jsx';
 import SimulateClaimDialog from './SimulateClaimDialog.jsx';
 import { simulationPools } from '../lib/claimSimulation.js';
 import InfoTooltip from './InfoTooltip.jsx';
 import { getProtocolNetwork, PROTOCOL_CHAIN_ID } from '../lib/networkConfig.js';
+import HeaderPixels from './HeaderPixels.jsx';
 import PercentRing from './PercentRing.jsx';
 import LoadingSpinner, { MetricValue } from './LoadingSpinner.jsx';
 import LanguagePicker from './LanguagePicker.jsx';
 import SiteNotice from './SiteNotice.jsx';
-import { useDialogFocus } from './useDialogFocus.js';
 import { getLanguage, poolDisplayName, useTranslation } from '../lib/i18n.js';
 
 
@@ -156,31 +157,9 @@ function WalletButton({ wallet }) {
 
 
 export const EXPLAINER_VIDEO_URL = './assets/video/usd8-explainer.mp4';
-export const EXPLAINER_VIDEO_POSTER = './assets/video/usd8-explainer-poster.jpg';
-export const EXPLAINER_VIDEO_POST = 'https://x.com/usd8_fi/status/2123476354700079544';
-
-// Plays the 1-minute explainer in place, so the footer link needs no second click.
-function ExplainerVideoDialog({ onClose }) {
-  const { t } = useTranslation();
-  const dialogRef = useDialogFocus(() => {}); // only the × button closes (no outside click, no Escape)
-  const videoRef = useRef(null);
-  useEffect(() => {
-    const play = videoRef.current?.play?.();
-    if (play?.catch) play.catch(() => {});
-  }, []);
-  return (
-    <div className="usd8-dialog-backdrop video-dialog-backdrop">
-      <section className="usd8-dialog video-dialog" ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t('landing.footer.videoExplainer')}>
-        <button className="app-dialog-close" type="button" aria-label={t('landing.footer.closeVideo')} onClick={onClose}>×</button>
-        <video ref={videoRef} src={EXPLAINER_VIDEO_URL} poster={EXPLAINER_VIDEO_POSTER} controls autoPlay playsInline />
-      </section>
-    </div>
-  );
-}
 
 function SiteFooter({ updatedAt }) {
   const { t } = useTranslation();
-  const [videoOpen, setVideoOpen] = useState(false);
   return (
     <footer className="landing-footer">
       <a className="landing-footer-logo" href="./" aria-label={t('landing.footer.homeLabel')}>
@@ -189,11 +168,6 @@ function SiteFooter({ updatedAt }) {
       </a>
       <nav className="landing-footer-links" aria-label={t('landing.footer.navLabel')}>
         <div>
-          <a className="site-nav-link" href={EXPLAINER_VIDEO_POST} target="_blank" rel="noreferrer" onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-            event.preventDefault();
-            setVideoOpen(true);
-          }}>{t('landing.footer.videoExplainer')}</a>
           <a className="site-nav-link" href={docsUrl()} target="_blank" rel="noreferrer">{t('landing.footer.docs')}</a>
           <a className="site-nav-link" href="https://github.com/Usd8-fi/usd8-core" target="_blank" rel="noreferrer">GitHub</a>
           <a className="site-nav-link" href="https://t.me/+e84i2oYk1ao1MTk1" target="_blank" rel="noreferrer">Telegram</a>
@@ -222,7 +196,6 @@ function SiteFooter({ updatedAt }) {
           ? t('landing.footer.openSourceWithDataTime', { time: new Date(updatedAt).toLocaleTimeString(getLanguage() === 'en' ? [] : document.documentElement.lang, { hour: '2-digit', minute: '2-digit' }) })
           : t('landing.footer.openSource')}
       </small>
-      {videoOpen ? <ExplainerVideoDialog onClose={() => setVideoOpen(false)} /> : null}
     </footer>
   );
 }
@@ -320,16 +293,67 @@ function AssetCard({
   );
 }
 
-function simulatorInsuredTokens(insuredTokenStates = {}) {
-  const addresses = getProtocolNetwork(PROTOCOL_CHAIN_ID)?.contracts.insuredTokens ?? {};
-  return COVERED_PROTOCOL_ROWS
-    .filter((row) => insuredTokenStates[row.id]?.enabled)
-    .map((row) => ({
-      id: row.id,
-      symbol: row.symbol,
-      address: addresses[row.id] ?? '',
-      maxCoverageBps: Number(insuredTokenStates[row.id].maxCoverageBps),
-    }));
+/// Headline, the tokens protected right now (same on-chain list and order as the
+/// claims table below) and the explainer video, on the header's dark band.
+// A plain picture with a play button; the player replaces it while the video runs.
+function VideoExplainer() {
+  const { t } = useTranslation();
+  const [playing, setPlaying] = useState(false);
+  const video = useRef(null);
+  const play = () => {
+    // The player has to exist and start inside the click, or Safari blocks the sound.
+    flushSync(() => setPlaying(true));
+    video.current.focus();
+    video.current.play()?.catch(() => {});
+  };
+  if (playing) {
+    return <video className="landing-explainer" ref={video} src={EXPLAINER_VIDEO_URL} aria-label={t('landing.footer.videoExplainer')} controls playsInline onEnded={() => setPlaying(false)} />;
+  }
+  return (
+    <button type="button" className="landing-explainer landing-explainer-cover" onClick={play}>
+      <span className="landing-explainer-brand">
+        <img src={usd8Logo} alt="" />
+        <img src={usd8Wordmark} alt="" />
+      </span>
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" /><path d="M29 23.5v25a1.5 1.5 0 0 0 2.3 1.3l19.6-12.5a1.5 1.5 0 0 0 0-2.6L31.3 22.2A1.5 1.5 0 0 0 29 23.5Z" /></svg>
+      <span>{t('landing.footer.videoExplainer')}</span>
+    </button>
+  );
+}
+
+function LandingHero({ insuredTokenStates = {}, loading }) {
+  const { t } = useTranslation();
+  const tokens = sortByMaxCoverage(COVERED_PROTOCOL_ROWS.filter((row) => insuredTokenStates[row.id]?.enabled), insuredTokenStates);
+  return (
+    <section className="landing-hero" aria-labelledby="landing-hero-title">
+      <div>
+        <h1 className="landing-hero-title" id="landing-hero-title">{t('landing.hero.title')}</h1>
+        <div className="landing-hero-tokens">
+          {tokens.length > 0 ? (
+            <Fragment>
+              <p translate="no">{t('landing.hero.tokens', { count: tokens.length })}</p>
+              <ul>
+                {tokens.map((row) => <li key={row.id}><img src={row.iconSrc} alt={row.symbol} title={row.symbol} /></li>)}
+              </ul>
+            </Fragment>
+          ) : loading ? <LoadingSpinner label={t('landing.hero.tokensLoading')} /> : null}
+        </div>
+      </div>
+      <VideoExplainer />
+    </section>
+  );
+}
+
+function simulatorToken(id, insuredTokenStates = {}) {
+  const row = COVERED_PROTOCOL_ROWS.find((entry) => entry.id === id);
+  const state = insuredTokenStates[id];
+  if (!row || !state?.enabled) return null;
+  return {
+    symbol: row.symbol,
+    iconSrc: row.iconSrc,
+    address: getProtocolNetwork(PROTOCOL_CHAIN_ID)?.contracts.insuredTokens?.[id] ?? '',
+    maxCoverageBps: Number(state.maxCoverageBps),
+  };
 }
 
 // Networks without an sUSD8 vault (savingsAvailable false) have no on-chain rate
@@ -348,7 +372,8 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
   const scoreLoading = scoreStatus === 'loading';
   const walletUnavailableReason = wallet.connected ? wallet.networkUnavailableReason || '' : CONNECT_WALLET_REASON;
   const [nowMilliseconds, setNowMilliseconds] = useState(Date.now());
-  const [simulatorOpen, setSimulatorOpen] = useState(false);
+  const [simulatorTokenId, setSimulatorTokenId] = useState('');
+  const simulatedToken = simulatorToken(simulatorTokenId, insuredTokenStates);
 
   useEffect(() => {
     if (!incident) return undefined;
@@ -465,14 +490,14 @@ function FreeInsurancePage({ wallet, score, scoreStatus, availableScoreLoading, 
             incident={incident}
             insuredTokenStates={insuredTokenStates}
             nowMilliseconds={nowMilliseconds}
-            onSimulate={() => setSimulatorOpen(true)}
+            onSimulate={(row) => setSimulatorTokenId(row.id)}
           />
         </div>
       </section>
-      {simulatorOpen ? (
+      {simulatedToken ? (
         <SimulateClaimDialog
-          onClose={() => setSimulatorOpen(false)}
-          insuredTokens={simulatorInsuredTokens(insuredTokenStates)}
+          onClose={() => setSimulatorTokenId('')}
+          token={simulatedToken}
           pools={simulationPools(pools)}
         />
       ) : null}
@@ -719,17 +744,22 @@ export default function USD8Landing({
     <WalletNoticeProvider wallet={wallet}>
     <SiteNotice />
     <div className="landing-shell">
-      <header className="landing-header">
-        <div className="landing-brand-group">
-          <a className="landing-brand" href="./" aria-label={t('landing.header.homeLabel')}>
-            <img src={usd8Logo} alt="USD8" />
-            <img className="landing-brand-wordmark" src={usd8Wordmark} alt="USD8.fi" />
-          </a>
-          <a className="landing-beta-link" href={docsUrl('faqs.html#whats-different-in-beta')} target="_blank" rel="noreferrer">{t('landing.header.beta')}</a>
-        </div>
-        <WalletButton wallet={wallet} />
-        {wallet.networkUnavailableReason && wallet.onSwitchNetwork ? <button type="button" className="landing-wallet-button" onClick={wallet.onSwitchNetwork}>{t('landing.header.switchNetwork', { network: getProtocolNetwork(PROTOCOL_CHAIN_ID)?.name ?? 'Ethereum' })}</button> : null}
-      </header>
+      <div className="landing-top">
+        <HeaderPixels />
+        <header className="landing-header">
+          <div className="landing-brand-group">
+            <a className="landing-brand" href="./" aria-label={t('landing.header.homeLabel')}>
+              <img src={usd8Logo} alt="USD8" />
+              <img className="landing-brand-wordmark" src={usd8Wordmark} alt="USD8.fi" />
+            </a>
+            <a className="landing-beta-link" href={docsUrl('faqs.html#whats-different-in-beta')} target="_blank" rel="noreferrer">{t('landing.header.beta')}</a>
+          </div>
+          <WalletButton wallet={wallet} />
+          {wallet.networkUnavailableReason && wallet.onSwitchNetwork ? <button type="button" className="landing-wallet-button" onClick={wallet.onSwitchNetwork}>{t('landing.header.switchNetwork', { network: getProtocolNetwork(PROTOCOL_CHAIN_ID)?.name ?? 'Ethereum' })}</button> : null}
+        </header>
+
+        <LandingHero insuredTokenStates={insuredTokenStates} loading={poolLoading} />
+      </div>
 
       {dataError ? (
         <NoticeMessage message={dataError} actionLabel={onRetry ? t('landing.header.retryData') : undefined} onAction={onRetry} />

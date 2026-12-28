@@ -35,22 +35,22 @@ Murray Rothbard (1926–1995), anarko-kapitalizmin kurucusu ve başlıca kuramc�
 
 USD8, [anarko-kapitalizmin](https://en.wikipedia.org/wiki/Anarcho-capitalism) felsefi önerisine dayanır: Gönüllülük esasına dayalı bir toplumda, merkezi devlet sisteminin sunduğu temel hizmetlerin yerini sigorta şirketleri ve özel kuruluşlar alır. Bu sistemde teşvikler, merkezi bir hükümet olmadan işleyen bir toplum kurmak için kapitalizm ve oyun teorisiyle özenle hizalanır.
 
-Bu modeli uyarlayıp kripto yerlisi hâle getirdik; amacımız DeFi'nin ve tüm kripto sisteminin eksik kalan son parçasını sağlamak. USD8 iki temel amaca hizmet edecek: kullanıcıların kayıplarını karşılayan bir sigorta olmak ve hack'lenen varlıkları geri kazanmak için düzeni sağlayan bir mekanizma olmak.
+Bu modeli uyarlayıp kripto yerlisi hâle getirdik; amacımız DeFi'nin ve tüm kripto sisteminin eksik kalan son parçasını sağlamak. USD8 iki temel amaca hizmet edecek: kullanıcıların kayıplarını karşılayan bir koruma sunmak ve hack'lenen varlıkları geri kazanmak için düzeni sağlayan bir mekanizma olmak.
 
   
   
   
   
 
-## Sigorta {#the-insurance}
+## Koruma {#the-insurance}
 
-USD8, DeFi kullanıcılarına USD8 kullanım geçmişlerine dayanan sigorta puanlarına göre [ücretsiz sigorta](./defi-insurance.md) sunar. Teminat, ekibimizin ve üçüncü taraf güvenlik ortaklarımızın incelediği bir dizi DeFi token'ını kapsar. USD8'i ne kadar çok kullanırsanız teminatınız da o kadar artar. Sigortalı herhangi bir DeFi token'ı ciddi oranda (şu anda %20) düşerse kullanıcılar değerin %80'ine kadarını geri talep edebilir.
+USD8, DeFi kullanıcılarına USD8 kullanım geçmişlerine dayanan koruma puanlarına göre [ücretsiz koruma](./defi-insurance.md) sunar. Teminat, ekibimizin ve üçüncü taraf güvenlik ortaklarımızın incelediği bir dizi DeFi token'ını kapsar. USD8'i ne kadar çok kullanırsanız teminatınız da o kadar artar. Korunan herhangi bir DeFi token'ı ciddi oranda (şu anda %20) düşerse kullanıcılar değerin %80'ine kadarını geri talep edebilir.
 
 Gerçek ödeme, kullanıcının USD8 geçmişinin diğer talep sahiplerininkiyle karşılaştırmasına ve Teminat Havuzunun büyüklüğüne bağlıdır.
 
 Ödemeler, USD8'in [Teminat Havuzlarından](cover-pools.md) yapılır. Bunlar farklı varlık türlerini kabul eden ve USD8'in hazine geliriyle teşvik edilen herkese açık kasalardır. Teminat Havuzlarına yatırım yapan tüm LP'ler USD8 cinsinden stablecoin getirisi alır; ancak Teminat Havuzundaki varlıklar olası kayıpları karşılamak için kullanılabilir.
 
-Bu sigorta sistemi şu nedenlerle heyecan verici:
+Bu koruma sistemi şu nedenlerle heyecan verici:
 
 1.  Sektörde bir ilk olan bu teminat, geçmişteki ve bugünkü tüm USD8 kullanıcıları için ücretsizdir.
 2.  Geleneksel olarak getiri kaynağı bulunmayan wBTC gibi varlıklara, hatta AAVE, LINK, UNI gibi altcoin'lere stablecoin cinsinden yeni bir getiri kaynağı sunarak sermaye verimliliğinin önünü açar.

@@ -29,7 +29,7 @@ function getMetadata() {
 
   return {
     name: 'USD8',
-    description: 'USD8 DeFi insurance and cover pools',
+    description: 'USD8 DeFi protection and cover pools',
     url: origin,
     icons: [`${origin}/assets/usd8Logo.svg`],
   };

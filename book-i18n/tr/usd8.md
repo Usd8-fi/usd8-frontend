@@ -4,7 +4,7 @@
 
 USD8, 1:1 oranında USDC ile desteklenen bir stablecoin'dir.
 
-Bugünkü DeFi ortamındaki çarpık teşvikleri düzeltmek için tasarlandı ve iki temel işlevi var: [Ücretsiz DeFi Sigortası](./defi-insurance.md) ve [Beyaz Şapka Ekonomisi](./white-hat-economy.md). [Felsefi kökenlerimiz](./philosophy.md) hakkında daha fazlasını da okuyabilirsiniz.
+Bugünkü DeFi ortamındaki çarpık teşvikleri düzeltmek için tasarlandı ve iki temel işlevi var: [Ücretsiz DeFi Koruması](./defi-insurance.md) ve [Beyaz Şapka Ekonomisi](./white-hat-economy.md). [Felsefi kökenlerimiz](./philosophy.md) hakkında daha fazlasını da okuyabilirsiniz.
 
 
 ## Neden USD8 {#why-usd8}
@@ -13,15 +13,15 @@ Bugünkü DeFi ortamındaki çarpık teşvikleri düzeltmek için tasarlandı ve
 | --- | --- | --- |
 | Fiyat istikrarı | <span class="comparison-yes" aria-label="Evet">✓</span><br><small>1:1 oranında USDC ile desteklenir</small> | <span class="comparison-yes" aria-label="Evet">✓</span> |
 | Getiri fırsatları | <span class="comparison-yes" aria-label="Evet">✓</span> | <span class="comparison-yes" aria-label="Evet">✓</span> |
-| Stablecoin'in kendisi sigortalı | <span class="comparison-yes" aria-label="Evet">✓</span><br><small>Teminat Havuzu ile sınırlı</small> | <span class="comparison-no" aria-label="Hayır">✕</span> |
-| Seçili diğer DeFi token'larını sigortalar | <span class="comparison-yes" aria-label="Evet">✓</span> | <span class="comparison-no" aria-label="Hayır">✕</span> |
+| Stablecoin'in kendisi koruma altında | <span class="comparison-yes" aria-label="Evet">✓</span><br><small>Teminat Havuzu ile sınırlı</small> | <span class="comparison-no" aria-label="Hayır">✕</span> |
+| Seçili diğer DeFi token'larını korur | <span class="comparison-yes" aria-label="Evet">✓</span> | <span class="comparison-no" aria-label="Hayır">✕</span> |
 | Gelecekteki DeFi hack'lerini caydırmaya yardımcı olur | <span class="comparison-yes" aria-label="Evet">✓</span><br><small>Beyaz Şapka Ekonomisi sayesinde</small> | <span class="comparison-no" aria-label="Hayır">✕</span> |
 
 ## USD8 Nasıl Kullanılır {#how-to-use-usd8}
 
-Düşük risk tercih eden DeFi kullanıcıları: USD8 tutun ya da USD8 ile getiri elde edin; USD8'in kendisi de dahil olmak üzere bir dizi DeFi token'ı ve pozisyonu için ücretsiz DeFi sigortasından yararlanın.
+Düşük risk tercih eden DeFi kullanıcıları: USD8 tutun ya da USD8 ile getiri elde edin; USD8'in kendisi de dahil olmak üzere bir dizi DeFi token'ı ve pozisyonu için ücretsiz DeFi korumasından yararlanın.
 
-Risk iştahı yüksek, yüksek getiri arayan kullanıcılar: USD8'in Teminat Havuzlarına yatırın; DeFi sigortasını desteklerken yüksek yıllık getiri elde edin.
+Risk iştahı yüksek, yüksek getiri arayan kullanıcılar: USD8'in Teminat Havuzlarına yatırın; DeFi korumasını desteklerken yüksek yıllık getiri elde edin.
 
 ## Zincir Üstü + Açık Kaynak {#onchain--open-sourced}
 USD8 sistemi zincir üstü ve zincir dışı olmak üzere iki bölümden oluşur ve kodun tamamı açık kaynaktır. Zincir üstü bölüm yaygın DeFi uygulamalarını izler: Hassas ayarlar bir timelock (zaman kilidi) üzerinden değiştirilir. Zincir dışı bölüm, hesaplamalar için açık kaynak algoritmalar çalıştıran bir TEE kullanır ve sonuçları herkes doğrulayabilir.

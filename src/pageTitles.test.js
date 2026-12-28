@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 const appHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
 const bookConfig = readFileSync(resolve(process.cwd(), 'book.toml'), 'utf8');
 const docsTheme = readFileSync(resolve(process.cwd(), 'docs-theme.js'), 'utf8');
-const description = 'USD8 is a stablecoin with built-in DeFi insurance, onchain claims, and permissionless cover pools.';
+const description = 'USD8 is the stablecoin that protects DeFi, with onchain claims and permissionless cover pools.';
 
 describe('browser page titles', () => {
   it('uses the exact app and docs titles', () => {
@@ -21,9 +21,9 @@ describe('browser page titles', () => {
     expect(appHtml).toContain('<meta property="og:title" content="USD8" />');
     expect(appHtml).toContain(`<meta property="og:description" content="${description}" />`);
     expect(appHtml).toContain('<meta property="og:url" content="https://usd8.fi/" />');
-    expect(appHtml).toContain('<meta property="og:image" content="https://usd8.fi/og-image.png" />');
+    expect(appHtml).toContain('<meta property="og:image" content="https://usd8.fi/og-image.png?v=2" />');
     expect(appHtml).toContain('<meta name="twitter:card" content="summary_large_image" />');
-    expect(appHtml).toContain('<meta name="twitter:image" content="https://usd8.fi/og-image.png" />');
+    expect(appHtml).toContain('<meta name="twitter:image" content="https://usd8.fi/og-image.png?v=2" />');
   });
 
   it('ships a 1200 by 630 PNG social preview', () => {

@@ -96,7 +96,7 @@ describe('poolActionState', () => {
 
   it('blocks deposits during an active incident before amount validation', () => {
     expect(poolActionState({ ...base, amount: '999', activeIncidentId: '3' }).amountUnavailableReason)
-      .toBe('Deposits are temporarily unavailable while insurance incident #3 is active. Try again after the incident is finalized.');
+      .toBe('Deposits are temporarily unavailable while incident #3 is active. Try again after the incident is finalized.');
   });
 
   it('reports remaining capacity, then a full pool', () => {

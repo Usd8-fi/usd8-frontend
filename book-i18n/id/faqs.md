@@ -1,39 +1,39 @@
 <h1 id="faqs" class="faq-title">FAQ</h1>
 
-## Jadi, saya mendapat asuransi gratis dari USD8 & sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
+## Jadi, saya mendapat perlindungan gratis dari USD8 & sUSD8? {#so-i-get-free-insurance-from-usd8--susd8}
 
-Ya, itulah keunggulan USD8 dibanding stablecoin lain. Anda mendapat Skor Asuransi di setiap blok; makin banyak dan makin lama Anda memegang USD8/sUSD8, makin besar skor yang Anda dapat.
+Ya, itulah keunggulan USD8 dibanding stablecoin lain. Anda mendapat Skor Perlindungan di setiap blok; makin banyak dan makin lama Anda memegang USD8/sUSD8, makin besar skor yang Anda dapat.
 
 Laju perolehan skornya berbeda-beda: saat ini 1 USD8 memberi Anda 1 skor per hari, sedangkan 1 sUSD8 memberi 0.1 skor per hari.
 
 
-## Dari mana dana pembayaran asuransi berasal? {#where-does-the-insurance-payout-come-from}
+## Dari mana dana pembayaran berasal? {#where-does-the-insurance-payout-come-from}
 
 Pembayaran berasal dari [Pool Proteksi](./cover-pools.md), yaitu vault token terbuka tempat siapa pun bisa menyetor. Saat ini ada dua: [satu berisi wstETH dan satu berisi USD8](https://usd8.fi/#cover-pools).
 
-Penyetor mendapat APY tinggi yang didanai dari imbal hasil treasury USD8. Namun, setoran mereka dapat dipakai untuk membayar klaim jika token yang diasuransikan turun lebih dari 20% terhadap aset dasarnya, dan setiap insiden dapat memakai hingga 50% saldo masing-masing Pool Proteksi. Risiko tinggi, imbal hasil tinggi.
+Penyetor mendapat APY tinggi yang didanai dari imbal hasil treasury USD8. Namun, setoran mereka dapat dipakai untuk membayar klaim jika token yang dilindungi turun lebih dari 20% terhadap aset dasarnya, dan setiap insiden dapat memakai hingga 50% saldo masing-masing Pool Proteksi. Risiko tinggi, imbal hasil tinggi.
 
 
-## Kapan skor asuransi saya bisa dipakai untuk klaim? {#when-can-i-use-my-insurance-score-for-a-claim}
+## Kapan skor perlindungan saya bisa dipakai untuk klaim? {#when-can-i-use-my-insurance-score-for-a-claim}
 
-Skor asuransi menjadi tersedia 7 hari setelah Anda memperolehnya, dan hanya skor yang sudah tersedia yang dapat dipakai untuk klaim.
+Skor perlindungan menjadi tersedia 7 hari setelah Anda memperolehnya, dan hanya skor yang sudah tersedia yang dapat dipakai untuk klaim.
   
-## Dulu saya punya USD8, sekarang tidak. Apakah saya masih diasuransikan? {#i-had-usd8-before-but-not-now-am-i-still-insured}
+## Dulu saya punya USD8, sekarang tidak. Apakah saya masih terlindungi? {#i-had-usd8-before-but-not-now-am-i-still-insured}
 
-Ya. Anda seharusnya sudah mengumpulkan sejumlah skor asuransi, dan skor itu tidak kedaluwarsa. Anda dapat mengajukan klaim selama skor Anda sudah berumur 7 hari.
+Ya. Anda seharusnya sudah mengumpulkan sejumlah skor perlindungan, dan skor itu tidak kedaluwarsa. Anda dapat mengajukan klaim selama skor Anda sudah berumur 7 hari.
 
 ## Berapa besar pembayaran yang saya dapat? {#how-much-payout-do-i-get}
 
-Tergantung pada 1. skor asuransi Anda dibandingkan pengaju klaim lain pada waktu yang sama, dan 2. batas ukuran pool proteksi.
+Tergantung pada 1. skor perlindungan Anda dibandingkan pengaju klaim lain pada waktu yang sama, dan 2. batas ukuran pool proteksi.
 
-Makin besar Skor Asuransi Anda, makin besar bobot klaim Anda. Pembayaran maksimum adalah 80%; jika skor Anda rendah, Anda mungkin mendapat kurang dari itu. Namun, Anda selalu bisa memilih untuk tidak menerima pembayaran akhir jika jumlahnya terlalu kecil, lalu menyimpan Skor Asuransi Anda untuk lain waktu.
+Makin besar Skor Perlindungan Anda, makin besar bobot klaim Anda. Pembayaran maksimum adalah 80%; jika skor Anda rendah, Anda mungkin mendapat kurang dari itu. Namun, Anda selalu bisa memilih untuk tidak menerima pembayaran akhir jika jumlahnya terlalu kecil, lalu menyimpan Skor Perlindungan Anda untuk lain waktu.
 
 
 
 ## Apa saja yang dibutuhkan untuk mengajukan klaim? {#whats-needed-when-filing-a-claim}
 
-- token yang diasuransikan yang ingin Anda klaim
-- skor asuransi
+- token dilindungi yang ingin Anda klaim
+- skor perlindungan
 - jaminan 10 USD8, dikembalikan setelah klaim jika Anda memenuhi syarat
 - Booster (opsional)
 
@@ -43,7 +43,7 @@ Makin besar Skor Asuransi Anda, makin besar bobot klaim Anda. Pembayaran maksimu
 ## Bagaimana cara Anda mengurangi risiko LP Pool Proteksi? {#how-do-you-reduce-the-cover-pool-lp-risk}
 
 Aset Pool Proteksi dapat dipakai untuk menanggung klaim, sehingga risikonya lebih tinggi — itulah sebabnya APY-nya juga lebih tinggi. Untuk mengurangi risiko Pool Proteksi, tim kami
-- menyeleksi setiap protokol secara independen sebelum menawarkan asuransi
+- menyeleksi setiap protokol secara independen sebelum menawarkan perlindungan
 - meninjau audit pihak ketiga untuk setiap protokol
 - menyesuaikan/mencabut cakupan setiap protokol berdasarkan pemantauan berkelanjutan
 

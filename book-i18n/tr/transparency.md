@@ -11,7 +11,7 @@ Yöneticinin yapabileceği sistem ayarları şunlardır:
 
 Timelock hassas sistem ayarlarını yönetir:
 - Yönetici eklemek/çıkarmak veya timelock'u değiştirmek
-- Havuzları, sigortalı token'ları, puanlamayı, oracle'ları, olay/çıkış zamanlamasını, talep depozitolarını ve TEE imzacılarını yapılandırmak
+- Havuzları, korunan token'ları, puanlamayı, oracle'ları, olay/çıkış zamanlamasını, talep depozitolarını ve TEE imzacılarını yapılandırmak
 - Treasury stratejilerini ve gelir dağılımını yönetmek.
 - endBetaMode'u çağırarak yükseltmeleri ve beta dönemine özgü uzlaştırma düzeltmelerini kalıcı olarak devre dışı bırakmak
 
@@ -26,14 +26,14 @@ Betada, yöneticiye ve timelock'a ek yetkiler veren birkaç ekstra güvenlik ön
 Beta sona erdiğinde her ikisi de kaldırılacak.
 
 
-## DeFi Sigortası {#defi-insurance}
-DeFi Sigortası tüm USD8/sUSD8 kullanıcıları için ücretsizdir; ancak ödeme tutarı, talep sahiplerinin sigorta puanlarına ve Teminat Havuzu büyüklük limitine göre değişebilir.
+## DeFi Koruması {#defi-insurance}
+DeFi Koruması tüm USD8/sUSD8 kullanıcıları için ücretsizdir; ancak ödeme tutarı, talep sahiplerinin koruma puanlarına ve Teminat Havuzu büyüklük limitine göre değişebilir.
 
 Ödeme beklentileri karşılamadığında kullanıcıların ödemeyi kabul edip etmemekte özgür olması için bir süreç tasarladık.
 
 
 ## Teminat Havuzu {#cover-pool}
-Teminat havuzları talepleri karşılamak için kullanıldığından daha risklidir. Ekibimiz, riski olabildiğince azaltmak için sigortaladığımız her token'ı tek tek titizlikle inceler; bkz. [Teminat Havuzu LP'lerinin riskini nasıl azaltıyorsunuz?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
+Teminat havuzları talepleri karşılamak için kullanıldığından daha risklidir. Ekibimiz, riski olabildiğince azaltmak için koruma altına aldığımız her token'ı tek tek titizlikle inceler; bkz. [Teminat Havuzu LP'lerinin riskini nasıl azaltıyorsunuz?](./faqs.md#how-do-you-reduce-the-cover-pool-lp-risk).
 
 Teminat Havuzu LP'leri bu riskin farkında olmalıdır.
 
