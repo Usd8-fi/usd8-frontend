@@ -1,0 +1,1 @@
+var e={language:`Ngôn ngữ`,metrics:{apy:`APY`,tvl:`TVL`,window7D:`7 ngày`,window30D:`30 ngày`,apySuffix:` APY`,windowApy:`APY {window}`},pools:{wsteth:`Pool bảo vệ wstETH`,usd8:`Pool bảo vệ USD8`,msloss:`Pool bảo vệ msLOSS`}};export{e as default};

@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7b4fa3c4.js";
+            window.path_to_searchindex_js = "searchindex-ac3cd039.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-4d60d379.js"></script>
+        <script src="toc-c62e8697.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -185,12 +185,12 @@
 <p>管理員可以進行以下系統設定：</p>
 <ul>
 <li>將USD8金庫資金部署到預先核准的策略中，但不能直接新增策略</li>
-<li>管理暫停、收入分配權重、協議費率及承保池存款上限</li>
+<li>管理暫停、收入分配權重、協議費率及保障池存款上限</li>
 </ul>
 <p>時間鎖負責管理敏感的系統設定：</p>
 <ul>
 <li>新增／移除管理員，或更換時間鎖</li>
-<li>設定承保池、受保代幣、積分規則、預言機、理賠事件／退出時間參數、理賠保證金以及TEE簽署者</li>
+<li>設定保障池、受保障代幣、積分規則、預言機、理賠事件／退出時間參數、理賠保證金以及TEE簽署者</li>
 <li>管理Treasury策略與收入分配</li>
 <li>呼叫endBetaMode（不可逆），停用合約升級與Beta階段的結算更正</li>
 </ul>
@@ -205,12 +205,12 @@
 </li>
 </ul>
 <p>Beta結束後，這兩項權限都將取消。</p>
-<h2 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保險</a></h2>
-<p>DeFi保險對所有USD8/sUSD8使用者免費，但理賠金會因申請人的保險積分與承保池規模上限而有所不同。</p>
+<h2 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保障</a></h2>
+<p>DeFi保障對所有USD8/sUSD8使用者免費，但理賠金會因申請人的保障積分與保障池規模上限而有所不同。</p>
 <p>若理賠金不如預期，我們設計的流程讓使用者可以自由選擇接受或拒絕。</p>
-<h2 id="cover-pool"><a class="header" href="#cover-pool">承保池</a></h2>
-<p>承保池要用來支付理賠，因此風險較高。我們的團隊會仔細審核每一個受保代幣，盡可能降低風險，詳見<a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">如何降低承保池LP的風險？</a>。</p>
-<p>承保池LP應充分了解其中的風險。</p>
+<h2 id="cover-pool"><a class="header" href="#cover-pool">保障池</a></h2>
+<p>保障池要用來支付理賠，因此風險較高。我們的團隊會仔細審核納入保障的每一個代幣，盡可能降低風險，詳見<a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">如何降低保障池LP的風險？</a>。</p>
+<p>保障池LP應充分了解其中的風險。</p>
 <h2 id="tees"><a class="header" href="#tees">TEE</a></h2>
 <p>USD8系統使用鏈下TEE計算保障金額，這表示目前系統仰賴我們營運的伺服器。不過，我們計劃未來遷移到以zk協處理器網路為基礎的去信任化方案。</p>
 <h2 id="external-services"><a class="header" href="#external-services">外部服務</a></h2>

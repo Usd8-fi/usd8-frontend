@@ -10,9 +10,9 @@
     <rect x="47.4014" y="25.9885" width="12.069" height="7.47126" fill="white"/>
     <rect x="47.4014" y="68.2644" width="12.069" height="7.47126" fill="white"/>
   </g>
-  <text x="430" y="275" fill="#FFFFFF" font-family="Courier New, monospace" font-size="82" font-weight="400">USD8.fi</text>
-  <text x="432" y="350" fill="#FFCC00" font-family="Courier New, monospace" font-size="30">Stablecoin with built-in</text>
-  <text x="432" y="397" fill="#FFCC00" font-family="Courier New, monospace" font-size="30">DeFi insurance</text>
-  <text x="432" y="468" fill="#D0D0D0" font-family="Courier New, monospace" font-size="22">Onchain claims. Permissionless cover pools.</text>
-  <text x="82" y="112" fill="#D0D0D0" font-family="Courier New, monospace" font-size="20">USD8 • BETA</text>
+  <text x="430" y="275" fill="#FFFFFF" font-family="BlexMono Nerd Font Mono, Courier New, monospace" font-size="82" font-weight="400">USD8.fi</text>
+  <text x="432" y="356" fill="#FFCC00" font-family="BlexMono Nerd Font Mono, Courier New, monospace" font-size="42">The stablecoin</text>
+  <text x="432" y="410" fill="#FFCC00" font-family="BlexMono Nerd Font Mono, Courier New, monospace" font-size="42">that protects DeFi.</text>
+  <text x="432" y="482" fill="#D0D0D0" font-family="BlexMono Nerd Font Mono, Courier New, monospace" font-size="22">Onchain claims. Permissionless cover pools.</text>
+  <text x="82" y="112" fill="#D0D0D0" font-family="BlexMono Nerd Font Mono, Courier New, monospace" font-size="20">USD8 • BETA</text>
 </svg>

@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Asuransi DeFi - USD8 docs</title>
+        <title>Perlindungan DeFi - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-afc715e0.js";
+            window.path_to_searchindex_js = "searchindex-5891889b.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-b6fe2da0.js"></script>
+        <script src="toc-e846468d.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Asuransi DeFi</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Perlindungan DeFi</a></h1>
 <ul>
-<li>Pemegang USD8 &amp; sUSD8 mendapat skor asuransi di setiap blok</li>
-<li>Skor asuransi dapat dipakai untuk mengajukan klaim atas berbagai token DeFi yang diasuransikan, termasuk USD8 dan sUSD8</li>
+<li>Pemegang USD8 &amp; sUSD8 mendapat skor perlindungan di setiap blok</li>
+<li>Skor perlindungan dapat dipakai untuk mengajukan klaim atas berbagai token DeFi yang dilindungi, termasuk USD8 dan sUSD8</li>
 <li>Makin besar skor, makin besar pembayaran: hingga 80% nilai, dibatasi oleh batas Pool Proteksi</li>
 <li>Skor tidak dapat dipindahtangankan dan tidak pernah kedaluwarsa</li>
 <li>Dana pembayaran berasal dari <a href="./cover-pools.html">Pool Proteksi</a></li>
 </ul>
 <div class="example-box">
-<p>Contoh: anggap Aave aUSDC adalah token yang diasuransikan dengan cakupan maksimum 80%</p>
+<p>Contoh: anggap Aave aUSDC adalah token yang dilindungi dengan cakupan maksimum 80%</p>
 
 <ol>
 <li>Harga aUSDC terhadap USDC turun dari 1 ke 0.3</li>
 
-<li>Pengguna yang memiliki skor asuransi mendapat aset Pool Proteksi senilai hingga 0.8 USDC, sebagai ganti aUSDC miliknya</li>
+<li>Pengguna yang memiliki skor perlindungan mendapat aset Pool Proteksi senilai hingga 0.8 USDC, sebagai ganti aUSDC miliknya</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 Ajukan Klaim</a></h3>
 <p>Siapa pun dapat mengajukan klaim jika:</p>
 <ol>
-<li>harga TWAP 24 jam yang berurutan dari token yang diasuransikan turun &gt;20% dalam 1-6 hari terakhir;</li>
-<li>pengaju klaim memiliki skor asuransi yang belum terpakai, yang diperoleh minimal 7 hari sebelum penurunan harga;</li>
-<li>pengaju klaim sudah memegang token yang diasuransikan minimal 7 hari sebelum penurunan harga.</li>
+<li>harga TWAP 24 jam yang berurutan dari token yang dilindungi turun &gt;20% dalam 1-6 hari terakhir;</li>
+<li>pengaju klaim memiliki skor perlindungan yang belum terpakai, yang diperoleh minimal 7 hari sebelum penurunan harga;</li>
+<li>pengaju klaim sudah memegang token yang dilindungi minimal 7 hari sebelum penurunan harga.</li>
 </ol>
 <p>Ada juga jaminan sebesar 10 USD8 yang dikembalikan penuh jika syarat 2 dan 3 terpenuhi. Anda tidak perlu menyebutkan kapan penurunan harga terjadi: TEE kami akan menemukan penurunan itu dan menentukan blok persisnya sendiri.</p>
-<p>Penting - periode klaim ditutup 3 hari setelah klaim valid pertama. Setelah itu, tidak ada lagi klaim yang bisa diajukan untuk token yang diasuransikan tersebut.</p>
+<p>Penting - periode klaim ditutup 3 hari setelah klaim valid pertama. Setelah itu, tidak ada lagi klaim yang bisa diajukan untuk token yang dilindungi tersebut.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Selesaikan Klaim</a></h3>
-<p>Siapa pun dapat menyelesaikan klaim dengan mengirimkan atestasi dari TEE, yang memakai algoritma open source untuk menghitung skor asuransi dan pembayaran setiap pengaju klaim. Hasilnya dapat diverifikasi sepenuhnya.</p>
+<p>Siapa pun dapat menyelesaikan klaim dengan mengirimkan atestasi dari TEE, yang memakai algoritma open source untuk menghitung skor perlindungan dan pembayaran setiap pengaju klaim. Hasilnya dapat diverifikasi sepenuhnya.</p>
 <p>Besar pembayaran masing-masing pengaju klaim dihitung berdasarkan:</p>
 <ol>
-<li>skor asuransi pengaju klaim dibandingkan total skor semua pengaju klaim</li>
+<li>skor perlindungan pengaju klaim dibandingkan total skor semua pengaju klaim</li>
 <li>batas Pool Proteksi</li>
-<li>cakupan maksimum token yang diasuransikan</li>
+<li>cakupan maksimum token yang dilindungi</li>
 </ol>
 <div class="example-box">
-<p>Contoh: ada 2 pengaju klaim, A dengan skor 100 dan B dengan skor 200. Keduanya menitipkan token diasuransikan senilai $500 di escrow, dengan cakupan maksimum 80%. Pool Proteksi saat ini berisi aset senilai $2250.</p>
+<p>Contoh: ada 2 pengaju klaim, A dengan skor 100 dan B dengan skor 200. Keduanya menitipkan token yang dilindungi senilai $500 di escrow, dengan cakupan maksimum 80%. Pool Proteksi saat ini berisi aset senilai $2250.</p>
 
 <ol>
 <li>Batas Pool Proteksi saat ini ditetapkan 50%, jadi total $1125 dapat digunakan. 80% dari jumlah itu, yaitu $900, menjadi anggaran untuk menanggung klaim. Skor A setengah dari skor B, sehingga A dapat mengklaim hingga $300 dan B hingga $600</li>
 
-<li>A dan B sama-sama menitipkan token diasuransikan senilai $500. Dengan cakupan maksimum 80%, klaim masing-masing dibatasi $400 untuk kerugiannya.</li>
+<li>A dan B sama-sama menitipkan token yang dilindungi senilai $500. Dengan cakupan maksimum 80%, klaim masing-masing dibatasi $400 untuk kerugiannya.</li>
 
 <li>A menerima pembayaran $300, sedangkan B menerima $400</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>Periode penyelesaian dibuka paling lama 3 hari. Begitu klaim diselesaikan, pengguna dapat memfinalisasi pembayarannya. Jika tidak diselesaikan, pengaju klaim dapat menarik token yang mereka titipkan di escrow, dan tidak ada skor asuransi yang terpakai.</p>
+<p>Periode penyelesaian dibuka paling lama 3 hari. Begitu klaim diselesaikan, pengguna dapat memfinalisasi pembayarannya. Jika tidak diselesaikan, pengaju klaim dapat menarik token yang mereka titipkan di escrow, dan tidak ada skor perlindungan yang terpakai.</p>
 <p>Selama beta - admin memiliki tambahan 3 hari setelah penyelesaian untuk memverifikasi dan menyanggahnya dengan penyelesaian baru yang ditandatangani TEE. Ini adalah langkah pengaman untuk memastikan tidak ada bug penyelesaian yang berbahaya.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Finalisasi Pembayaran</a></h3>
 <p>Pada tahap ini, pengaju klaim memiliki waktu 3 hari untuk menerima pembayaran. Jika memilih menerimanya, mereka akan:</p>
 <ol>
-<li>melepaskan token diasuransikan yang ada di escrow beserta skor asuransinya</li>
+<li>melepaskan token dilindungi yang ada di escrow beserta skor perlindungannya</li>
 <li>menerima aset Pool Proteksi dengan total nilai USD sebesar pembayaran yang menjadi haknya</li>
 </ol>
-<p>Jika memilih tidak menerima pembayaran, pengaju klaim dapat menarik token mereka dari escrow dan tetap menyimpan skor asuransinya.</p>
+<p>Jika memilih tidak menerima pembayaran, pengaju klaim dapat menarik token mereka dari escrow dan tetap menyimpan skor perlindungannya.</p>
 <p>Apa pun pilihannya, jaminan tetap dikembalikan selama syarat jaminan terpenuhi.</p>
 <p>Penting - periode pembayaran berlangsung 3 hari. Setelah itu, semua klaim yang masih tertunda dianggap tidak diterima, dan pengaju klaim dapat menarik token mereka dari escrow.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>Ke depannya, kami berencana beralih ke jaringan zk-coprocessor seperti <a href="https://brevis.network/">Brevis</a> agar lolos <a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">walkaway test</a>.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Booster</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="Artwork NFT Booster USD8" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster</a> adalah NFT yang dapat Anda tambahkan saat mengajukan klaim; masing-masing memberi boost 1% pada total skor asuransi Anda. Booster yang memenuhi syarat dibakar saat Anda menerima pembayaran; sisanya dikembalikan. Anda bisa menumpuk beberapa Booster sekaligus. Booster tidak dijual; Booster hanya di-mint untuk pengguna tahap awal yang membantu USD8 berkembang. Ikuti <a href="https://x.com/usd8_fi">X</a> dan <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a> kami.</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster</a> adalah NFT yang dapat Anda tambahkan saat mengajukan klaim; masing-masing memberi boost 1% pada total skor perlindungan Anda. Booster yang memenuhi syarat dibakar saat Anda menerima pembayaran; sisanya dikembalikan. Anda bisa menumpuk beberapa Booster sekaligus. Booster tidak dijual; Booster hanya di-mint untuk pengguna tahap awal yang membantu USD8 berkembang. Ikuti <a href="https://x.com/usd8_fi">X</a> dan <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a> kami.</p>
 <p>Masukkan alamat Ethereum untuk mengecek Booster</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

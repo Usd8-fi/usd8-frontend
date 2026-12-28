@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Seguro DeFi - USD8 docs</title>
+        <title>Protección DeFi - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8fb4897d.js";
+            window.path_to_searchindex_js = "searchindex-976aab59.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0996c295.js"></script>
+        <script src="toc-f942abe7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Seguro DeFi</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Protección DeFi</a></h1>
 <ul>
-<li>quienes tienen USD8 o sUSD8 ganan puntuación de seguro en cada bloque</li>
-<li>con la puntuación de seguro puedes presentar reclamaciones por diversos tokens DeFi asegurados, incluidos USD8 y sUSD8</li>
+<li>quienes tienen USD8 o sUSD8 ganan puntuación de protección en cada bloque</li>
+<li>con la puntuación de protección puedes presentar reclamaciones por diversos tokens DeFi protegidos, incluidos USD8 y sUSD8</li>
 <li>cuanta más puntuación, mayor indemnización: hasta el 80 % del valor, sujeto al límite del pool de cobertura</li>
 <li>la puntuación no es transferible y nunca caduca</li>
 <li>las indemnizaciones se pagan con los fondos de los <a href="./cover-pools.html">pools de cobertura</a></li>
 </ul>
 <div class="example-box">
-<p>Ejemplo: supongamos que el aUSDC de Aave es un token asegurado con una cobertura máxima del 80 %</p>
+<p>Ejemplo: supongamos que el aUSDC de Aave es un token protegido con una cobertura máxima del 80 %</p>
 
 <ol>
 <li>el precio de aUSDC frente a USDC cae de 1 a 0.3</li>
 
-<li>a cambio de su aUSDC, un usuario con puntuación de seguro recibe hasta el equivalente a 0.8 USDC en activos del pool de cobertura</li>
+<li>a cambio de su aUSDC, un usuario con puntuación de protección recibe hasta el equivalente a 0.8 USDC en activos del pool de cobertura</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 Presentar una reclamación</a></h3>
 <p>Cualquiera puede presentar una reclamación si</p>
 <ol>
-<li>el precio TWAP de 24 h de un token asegurado cayó más de un 20 % entre dos períodos consecutivos en los últimos 1–6 días</li>
-<li>el reclamante tiene puntuación de seguro sin gastar que obtuvo al menos 7 días antes de la caída del precio</li>
-<li>el reclamante tenía el token asegurado desde al menos 7 días antes de la caída del precio</li>
+<li>el precio TWAP de 24 h de un token protegido cayó más de un 20 % entre dos períodos consecutivos en los últimos 1–6 días</li>
+<li>el reclamante tiene puntuación de protección sin gastar que obtuvo al menos 7 días antes de la caída del precio</li>
+<li>el reclamante tenía el token protegido desde al menos 7 días antes de la caída del precio</li>
 </ol>
 <p>Además, hay que depositar una fianza de 10 USD8, que se reembolsa íntegramente si se cumplen las condiciones 2 y 3. No tienes que indicar cuándo se produjo la caída: nuestro TEE la detecta y determina por sí mismo el bloque exacto.</p>
-<p>Importante: el plazo de reclamación se cierra 3 días después de la primera reclamación válida; a partir de ese momento ya no se pueden presentar reclamaciones por ese token asegurado.</p>
+<p>Importante: el plazo de reclamación se cierra 3 días después de la primera reclamación válida; a partir de ese momento ya no se pueden presentar reclamaciones por ese token protegido.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Liquidar las reclamaciones</a></h3>
-<p>Cualquiera puede liquidar una reclamación enviando una atestación del TEE, que calcula la puntuación de seguro y la indemnización de cada reclamante con un algoritmo de código abierto. Los resultados son totalmente verificables.</p>
+<p>Cualquiera puede liquidar una reclamación enviando una atestación del TEE, que calcula la puntuación de protección y la indemnización de cada reclamante con un algoritmo de código abierto. Los resultados son totalmente verificables.</p>
 <p>La indemnización de cada reclamante se calcula en función de</p>
 <ol>
-<li>su puntuación de seguro frente a la puntuación total de todos los reclamantes</li>
+<li>su puntuación de protección frente a la puntuación total de todos los reclamantes</li>
 <li>el límite del pool de cobertura</li>
-<li>la cobertura máxima del token asegurado</li>
+<li>la cobertura máxima del token protegido</li>
 </ol>
 <div class="example-box">
-<p>Ejemplo: hay 2 reclamantes, A con 100 de puntuación y B con 200, y ambos depositaron en garantía $500 en tokens asegurados con una cobertura máxima del 80 %. El pool de cobertura tiene ahora $2250 en activos.</p>
+<p>Ejemplo: hay 2 reclamantes, A con 100 de puntuación y B con 200, y ambos depositaron en garantía $500 en tokens protegidos con una cobertura máxima del 80 %. El pool de cobertura tiene ahora $2250 en activos.</p>
 
 <ol>
 <li>el límite del pool de cobertura está fijado actualmente en el 50 %, así que se pueden usar $1125 en total, y el 80 % de esa cantidad ($900) es el presupuesto para cubrir reclamaciones. Como A tiene la mitad de puntuación que B, A puede reclamar hasta $300 y B hasta $600</li>
 
-<li>A y B depositaron en garantía $500 en tokens asegurados cada uno; con una cobertura máxima del 80 %, lo que pueden reclamar por su pérdida tiene un tope de $400.</li>
+<li>A y B depositaron en garantía $500 en tokens protegidos cada uno; con una cobertura máxima del 80 %, lo que pueden reclamar por su pérdida tiene un tope de $400.</li>
 
 <li>A recibirá $300 de indemnización y B, $400</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>El plazo de liquidación permanece abierto un máximo de 3 días; en cuanto se liquida, los usuarios pueden finalizar sus indemnizaciones. Si no se liquida, los reclamantes pueden retirar los tokens que tienen en garantía y no se gasta puntuación de seguro.</p>
+<p>El plazo de liquidación permanece abierto un máximo de 3 días; en cuanto se liquida, los usuarios pueden finalizar sus indemnizaciones. Si no se liquida, los reclamantes pueden retirar los tokens que tienen en garantía y no se gasta puntuación de protección.</p>
 <p>Durante la beta, el administrador dispone de 3 días más tras la liquidación para verificarla e impugnarla con una nueva liquidación firmada por el TEE. Es una medida de seguridad para asegurarnos de que no haya errores de liquidación que puedan aprovecharse de forma maliciosa.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Finalizar las indemnizaciones</a></h3>
 <p>En esta fase, los reclamantes tienen 3 días para aceptar la indemnización. Si la aceptan,</p>
 <ol>
-<li>renuncian a los tokens asegurados que tienen en garantía y a la puntuación de seguro</li>
+<li>renuncian a los tokens protegidos que tienen en garantía y a la puntuación de protección</li>
 <li>reciben uno o varios activos del pool de cobertura por un valor total en USD igual a la indemnización que les corresponde</li>
 </ol>
-<p>Si deciden no aceptarla, pueden retirar los tokens que tienen en garantía y conservar su puntuación de seguro.</p>
+<p>Si deciden no aceptarla, pueden retirar los tokens que tienen en garantía y conservar su puntuación de protección.</p>
 <p>Tanto si la finalizan como si no, la fianza se devuelve siempre que se cumplan sus condiciones.</p>
 <p>Importante: el plazo de indemnización es de 3 días; pasado ese plazo, todas las reclamaciones pendientes se consideran no aceptadas y los reclamantes pueden retirar los tokens que tienen en garantía.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>Más adelante planeamos pasar a una red de zk-coprocesadores como <a href="https://brevis.network/">Brevis</a> para superar el <a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">walkaway test</a>.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Boosters</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="Ilustración del NFT Booster de USD8" /><br /><br />
-Los <a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> son NFT que puedes añadir al presentar una reclamación; cada uno aumenta un 1 % tu puntuación de seguro total. Los Boosters elegibles se queman cuando aceptas la indemnización; el resto se te devuelve. Puedes acumular varios. Los Boosters no se venden: solo se acuñan para los primeros usuarios que ayudan a USD8 a crecer. Síguenos en <a href="https://x.com/usd8_fi">X</a> y <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
+Los <a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> son NFT que puedes añadir al presentar una reclamación; cada uno aumenta un 1 % tu puntuación de protección total. Los Boosters elegibles se queman cuando aceptas la indemnización; el resto se te devuelve. Puedes acumular varios. Los Boosters no se venden: solo se acuñan para los primeros usuarios que ayudan a USD8 a crecer. Síguenos en <a href="https://x.com/usd8_fi">X</a> y <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
 <p>Introduce una dirección de Ethereum para ver sus Boosters</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

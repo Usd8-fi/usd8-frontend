@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Bảo hiểm DeFi - USD8 docs</title>
+        <title>Bảo vệ DeFi - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c31513e0.js";
+            window.path_to_searchindex_js = "searchindex-b24143c9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-89371170.js"></script>
+        <script src="toc-f3f90a89.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Bảo hiểm DeFi</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Bảo vệ DeFi</a></h1>
 <ul>
-<li>Người nắm giữ USD8 &amp; sUSD8 nhận điểm bảo hiểm qua từng block</li>
-<li>Điểm bảo hiểm có thể dùng để yêu cầu bồi thường cho nhiều token DeFi được bảo hiểm, kể cả USD8 và sUSD8</li>
-<li>Càng nhiều điểm, khoản chi trả càng lớn: tối đa 80% giá trị, giới hạn bởi hạn mức của pool bảo hiểm</li>
+<li>Người nắm giữ USD8 &amp; sUSD8 nhận điểm bảo vệ qua từng block</li>
+<li>Điểm bảo vệ có thể dùng để yêu cầu bồi thường cho nhiều token DeFi được bảo vệ, kể cả USD8 và sUSD8</li>
+<li>Càng nhiều điểm, khoản chi trả càng lớn: tối đa 80% giá trị, giới hạn bởi hạn mức của pool bảo vệ</li>
 <li>Điểm không thể chuyển nhượng và không bao giờ hết hạn</li>
-<li>Tiền chi trả đến từ các <a href="./cover-pools.html">pool bảo hiểm</a></li>
+<li>Tiền chi trả đến từ các <a href="./cover-pools.html">pool bảo vệ</a></li>
 </ul>
 <div class="example-box">
-<p>Ví dụ: giả sử Aave aUSDC là token được bảo hiểm với mức bảo hiểm tối đa 80%</p>
+<p>Ví dụ: giả sử Aave aUSDC là token được bảo vệ với mức bảo vệ tối đa 80%</p>
 
 <ol>
 <li>Tỷ giá aUSDC/USDC giảm từ 1 xuống 0.3</li>
 
-<li>Người dùng có điểm bảo hiểm giao lại aUSDC của mình để nhận tài sản từ pool bảo hiểm, trị giá tối đa 0.8 USDC</li>
+<li>Người dùng có điểm bảo vệ giao lại aUSDC của mình để nhận tài sản từ pool bảo vệ, trị giá tối đa 0.8 USDC</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 Gửi yêu cầu bồi thường</a></h3>
 <p>Bất kỳ ai cũng có thể gửi yêu cầu bồi thường nếu</p>
 <ol>
-<li>giá TWAP 24 giờ của một token được bảo hiểm đã giảm &gt;20% giữa hai khung 24 giờ liền kề, trong vòng 1-6 ngày qua.</li>
-<li>người yêu cầu có điểm bảo hiểm chưa sử dụng, được tích lũy ít nhất 7 ngày trước đợt giảm giá</li>
-<li>người yêu cầu đã nắm giữ token được bảo hiểm tối thiểu 7 ngày trước đợt giảm giá</li>
+<li>giá TWAP 24 giờ của một token được bảo vệ đã giảm &gt;20% giữa hai khung 24 giờ liền kề, trong vòng 1-6 ngày qua.</li>
+<li>người yêu cầu có điểm bảo vệ chưa sử dụng, được tích lũy ít nhất 7 ngày trước đợt giảm giá</li>
+<li>người yêu cầu đã nắm giữ token được bảo vệ tối thiểu 7 ngày trước đợt giảm giá</li>
 </ol>
 <p>Ngoài ra, bạn cần đặt một khoản cọc 10 USD8, được hoàn lại toàn bộ nếu đáp ứng điều kiện 2 và 3. Bạn không cần khai báo thời điểm giá giảm: TEE của chúng tôi sẽ tự tìm ra đợt giảm và xác định chính xác block.</p>
-<p>Quan trọng: thời hạn nhận yêu cầu bồi thường đóng lại 3 ngày sau yêu cầu hợp lệ đầu tiên, sau đó không thể gửi thêm yêu cầu nào cho token được bảo hiểm này.</p>
+<p>Quan trọng: thời hạn nhận yêu cầu bồi thường đóng lại 3 ngày sau yêu cầu hợp lệ đầu tiên, sau đó không thể gửi thêm yêu cầu nào cho token được bảo vệ này.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Quyết toán yêu cầu bồi thường</a></h3>
-<p>Bất kỳ ai cũng có thể quyết toán bằng cách gửi bản chứng thực (attestation) từ TEE. TEE dùng thuật toán mã nguồn mở để tính điểm bảo hiểm và khoản chi trả của từng người yêu cầu. Kết quả hoàn toàn có thể kiểm chứng.</p>
+<p>Bất kỳ ai cũng có thể quyết toán bằng cách gửi bản chứng thực (attestation) từ TEE. TEE dùng thuật toán mã nguồn mở để tính điểm bảo vệ và khoản chi trả của từng người yêu cầu. Kết quả hoàn toàn có thể kiểm chứng.</p>
 <p>Khoản chi trả của mỗi người được tính dựa trên</p>
 <ol>
-<li>điểm bảo hiểm của người yêu cầu so với tổng điểm của tất cả người yêu cầu</li>
-<li>hạn mức của pool bảo hiểm</li>
-<li>mức bảo hiểm tối đa của token được bảo hiểm</li>
+<li>điểm bảo vệ của người yêu cầu so với tổng điểm của tất cả người yêu cầu</li>
+<li>hạn mức của pool bảo vệ</li>
+<li>mức bảo vệ tối đa của token được bảo vệ</li>
 </ol>
 <div class="example-box">
-<p>Ví dụ: có 2 người yêu cầu bồi thường, A có 100 điểm và B có 200 điểm, cả hai đều ký quỹ lượng token được bảo hiểm trị giá $500, với mức bảo hiểm tối đa 80%. Pool bảo hiểm hiện có tài sản trị giá $2250.</p>
+<p>Ví dụ: có 2 người yêu cầu bồi thường, A có 100 điểm và B có 200 điểm, cả hai đều ký quỹ lượng token được bảo vệ trị giá $500, với mức bảo vệ tối đa 80%. Pool bảo vệ hiện có tài sản trị giá $2250.</p>
 
 <ol>
-<li>Hạn mức pool bảo hiểm hiện được đặt ở 50%, nên tổng cộng có thể dùng $1125. 80% trong số đó là ngân sách chi trả bồi thường, tức $900. Điểm của A bằng một nửa điểm của B, nên A được nhận tối đa $300 và B tối đa $600</li>
+<li>Hạn mức pool bảo vệ hiện được đặt ở 50%, nên tổng cộng có thể dùng $1125. 80% trong số đó là ngân sách chi trả bồi thường, tức $900. Điểm của A bằng một nửa điểm của B, nên A được nhận tối đa $300 và B tối đa $600</li>
 
-<li>Cả A và B đều ký quỹ lượng token được bảo hiểm trị giá $500; với mức bảo hiểm tối đa 80%, khoản bồi thường cho tổn thất của họ bị giới hạn ở $400.</li>
+<li>Cả A và B đều ký quỹ lượng token được bảo vệ trị giá $500; với mức bảo vệ tối đa 80%, khoản bồi thường cho tổn thất của họ bị giới hạn ở $400.</li>
 
 <li>A nhận $300, B nhận $400</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>Thời hạn quyết toán mở tối đa 3 ngày; ngay khi được quyết toán, người dùng có thể hoàn tất nhận chi trả. Nếu không được quyết toán, người yêu cầu có thể rút lại token đã ký quỹ và không bị trừ điểm bảo hiểm nào.</p>
+<p>Thời hạn quyết toán mở tối đa 3 ngày; ngay khi được quyết toán, người dùng có thể hoàn tất nhận chi trả. Nếu không được quyết toán, người yêu cầu có thể rút lại token đã ký quỹ và không bị trừ điểm bảo vệ nào.</p>
 <p>Trong giai đoạn beta, admin có thêm 3 ngày sau khi quyết toán để kiểm tra và phản bác bằng một bản quyết toán mới do TEE ký. Đây là biện pháp an toàn nhằm bảo đảm không có lỗi quyết toán độc hại nào lọt qua.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Hoàn tất chi trả</a></h3>
 <p>Ở bước này, người yêu cầu có 3 ngày để chấp nhận khoản chi trả. Nếu chấp nhận, họ sẽ</p>
 <ol>
-<li>mất số token được bảo hiểm đã ký quỹ và số điểm bảo hiểm đã dùng</li>
-<li>nhận tài sản từ pool bảo hiểm với tổng giá trị USD bằng khoản chi trả được hưởng</li>
+<li>mất số token được bảo vệ đã ký quỹ và số điểm bảo vệ đã dùng</li>
+<li>nhận tài sản từ pool bảo vệ với tổng giá trị USD bằng khoản chi trả được hưởng</li>
 </ol>
-<p>Nếu không chấp nhận khoản chi trả, người yêu cầu có thể rút lại token đã ký quỹ và giữ nguyên điểm bảo hiểm.</p>
+<p>Nếu không chấp nhận khoản chi trả, người yêu cầu có thể rút lại token đã ký quỹ và giữ nguyên điểm bảo vệ.</p>
 <p>Dù người yêu cầu có hoàn tất hay không, tiền cọc vẫn được hoàn lại miễn là đáp ứng các điều kiện về tiền cọc.</p>
 <p>Quan trọng: thời hạn nhận chi trả là 3 ngày, sau đó mọi yêu cầu còn chờ đều bị coi là không chấp nhận, và người yêu cầu có thể rút lại token đã ký quỹ.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>Trong tương lai, chúng tôi dự định chuyển sang một mạng zk-coprocessor như <a href="https://brevis.network/">Brevis</a> để vượt qua <a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">bài kiểm tra walkaway</a>.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Booster</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="Ảnh NFT Booster của USD8" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster</a> là các NFT bạn có thể thêm vào khi gửi yêu cầu bồi thường, mỗi Booster giúp tăng thêm 1% tổng điểm bảo hiểm của bạn. Các Booster đủ điều kiện sẽ bị đốt khi bạn nhận chi trả; số còn lại được trả lại cho bạn. Bạn có thể cộng dồn nhiều Booster. Booster không được bán ra, chỉ được đúc để tặng cho những người dùng giai đoạn đầu đã giúp USD8 phát triển. Hãy theo dõi chúng tôi trên <a href="https://x.com/usd8_fi">X</a> và <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster</a> là các NFT bạn có thể thêm vào khi gửi yêu cầu bồi thường, mỗi Booster giúp tăng thêm 1% tổng điểm bảo vệ của bạn. Các Booster đủ điều kiện sẽ bị đốt khi bạn nhận chi trả; số còn lại được trả lại cho bạn. Bạn có thể cộng dồn nhiều Booster. Booster không được bán ra, chỉ được đúc để tặng cho những người dùng giai đoạn đầu đã giúp USD8 phát triển. Hãy theo dõi chúng tôi trên <a href="https://x.com/usd8_fi">X</a> và <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
 <p>Nhập một địa chỉ Ethereum để kiểm tra Booster</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

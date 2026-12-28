@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Assurance DeFi - USD8 docs</title>
+        <title>Protection DeFi - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7916dd1d.js";
+            window.path_to_searchindex_js = "searchindex-98d067c4.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-21a5d395.js"></script>
+        <script src="toc-17fb4992.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Assurance DeFi</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">Protection DeFi</a></h1>
 <ul>
-<li>Les détenteurs d’USD8 et de sUSD8 gagnent du score d’assurance à chaque bloc</li>
-<li>Le score d’assurance permet de déposer des demandes d’indemnisation pour une sélection de tokens DeFi assurés, dont USD8 et sUSD8</li>
+<li>Les détenteurs d’USD8 et de sUSD8 gagnent du score de protection à chaque bloc</li>
+<li>Le score de protection permet de déposer des demandes d’indemnisation pour une sélection de tokens DeFi protégés, dont USD8 et sUSD8</li>
 <li>Plus le score est élevé, plus l’indemnisation est importante : jusqu’à 80 % de la valeur, dans la limite du plafond du pool de couverture</li>
 <li>Le score n’est pas transférable et n’expire jamais</li>
 <li>Les indemnisations sont versées par les <a href="./cover-pools.html">pools de couverture</a></li>
 </ul>
 <div class="example-box">
-<p>Exemple : supposons que l’aUSDC d’Aave soit un token assuré avec une couverture maximale de 80 %.</p>
+<p>Exemple : supposons que l’aUSDC d’Aave soit un token protégé avec une couverture maximale de 80 %.</p>
 
 <ol>
 <li>Le cours de l’aUSDC face à l’USDC passe de 1 à 0.3.</li>
 
-<li>Un utilisateur disposant d’un score d’assurance reçoit, en échange de ses aUSDC, jusqu’à 0.8 USDC de valeur en actifs du pool de couverture.</li>
+<li>Un utilisateur disposant d’un score de protection reçoit, en échange de ses aUSDC, jusqu’à 0.8 USDC de valeur en actifs du pool de couverture.</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 Déposer une demande</a></h3>
 <p>Tout le monde peut déposer une demande si :</p>
 <ol>
-<li>le prix d’un token assuré a chuté de plus de 20 % entre deux TWAP sur 24 h consécutifs, au cours des 1 à 6 derniers jours ;</li>
-<li>le demandeur dispose d’un score d’assurance non utilisé, gagné au moins 7 jours avant la baisse de prix ;</li>
-<li>le demandeur détenait le token assuré depuis au moins 7 jours avant la baisse de prix.</li>
+<li>le prix d’un token protégé a chuté de plus de 20 % entre deux TWAP sur 24 h consécutifs, au cours des 1 à 6 derniers jours ;</li>
+<li>le demandeur dispose d’un score de protection non utilisé, gagné au moins 7 jours avant la baisse de prix ;</li>
+<li>le demandeur détenait le token protégé depuis au moins 7 jours avant la baisse de prix.</li>
 </ol>
 <p>Une caution de 10 USD8 est également exigée ; elle est intégralement remboursée si les conditions 2 et 3 sont remplies. Inutile d’indiquer quand la baisse de prix a eu lieu : notre TEE la détecte et identifie lui-même le bloc exact.</p>
-<p>Important : la période de dépôt se ferme 3 jours après la première demande valide ; passé ce délai, plus aucune demande ne peut être déposée pour ce token assuré.</p>
+<p>Important : la période de dépôt se ferme 3 jours après la première demande valide ; passé ce délai, plus aucune demande ne peut être déposée pour ce token protégé.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Régler les demandes</a></h3>
-<p>Tout le monde peut régler une demande en soumettant une attestation du TEE, qui calcule le score d’assurance et l’indemnisation de chaque demandeur à l’aide d’un algorithme open source. Les résultats sont entièrement vérifiables.</p>
+<p>Tout le monde peut régler une demande en soumettant une attestation du TEE, qui calcule le score de protection et l’indemnisation de chaque demandeur à l’aide d’un algorithme open source. Les résultats sont entièrement vérifiables.</p>
 <p>Le montant de chaque indemnisation dépend :</p>
 <ol>
-<li>du score d’assurance du demandeur par rapport au score total de l’ensemble des demandeurs ;</li>
+<li>du score de protection du demandeur par rapport au score total de l’ensemble des demandeurs ;</li>
 <li>du plafond du pool de couverture ;</li>
-<li>de la couverture maximale du token assuré.</li>
+<li>de la couverture maximale du token protégé.</li>
 </ol>
 <div class="example-box">
-<p>Exemple : deux demandeurs, A avec un score de 100 et B avec un score de 200, ont chacun placé sous séquestre l’équivalent de 500 $ en tokens assurés, avec une couverture maximale de 80 %. Le pool de couverture détient actuellement 2250 $ d’actifs.</p>
+<p>Exemple : deux demandeurs, A avec un score de 100 et B avec un score de 200, ont chacun placé sous séquestre l’équivalent de 500 $ en tokens protégés, avec une couverture maximale de 80 %. Le pool de couverture détient actuellement 2250 $ d’actifs.</p>
 
 <ol>
 <li>Le plafond du pool de couverture est actuellement fixé à 50 % : 1125 $ au total peuvent donc être utilisés, dont 80 % constituent le budget de couverture des demandes, soit 900 $. A ayant deux fois moins de score que B, A peut prétendre à 300 $ au maximum, et B à 600 $.</li>
 
-<li>A et B ont tous deux placé sous séquestre 500 $ de tokens assurés ; avec une couverture maximale de 80 %, leur indemnisation est plafonnée à 400 $ pour leur perte.</li>
+<li>A et B ont tous deux placé sous séquestre 500 $ de tokens protégés ; avec une couverture maximale de 80 %, leur indemnisation est plafonnée à 400 $ pour leur perte.</li>
 
 <li>A reçoit 300 $ d’indemnisation, et B 400 $.</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>La période de règlement dure au maximum 3 jours ; dès que le règlement est effectué, les utilisateurs peuvent finaliser leur indemnisation. Faute de règlement, les demandeurs peuvent retirer leurs tokens placés sous séquestre, et aucun score d’assurance n’est consommé.</p>
+<p>La période de règlement dure au maximum 3 jours ; dès que le règlement est effectué, les utilisateurs peuvent finaliser leur indemnisation. Faute de règlement, les demandeurs peuvent retirer leurs tokens placés sous séquestre, et aucun score de protection n’est consommé.</p>
 <p>Pendant la bêta, l’administrateur dispose de 3 jours supplémentaires après le règlement pour le vérifier et le contester au moyen d’un nouveau règlement signé par le TEE. Cette mesure de sécurité garantit qu’aucun bug malveillant ne s’est glissé dans le règlement.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Finaliser les indemnisations</a></h3>
 <p>À cette étape, les demandeurs disposent de 3 jours pour accepter l’indemnisation. S’ils l’acceptent :</p>
 <ol>
-<li>ils cèdent leurs tokens assurés placés sous séquestre ainsi que leur score d’assurance ;</li>
+<li>ils cèdent leurs tokens protégés placés sous séquestre ainsi que leur score de protection ;</li>
 <li>ils reçoivent un ou plusieurs actifs du pool de couverture, pour une valeur totale en USD égale à l’indemnisation à laquelle ils ont droit.</li>
 </ol>
-<p>S’ils refusent l’indemnisation, ils peuvent retirer leurs tokens placés sous séquestre et conserver leur score d’assurance.</p>
+<p>S’ils refusent l’indemnisation, ils peuvent retirer leurs tokens placés sous séquestre et conserver leur score de protection.</p>
 <p>Qu’ils finalisent ou non, la caution leur est restituée dès lors que ses conditions sont remplies.</p>
 <p>Important : la période d’indemnisation dure 3 jours ; passé ce délai, toutes les demandes en attente sont considérées comme non acceptées, et les demandeurs peuvent retirer leurs tokens placés sous séquestre.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>Nous prévoyons de passer à terme à un réseau de zk-coprocesseurs comme <a href="https://brevis.network/">Brevis</a> afin de réussir le <a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">walkaway test</a>.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Boosters</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="Illustration du NFT Booster d’USD8" /><br /><br />
-Les <a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> sont des NFT que vous pouvez ajouter au dépôt d’une demande ; chacun augmente de 1 % votre score d’assurance total. Les Boosters éligibles sont brûlés lorsque vous acceptez l’indemnisation ; les autres vous sont rendus. Ils sont cumulables. Les Boosters ne sont pas à vendre : ils sont uniquement distribués aux premiers utilisateurs qui aident USD8 à se développer. Suivez-nous sur <a href="https://x.com/usd8_fi">X</a> et <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
+Les <a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> sont des NFT que vous pouvez ajouter au dépôt d’une demande ; chacun augmente de 1 % votre score de protection total. Les Boosters éligibles sont brûlés lorsque vous acceptez l’indemnisation ; les autres vous sont rendus. Ils sont cumulables. Les Boosters ne sont pas à vendre : ils sont uniquement distribués aux premiers utilisateurs qui aident USD8 à se développer. Suivez-nous sur <a href="https://x.com/usd8_fi">X</a> et <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
 <p>Saisissez une adresse Ethereum pour vérifier ses Boosters</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

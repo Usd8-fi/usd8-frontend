@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>DeFi保险 - USD8 docs</title>
+        <title>DeFi保障 - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ca35bc6f.js";
+            window.path_to_searchindex_js = "searchindex-d4636bf1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-751ce419.js"></script>
+        <script src="toc-8d32d6a9.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保险</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保障</a></h1>
 <ul>
-<li>持有USD8和sUSD8，每个区块都能获得保险积分</li>
-<li>保险积分可用于为多种受保DeFi代币申请理赔，USD8和sUSD8本身也在其中</li>
-<li>积分越多，赔付越多：最高可赔付80%的价值，并以承保池赔付上限为限</li>
+<li>持有USD8和sUSD8，每个区块都能获得保障积分</li>
+<li>保障积分可用于为多种受保障的DeFi代币申请理赔，USD8和sUSD8本身也在其中</li>
+<li>积分越多，赔付越多：最高可赔付80%的价值，并以保障池赔付上限为限</li>
 <li>积分不可转让，永不过期</li>
-<li>赔付资金来自<a href="./cover-pools.html">承保池</a></li>
+<li>赔付资金来自<a href="./cover-pools.html">保障池</a></li>
 </ul>
 <div class="example-box">
-<p>举例：假设Aave aUSDC是一种受保代币，最高赔付比例为80%</p>
+<p>举例：假设Aave aUSDC是一种受保障代币，最高赔付比例为80%</p>
 
 <ol>
 <li>aUSDC兑USDC的价格从1跌至0.3</li>
 
-<li>持有保险积分的用户可以交出aUSDC，每个aUSDC最多可从承保池换回价值0.8 USDC的资产</li>
+<li>持有保障积分的用户可以交出aUSDC，每个aUSDC最多可从保障池换回价值0.8 USDC的资产</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">第1步：申请理赔</a></h3>
 <p>满足以下条件时，任何人都可以申请理赔：</p>
 <ol>
-<li>某个受保代币相邻两个24小时TWAP价格之间的跌幅超过20%，且下跌发生在过去1–6天内。</li>
-<li>申请人持有未使用的保险积分，且这些积分在价格下跌前至少7天就已获得。</li>
-<li>申请人在价格下跌前已持有该受保代币至少7天。</li>
+<li>某个受保障代币相邻两个24小时TWAP价格之间的跌幅超过20%，且下跌发生在过去1–6天内。</li>
+<li>申请人持有未使用的保障积分，且这些积分在价格下跌前至少7天就已获得。</li>
+<li>申请人在价格下跌前已持有该受保障代币至少7天。</li>
 </ol>
 <p>申请时还需缴纳10 USD8保证金，只要满足条件2和3即可全额退还。你无需指明价格下跌的时间：我们的TEE会自行找出这次下跌，并精确定位到具体区块。</p>
-<p>重要提示：首笔有效理赔提交3天后，理赔窗口即关闭，此后不能再为该受保代币申请理赔。</p>
+<p>重要提示：首笔有效理赔提交3天后，理赔窗口即关闭，此后不能再为该受保障代币申请理赔。</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">第2步：结算理赔</a></h3>
-<p>任何人都可以提交TEE出具的证明来结算理赔。TEE使用开源算法计算每位申请人的保险积分和赔付金额，结果完全可验证。</p>
+<p>任何人都可以提交TEE出具的证明来结算理赔。TEE使用开源算法计算每位申请人的保障积分和赔付金额，结果完全可验证。</p>
 <p>每位申请人的赔付金额取决于：</p>
 <ol>
-<li>申请人的保险积分占全部申请人总积分的比例</li>
-<li>承保池赔付上限</li>
-<li>该受保代币的最高赔付比例</li>
+<li>申请人的保障积分占全部申请人总积分的比例</li>
+<li>保障池赔付上限</li>
+<li>该受保障代币的最高赔付比例</li>
 </ol>
 <div class="example-box">
-<p>举例：有A、B两位申请人，A有100积分，B有200积分，两人各托管了价值$500的受保代币，最高赔付比例为80%。当前承保池中有价值$2250的资产。</p>
+<p>举例：有A、B两位申请人，A有100积分，B有200积分，两人各托管了价值$500的受保障代币，最高赔付比例为80%。当前保障池中有价值$2250的资产。</p>
 
 <ol>
-<li>承保池赔付上限目前为50%，因此总共可动用$1125，其中80%即$900作为理赔预算。A的积分是B的一半，所以A最多可获赔$300，B最多$600</li>
+<li>保障池赔付上限目前为50%，因此总共可动用$1125，其中80%即$900作为理赔预算。A的积分是B的一半，所以A最多可获赔$300，B最多$600</li>
 
-<li>A和B托管的受保代币都价值$500，按80%的最高赔付比例，两人因损失可获的赔付上限均为$400。</li>
+<li>A和B托管的受保障代币都价值$500，按80%的最高赔付比例，两人因损失可获的赔付上限均为$400。</li>
 
 <li>最终A获赔$300，B获赔$400</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>结算窗口最长开放3天，结算完成后，用户即可确认赔付。如果最终没有结算，申请人可以取回托管的代币，不会消耗任何保险积分。</p>
+<p>结算窗口最长开放3天，结算完成后，用户即可确认赔付。如果最终没有结算，申请人可以取回托管的代币，不会消耗任何保障积分。</p>
 <p>Beta阶段：结算后管理员还有额外3天时间进行核查，并可提交一份由TEE签名的新结算结果来发起争议。这是一项安全措施，用于防范结算中出现恶意漏洞。</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">第3步：确认赔付</a></h3>
 <p>在这一阶段，申请人有3天时间决定是否接受赔付。如果选择接受，申请人将：</p>
 <ol>
-<li>放弃其托管的受保代币和保险积分</li>
-<li>获得承保池资产，总美元价值等于应得赔付</li>
+<li>放弃其托管的受保障代币和保障积分</li>
+<li>获得保障池资产，总美元价值等于应得赔付</li>
 </ol>
-<p>如果申请人选择不接受赔付，可以取回托管的代币，并保留保险积分。</p>
+<p>如果申请人选择不接受赔付，可以取回托管的代币，并保留保障积分。</p>
 <p>无论申请人是否确认赔付，只要满足保证金条件，保证金都会退还。</p>
 <p>重要提示：赔付窗口为3天，逾期未处理的理赔一律视为不接受，申请人可以取回托管的代币。</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>未来我们计划迁移到<a href="https://brevis.network/">Brevis</a>等zk协处理器网络，以通过<a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">“撤离测试”（walkaway test）</a>。</p>
 <h2 id="boosters"><a class="header" href="#boosters">加成卡</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="USD8加成卡NFT图案" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">加成卡（Booster）</a>是一种NFT，申请理赔时可以添加，每张可为你的保险积分总额带来1%的加成。符合条件的加成卡会在你接受赔付时销毁，其余的将退还给你。多张加成卡可以叠加。加成卡不对外出售，只铸造给帮助USD8成长的早期用户。欢迎关注我们的<a href="https://x.com/usd8_fi">X</a>和<a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>。</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">加成卡（Booster）</a>是一种NFT，申请理赔时可以添加，每张可为你的保障积分总额带来1%的加成。符合条件的加成卡会在你接受赔付时销毁，其余的将退还给你。多张加成卡可以叠加。加成卡不对外出售，只铸造给帮助USD8成长的早期用户。欢迎关注我们的<a href="https://x.com/usd8_fi">X</a>和<a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>。</p>
 <p>输入以太坊地址，查询加成卡</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

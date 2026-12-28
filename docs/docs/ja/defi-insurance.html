@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>DeFi保険 - USD8 docs</title>
+        <title>DeFi保護 - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-585c1f54.js";
+            window.path_to_searchindex_js = "searchindex-19b88377.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-29bef396.js"></script>
+        <script src="toc-587ddd5a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保険</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保護</a></h1>
 <ul>
-<li>USD8とsUSD8を保有していると、ブロックごとに保険スコアが貯まります</li>
-<li>保険スコアを使って、USD8やsUSD8を含むさまざまな保険対象DeFiトークンの保険金を請求できます</li>
+<li>USD8とsUSD8を保有していると、ブロックごとに保護スコアが貯まります</li>
+<li>保護スコアを使って、USD8やsUSD8を含むさまざまな保護対象DeFiトークンの補償を請求できます</li>
 <li>スコアが高いほど支払額も増えます。上限は価値の80%で、さらにカバープールの上限による制限があります</li>
 <li>スコアは譲渡できず、失効もしません</li>
 <li>支払いの原資は<a href="./cover-pools.html">カバープール</a>です</li>
 </ul>
 <div class="example-box">
-<p>例：Aave aUSDCが、最大補償率80%の保険対象トークンだとします</p>
+<p>例：Aave aUSDCが、最大補償率80%の保護対象トークンだとします</p>
 
 <ol>
 <li>aUSDCのUSDCに対する価格が1から0.3に下落</li>
 
-<li>保険スコアを持つユーザーは、手持ちのaUSDCと引き換えに、カバープールの資産から最大0.8 USDC相当を受け取れます</li>
+<li>保護スコアを持つユーザーは、手持ちのaUSDCと引き換えに、カバープールの資産から最大0.8 USDC相当を受け取れます</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">ステップ1：請求の提出</a></h3>
 <p>次の条件をすべて満たせば、誰でも請求を提出できます。</p>
 <ol>
-<li>保険対象トークンの連続する24時間TWAP価格を比べて、過去1〜6日の間に20%を超える下落がある</li>
-<li>価格下落の7日以上前に獲得した、未使用の保険スコアを持っている</li>
-<li>価格下落の7日以上前から、その保険対象トークンを保有している</li>
+<li>保護対象トークンの連続する24時間TWAP価格を比べて、過去1〜6日の間に20%を超える下落がある</li>
+<li>価格下落の7日以上前に獲得した、未使用の保護スコアを持っている</li>
+<li>価格下落の7日以上前から、その保護対象トークンを保有している</li>
 </ol>
 <p>請求には10 USD8の保証金（ボンド）も必要ですが、条件2と3を満たしていれば全額返金されます。価格がいつ下落したかを申告する必要はありません。下落はTEEが自動で検出し、正確なブロックまで特定します。</p>
-<p>重要：請求の受付は、最初の有効な請求から3日後に締め切られます。それ以降、その保険対象トークンについて請求は提出できません。</p>
+<p>重要：請求の受付は、最初の有効な請求から3日後に締め切られます。それ以降、その保護対象トークンについて請求は提出できません。</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">ステップ2：請求の精算</a></h3>
-<p>請求の精算は誰でも実行できます。TEEのアテステーションを提出するだけです。TEEはオープンソースのアルゴリズムで全請求者の保険スコアと支払額を計算するため、結果は誰でも完全に検証できます。</p>
+<p>請求の精算は誰でも実行できます。TEEのアテステーションを提出するだけです。TEEはオープンソースのアルゴリズムで全請求者の保護スコアと支払額を計算するため、結果は誰でも完全に検証できます。</p>
 <p>各請求者の支払額は、次の3つをもとに計算されます。</p>
 <ol>
-<li>全請求者の合計スコアに占める、その請求者の保険スコア</li>
+<li>全請求者の合計スコアに占める、その請求者の保護スコア</li>
 <li>カバープールの上限</li>
-<li>保険対象トークンの最大補償率</li>
+<li>保護対象トークンの最大補償率</li>
 </ol>
 <div class="example-box">
-<p>例：請求者はAとBの2人で、Aのスコアは100、Bは200です。2人とも、最大補償率80%の保険対象トークンを500ドル分ずつエスクローに預けています。カバープールには現在2250ドル相当の資産があります。</p>
+<p>例：請求者はAとBの2人で、Aのスコアは100、Bは200です。2人とも、最大補償率80%の保護対象トークンを500ドル分ずつエスクローに預けています。カバープールには現在2250ドル相当の資産があります。</p>
 
 <ol>
 <li>カバープールの上限は現在50%なので、使えるのは合計1125ドルです。その80%にあたる900ドルが請求に充てる予算になります。AのスコアはBの半分なので、請求できる上限はAが300ドル、Bが600ドルです</li>
 
-<li>一方、2人とも500ドル分の保険対象トークンを預けており、最大補償率は80%なので、損失に対する請求額の上限はそれぞれ400ドルです</li>
+<li>一方、2人とも500ドル分の保護対象トークンを預けており、最大補償率は80%なので、損失に対する請求額の上限はそれぞれ400ドルです</li>
 
 <li>結果として、Aには300ドル、Bには400ドルが支払われます</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>精算の受付期間は最長3日間で、精算が済めばすぐに支払いを確定できます。期間内に精算されなかった場合は、エスクローに預けたトークンを引き出せます。この場合、保険スコアは使用されません。</p>
+<p>精算の受付期間は最長3日間で、精算が済めばすぐに支払いを確定できます。期間内に精算されなかった場合は、エスクローに預けたトークンを引き出せます。この場合、保護スコアは使用されません。</p>
 <p>ベータ期間中は、精算後さらに3日間、管理者がTEE署名付きの新しい精算結果を提出して検証・異議申し立てを行えます。悪意のある精算やバグが紛れ込まないようにするための安全措置です。</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">ステップ3：支払いの確定</a></h3>
 <p>このステップでは、請求者は3日以内に支払いを受け取るかどうかを選べます。受け取る場合は、</p>
 <ol>
-<li>エスクローに預けた保険対象トークンと保険スコアを手放し、</li>
+<li>エスクローに預けた保護対象トークンと保護スコアを手放し、</li>
 <li>受け取る権利のある支払額と同じUSD価値のカバープール資産を受け取ります</li>
 </ol>
-<p>受け取らない場合は、エスクローに預けたトークンを引き出し、保険スコアもそのまま残せます。</p>
+<p>受け取らない場合は、エスクローに預けたトークンを引き出し、保護スコアもそのまま残せます。</p>
 <p>支払いを確定するかどうかにかかわらず、保証金の条件を満たしていれば保証金は返還されます。</p>
 <p>重要：支払いの受付期間は3日間です。期間を過ぎると、未処理の請求はすべて「受け取らなかった」ものとして扱われ、エスクローに預けたトークンを引き出せるようになります。</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>将来的には、<a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">ウォークアウェイテスト</a>をクリアするため、<a href="https://brevis.network/">Brevis</a>のようなzkコプロセッサネットワークへ移行する計画です。</p>
 <h2 id="boosters"><a class="header" href="#boosters">ブースター</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="USD8ブースターNFTのアートワーク" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">ブースター</a>は、請求の提出時に追加できるNFTで、1つにつき保険スコアの合計を1%押し上げます。対象となるブースターは支払いを受け取る際にバーンされ、それ以外は返却されます。複数のブースターを重ねて使うこともできます。ブースターは販売しておらず、USD8の成長に貢献してくれた初期ユーザーにのみミントされます。最新情報は<a href="https://x.com/usd8_fi">X</a>と<a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>でお知らせしています。</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">ブースター</a>は、請求の提出時に追加できるNFTで、1つにつき保護スコアの合計を1%押し上げます。対象となるブースターは支払いを受け取る際にバーンされ、それ以外は返却されます。複数のブースターを重ねて使うこともできます。ブースターは販売しておらず、USD8の成長に貢献してくれた初期ユーザーにのみミントされます。最新情報は<a href="https://x.com/usd8_fi">X</a>と<a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>でお知らせしています。</p>
 <p>Ethereumアドレスを入力すると、保有しているブースターを確認できます</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

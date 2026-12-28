@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>DeFi Sigortası - USD8 docs</title>
+        <title>DeFi Koruması - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a851b16c.js";
+            window.path_to_searchindex_js = "searchindex-2d4bed01.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-229456a1.js"></script>
+        <script src="toc-9d6bb9b1.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi Sigortası</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi Koruması</a></h1>
 <ul>
-<li>USD8 ve sUSD8 sahipleri her blokta sigorta puanı kazanır</li>
-<li>Sigorta puanıyla, USD8 ve sUSD8 dahil bir dizi sigortalı DeFi token’ı için talepte bulunabilirsiniz</li>
+<li>USD8 ve sUSD8 sahipleri her blokta koruma puanı kazanır</li>
+<li>Koruma puanıyla, USD8 ve sUSD8 dahil bir dizi korunan DeFi token’ı için talepte bulunabilirsiniz</li>
 <li>Puan ne kadar yüksekse ödeme de o kadar yüksek olur: Değerin %80’ine kadar, Teminat Havuzu limitiyle sınırlı</li>
 <li>Puan devredilemez ve süresi hiçbir zaman dolmaz</li>
 <li>Ödemeler <a href="./cover-pools.html">Teminat Havuzlarından</a> karşılanır</li>
 </ul>
 <div class="example-box">
-<p>Örnek: Aave aUSDC'nin, azami teminatı %80 olan sigortalı bir token olduğunu varsayalım</p>
+<p>Örnek: Aave aUSDC'nin, azami teminatı %80 olan korunan bir token olduğunu varsayalım</p>
 
 <ol>
 <li>aUSDC'nin USDC karşısındaki değeri 1'den 0.3'e düşer</li>
 
-<li>Sigorta puanı olan kullanıcı, aUSDC'sini vererek karşılığında Teminat Havuzu varlıklarından 0.8 USDC değerine kadar ödeme alır</li>
+<li>Koruma puanı olan kullanıcı, aUSDC'sini vererek karşılığında Teminat Havuzu varlıklarından 0.8 USDC değerine kadar ödeme alır</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 Talepte Bulunun</a></h3>
 <p>Şu koşullar sağlanıyorsa herkes talepte bulunabilir:</p>
 <ol>
-<li>Sigortalı bir token’ın art arda iki 24 saatlik TWAP fiyatı arasında, son 1-6 gün içinde %20’den fazla düşüş yaşanmışsa</li>
-<li>Talep sahibinin, fiyat düşüşünden en az 7 gün önce kazanılmış ve henüz harcanmamış sigorta puanı varsa</li>
-<li>Talep sahibi, sigortalı token’ı fiyat düşüşünden önce en az 7 gün boyunca elinde tutmuşsa</li>
+<li>Korunan bir token’ın art arda iki 24 saatlik TWAP fiyatı arasında, son 1-6 gün içinde %20’den fazla düşüş yaşanmışsa</li>
+<li>Talep sahibinin, fiyat düşüşünden en az 7 gün önce kazanılmış ve henüz harcanmamış koruma puanı varsa</li>
+<li>Talep sahibi, korunan token’ı fiyat düşüşünden önce en az 7 gün boyunca elinde tutmuşsa</li>
 </ol>
 <p>Ayrıca 10 USD8 tutarında bir depozito gerekir; 2. ve 3. koşullar sağlanırsa tamamı iade edilir. Fiyat düşüşünün ne zaman yaşandığını belirtmeniz gerekmez: TEE’miz düşüşü kendisi bulur ve hangi blokta gerçekleştiğini tam olarak belirler.</p>
-<p>Önemli: Talep süresi, ilk geçerli talepten 3 gün sonra kapanır; bundan sonra bu sigortalı token için talepte bulunulamaz.</p>
+<p>Önemli: Talep süresi, ilk geçerli talepten 3 gün sonra kapanır; bundan sonra bu korunan token için talepte bulunulamaz.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Talepleri Uzlaştırın</a></h3>
-<p>Herkes, TEE’den alınan bir onay belgesini (attestation) göndererek talepleri uzlaştırabilir. TEE, her talep sahibinin sigorta puanını ve ödemesini açık kaynak bir algoritmayla hesaplar. Sonuçlar tamamen doğrulanabilir.</p>
+<p>Herkes, TEE’den alınan bir onay belgesini (attestation) göndererek talepleri uzlaştırabilir. TEE, her talep sahibinin koruma puanını ve ödemesini açık kaynak bir algoritmayla hesaplar. Sonuçlar tamamen doğrulanabilir.</p>
 <p>Her talep sahibinin ödeme tutarı şunlara göre hesaplanır:</p>
 <ol>
-<li>Talep sahibinin sigorta puanının, tüm talep sahiplerinin toplam puanına oranı</li>
+<li>Talep sahibinin koruma puanının, tüm talep sahiplerinin toplam puanına oranı</li>
 <li>Teminat Havuzu limiti</li>
-<li>Sigortalı token’ın azami teminat oranı</li>
+<li>Korunan token’ın azami teminat oranı</li>
 </ol>
 <div class="example-box">
-<p>Örnek: İki talep sahibi var. A'nın 100, B'nin 200 puanı var ve ikisi de azami teminatı %80 olan, $500 değerinde sigortalı token'ı emanete vermiş. Teminat Havuzunda şu anda $2250 değerinde varlık bulunuyor.</p>
+<p>Örnek: İki talep sahibi var. A'nın 100, B'nin 200 puanı var ve ikisi de azami teminatı %80 olan, $500 değerinde korunan token'ı emanete vermiş. Teminat Havuzunda şu anda $2250 değerinde varlık bulunuyor.</p>
 
 <ol>
 <li>Teminat Havuzu limiti şu anda %50 olduğundan toplam $1125 kullanılabilir. Bunun %80'i, yani $900, talepleri karşılama bütçesidir. A'nın puanı B'ninkinin yarısı olduğundan A en fazla $300, B ise en fazla $600 alabilir.</li>
 
-<li>A da B de $500 değerinde sigortalı token emanete verdi; %80 azami teminatla, kayıpları için alabilecekleri tutar $400 ile sınırlıdır.</li>
+<li>A da B de $500 değerinde korunan token emanete verdi; %80 azami teminatla, kayıpları için alabilecekleri tutar $400 ile sınırlıdır.</li>
 
 <li>A $300, B ise $400 ödeme alır.</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>Uzlaştırma süresi en fazla 3 gün açık kalır; uzlaştırma yapılır yapılmaz kullanıcılar ödemelerini sonuçlandırabilir. Uzlaştırma yapılmazsa talep sahipleri emanetteki token’larını geri çekebilir ve sigorta puanları harcanmaz.</p>
+<p>Uzlaştırma süresi en fazla 3 gün açık kalır; uzlaştırma yapılır yapılmaz kullanıcılar ödemelerini sonuçlandırabilir. Uzlaştırma yapılmazsa talep sahipleri emanetteki token’larını geri çekebilir ve koruma puanları harcanmaz.</p>
 <p>Beta döneminde: Yönetici, uzlaştırmadan sonraki 3 gün boyunca sonucu doğrulayabilir ve TEE tarafından imzalanmış yeni bir uzlaştırmayla itiraz edebilir. Bu, uzlaştırmada kötüye kullanılabilecek bir hata kalmamasını sağlamaya yönelik bir güvenlik önlemidir.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Ödemeleri Sonuçlandırın</a></h3>
 <p>Bu aşamada talep sahiplerinin ödemeyi kabul etmek için 3 günü vardır. Kabul eden talep sahibi:</p>
 <ol>
-<li>Emanetteki sigortalı token’larından ve sigorta puanından vazgeçer</li>
+<li>Emanetteki korunan token’larından ve koruma puanından vazgeçer</li>
 <li>Toplam USD değeri hak ettiği ödemeye eşit olan Teminat Havuzu varlık(lar)ını alır</li>
 </ol>
-<p>Ödemeyi kabul etmeyen talep sahipleri emanetteki token’larını geri çekebilir ve sigorta puanlarını korur.</p>
+<p>Ödemeyi kabul etmeyen talep sahipleri emanetteki token’larını geri çekebilir ve koruma puanlarını saklar.</p>
 <p>Talep sahipleri ödemeyi sonuçlandırsın ya da sonuçlandırmasın, depozito koşulları sağlandığı sürece depozito iade edilir.</p>
 <p>Önemli: Ödeme süresi 3 gündür; bu süreden sonra bekleyen tüm talepler kabul edilmemiş sayılır ve talep sahipleri emanetteki token’larını geri çekebilir.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p><a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">Walkaway testini</a> geçebilmek için gelecekte <a href="https://brevis.network/">Brevis</a> gibi bir zk yardımcı işlemci (zk-coprocessor) ağına geçmeyi planlıyoruz.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Booster’lar</a></h2>
 <p><img src="../../assets/booster-600.webp" srcset="../../assets/booster-600.webp 600w, ../../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="USD8 Booster NFT görseli" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster’lar</a>, talepte bulunurken ekleyebileceğiniz NFT’lerdir; her biri toplam sigorta puanınıza %1 artış sağlar. Uygun Booster’lar ödemeyi kabul ettiğinizde yakılır, diğerleri iade edilir. Birden fazla Booster’ı bir arada kullanabilirsiniz. Booster’lar satılık değildir; yalnızca USD8’in büyümesine katkı sağlayan erken dönem kullanıcılar için basılır. <a href="https://x.com/usd8_fi">X</a> ve <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a> hesaplarımızı takip edin.</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Booster’lar</a>, talepte bulunurken ekleyebileceğiniz NFT’lerdir; her biri toplam koruma puanınıza %1 artış sağlar. Uygun Booster’lar ödemeyi kabul ettiğinizde yakılır, diğerleri iade edilir. Birden fazla Booster’ı bir arada kullanabilirsiniz. Booster’lar satılık değildir; yalnızca USD8’in büyümesine katkı sağlayan erken dönem kullanıcılar için basılır. <a href="https://x.com/usd8_fi">X</a> ve <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a> hesaplarımızı takip edin.</p>
 <p>Booster’ları sorgulamak için bir Ethereum adresi girin</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

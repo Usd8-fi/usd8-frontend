@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>DeFi Insurance - USD8 docs</title>
+        <title>DeFi Protection - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-81046d58.js";
+            window.path_to_searchindex_js = "searchindex-5c58bac5.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-e35919d5.js"></script>
+        <script src="toc-9892d7e8.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,21 +178,21 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi Insurance</a></h1>
+                        <h1 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi Protection</a></h1>
 <ul>
-<li>USD8 &amp; sUSD8 holders get insurance score every block</li>
-<li>insurance score can be used to file claims for a range of insured DeFi tokens, including USD8 and sUSD8</li>
+<li>USD8 &amp; sUSD8 holders get protection score every block</li>
+<li>protection score can be used to file claims for a range of protected DeFi tokens, including USD8 and sUSD8</li>
 <li>the more score, the more payout. Up to 80% value, capped by Cover Pool limit</li>
 <li>score is non-transferable and never expires</li>
 <li>payout funds come from the <a href="./cover-pools.html">Cover Pools</a></li>
 </ul>
 <div class="example-box">
-<p>E.g. assume Aave aUSDC is an insured token with 80% max coverage</p>
+<p>E.g. assume Aave aUSDC is a protected token with 80% max coverage</p>
 
 <ol>
 <li>aUSDC to USDC drops from 1 to 0.3</li>
 
-<li>user with insurance score gets up to 0.8 USDC in value from the Cover Pool asset, in exchange for their aUSDC</li>
+<li>user with protection score gets up to 0.8 USDC in value from the Cover Pool asset, in exchange for their aUSDC</li>
 
 </ol>
 
@@ -203,27 +203,27 @@
 <h3 id="1-file-a-claim"><a class="header" href="#1-file-a-claim">1 File a Claim</a></h3>
 <p>Anyone can file a claim if</p>
 <ol>
-<li>an insured token’s adjacent 24hr TWAP prices dropped &gt;20% in the past 1-6 days.</li>
-<li>claimer has unspent insurance score that was earned at least 7 days before the price drop</li>
-<li>claimer held the insured token for min 7 days before the price drop</li>
+<li>a protected token’s adjacent 24hr TWAP prices dropped &gt;20% in the past 1-6 days.</li>
+<li>claimer has unspent protection score that was earned at least 7 days before the price drop</li>
+<li>claimer held the protected token for min 7 days before the price drop</li>
 </ol>
 <p>There is also a 10 USD8 bond, fully refunded if conditions 2 and 3 are satisfied. You don’t need to say when the price drop happened: our TEE finds the drop and pins down the exact block itself.</p>
-<p>Important - claim window closes 3 days after the first valid claim; after that no claims can be filed for this insured token.</p>
+<p>Important - claim window closes 3 days after the first valid claim; after that no claims can be filed for this protected token.</p>
 <h3 id="2-settle-claims"><a class="header" href="#2-settle-claims">2 Settle Claims</a></h3>
-<p>Anyone can settle a claim by submitting an attestation from the TEE which uses open-sourced algorithm to compute every claimer’s insurance score and payout. Results are fully verifiable.</p>
+<p>Anyone can settle a claim by submitting an attestation from the TEE which uses open-sourced algorithm to compute every claimer’s protection score and payout. Results are fully verifiable.</p>
 <p>Individual payout amount is calculated based on</p>
 <ol>
-<li>claimer’s insurance score vs total score from all claimers</li>
+<li>claimer’s protection score vs total score from all claimers</li>
 <li>Cover Pool limit</li>
-<li>max coverage of the insured token</li>
+<li>max coverage of the protected token</li>
 </ol>
 <div class="example-box">
-<p>E.g. 2 claimers, A has 100 score and B has 200 score, and they both escrowed $500 worth of insured tokens with a max coverage of 80%. Current Cover Pool has $2250 worth of assets.</p>
+<p>E.g. 2 claimers, A has 100 score and B has 200 score, and they both escrowed $500 worth of protected tokens with a max coverage of 80%. Current Cover Pool has $2250 worth of assets.</p>
 
 <ol>
 <li>the Cover Pool limit is currently set to 50%, so total $1125 can be used. 80% of which is the budget to cover claims which is $900. A has half as much score as B, A can claim up to $300 and B $600</li>
 
-<li>Both A and B escrowed $500 worth of insured tokens, at max coverage of 80%, their claims are capped at $400 for their loss.</li>
+<li>Both A and B escrowed $500 worth of protected tokens, at max coverage of 80%, their claims are capped at $400 for their loss.</li>
 
 <li>A will get $300 payout, B gets $400</li>
 
@@ -231,15 +231,15 @@
 
 </div>
 
-<p>Settlement window opens for max 3 days, as soon as it’s settled, users can finalize their payouts. If not settled, claimers can withdraw their escrowed tokens, no insurance scores will be spent.</p>
+<p>Settlement window opens for max 3 days, as soon as it’s settled, users can finalize their payouts. If not settled, claimers can withdraw their escrowed tokens, no protection scores will be spent.</p>
 <p>During beta - admin has an extra 3 days after settlement to verify and dispute with a TEE signed new settlement. This is a safety measure to ensure no malicious settlement bugs exist.</p>
 <h3 id="3-finalize-payouts"><a class="header" href="#3-finalize-payouts">3 Finalize Payouts</a></h3>
 <p>During this process claimers have 3 days to accept the payout. If they choose to accept, they will</p>
 <ol>
-<li>forfeit their escrowed insured token and insurance score</li>
+<li>forfeit their escrowed protected token and protection score</li>
 <li>receive Cover Pool asset(s) with total USD value matching the entitled payout</li>
 </ol>
-<p>If claimers choose to not accept the payout, they can withdraw escrowed tokens and keep their insurance score.</p>
+<p>If claimers choose to not accept the payout, they can withdraw escrowed tokens and keep their protection score.</p>
 <p>No matter whether claimers choose to finalize or not, the bond will be returned as long as bond conditions are met.</p>
 <p>Important - payout window is 3 days, after that all pending claims are considered not accepted; claimers can withdraw their escrowed tokens.</p>
 <h2 id="tee"><a class="header" href="#tee">TEE</a></h2>
@@ -247,7 +247,7 @@
 <p>We plan to shift to a zk-coprocessor network like <a href="https://brevis.network/">Brevis</a> in the future to pass the <a href="https://trustlessness.eth.limo/general/2025/11/11/the-trustless-manifesto.html">walkaway test</a>.</p>
 <h2 id="boosters"><a class="header" href="#boosters">Boosters</a></h2>
 <p><img src="../assets/booster-600.webp" srcset="../assets/booster-600.webp 600w, ../assets/booster-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 300px" width="300" height="289" loading="lazy" decoding="async" alt="USD8 Booster NFT artwork" /><br /><br />
-<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> are NFTs you can add when filing a claim, each giving a 1% boost to your total insurance score. Eligible Boosters are burned when you accept the payout; the rest are returned. You can stack multiple Boosters. Boosters are not for sale; they are only minted to early stage users who help USD8 grow. Follow our <a href="https://x.com/usd8_fi">X</a> and <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
+<a href="https://etherscan.io/address/0x6f74ce39bb1d75c56e2fe5f349a6a5f51ce6f12d">Boosters</a> are NFTs you can add when filing a claim, each giving a 1% boost to your total protection score. Eligible Boosters are burned when you accept the payout; the rest are returned. You can stack multiple Boosters. Boosters are not for sale; they are only minted to early stage users who help USD8 grow. Follow our <a href="https://x.com/usd8_fi">X</a> and <a href="https://t.me/+e84i2oYk1ao1MTk1">Telegram</a>.</p>
 <p>Enter an Ethereum address to check Boosters</p>
 <div class="booster-check">
 <input id="booster-address" type="text" placeholder="0x..." autocomplete="off" spellcheck="false">

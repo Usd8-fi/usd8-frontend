@@ -3,12 +3,12 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Pool bảo hiểm - USD8 docs</title>
+        <title>Pool bảo vệ - USD8 docs</title>
 
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c31513e0.js";
+            window.path_to_searchindex_js = "searchindex-b24143c9.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-89371170.js"></script>
+        <script src="toc-f3f90a89.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -178,19 +178,19 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="cover-pools"><a class="header" href="#cover-pools">Pool bảo hiểm</a></h1>
-<p>Pool bảo hiểm là các vault công khai mà bất kỳ ai cũng có thể nạp và rút bất cứ lúc nào. Mỗi pool bảo hiểm</p>
+                        <h1 id="cover-pools"><a class="header" href="#cover-pools">Pool bảo vệ</a></h1>
+<p>Pool bảo vệ là các vault công khai mà bất kỳ ai cũng có thể nạp và rút bất cứ lúc nào. Mỗi pool bảo vệ</p>
 <ul>
 <li>nhận nạp một token cụ thể, ví dụ wstETH</li>
 <li>trả APY bằng USD8, lấy từ lợi suất ngân quỹ của USD8</li>
 <li>có quy mô giới hạn</li>
 </ul>
 <div class="example-box">
-  Cảnh báo: tài sản trong pool bảo hiểm sẽ được dùng để chi trả bồi thường nếu bất kỳ token được bảo hiểm nào giảm giá từ 20% trở lên.
+  Cảnh báo: tài sản trong pool bảo vệ sẽ được dùng để chi trả bồi thường nếu bất kỳ token được bảo vệ nào giảm giá từ 20% trở lên.
 </div>
 
-<h2 id="insured-tokens"><a class="header" href="#insured-tokens">Token được bảo hiểm</a></h2>
-<p>Các token được bảo hiểm đều được đánh giá, lựa chọn kỹ lưỡng và điều chỉnh liên tục. USD8 công nhận các báo cáo kiểm toán bảo mật độc lập hoặc chứng nhận từ những nguồn sau.</p>
+<h2 id="insured-tokens"><a class="header" href="#insured-tokens">Token được bảo vệ</a></h2>
+<p>Các token được bảo vệ đều được đánh giá, lựa chọn kỹ lưỡng và điều chỉnh liên tục. USD8 công nhận các báo cáo kiểm toán bảo mật độc lập hoặc chứng nhận từ những nguồn sau.</p>
 <ul>
 <li><a href="https://www.openzeppelin.com/">OpenZeppelin</a></li>
 <li><a href="https://trailofbits.com/">Trail of Bits</a></li>
@@ -199,10 +199,10 @@
 </ul>
 <h2 id="withdraw"><a class="header" href="#withdraw">Rút tiền</a></h2>
 <p>Rút tiền cần trải qua thời gian chờ 7 ngày, và bạn có thể gửi yêu cầu rút bất cứ lúc nào khi không có yêu cầu bồi thường nào đang diễn ra.</p>
-<p>Nếu có yêu cầu bồi thường mới phát sinh trong thời gian này, quá trình rút sẽ tạm dừng cho đến khi sự cố được giải quyết, việc này có thể mất thêm 9-12 ngày trong giai đoạn beta (6-9 ngày sau beta) tính từ yêu cầu bồi thường đầu tiên. Trong suốt thời gian đó, toàn bộ tài sản đang chờ rút vẫn có thể bị dùng để chi trả bồi thường bảo hiểm.</p>
-<p>Tài sản đang trong thời gian chờ rút không sinh lợi suất nhưng vẫn tiếp tục bảo hiểm cho các yêu cầu bồi thường. Sau khi hết thời gian chờ, bạn có thể rút tài sản bất cứ lúc nào; khi đó tài sản không còn bảo hiểm cho yêu cầu bồi thường nào và cũng không còn sinh lợi suất.</p>
-<h2 id="insurance-payout-limit"><a class="header" href="#insurance-payout-limit">Hạn mức chi trả bảo hiểm</a></h2>
-<p>Tổng số tiền chi trả từ pool bảo hiểm cho mỗi sự cố có một hạn mức, hiện được đặt ở 50%, nghĩa là khoản chi trả tối đa cho mỗi sự cố không vượt quá 50% quy mô hiện tại của pool bảo hiểm.</p>
+<p>Nếu có yêu cầu bồi thường mới phát sinh trong thời gian này, quá trình rút sẽ tạm dừng cho đến khi sự cố được giải quyết, việc này có thể mất thêm 9-12 ngày trong giai đoạn beta (6-9 ngày sau beta) tính từ yêu cầu bồi thường đầu tiên. Trong suốt thời gian đó, toàn bộ tài sản đang chờ rút vẫn có thể bị dùng để chi trả bồi thường.</p>
+<p>Tài sản đang trong thời gian chờ rút không sinh lợi suất nhưng vẫn có thể được dùng để chi trả bồi thường. Sau khi hết thời gian chờ, bạn có thể rút tài sản bất cứ lúc nào; khi đó tài sản không còn được dùng để chi trả bất kỳ yêu cầu bồi thường nào và cũng không còn sinh lợi suất.</p>
+<h2 id="insurance-payout-limit"><a class="header" href="#insurance-payout-limit">Hạn mức chi trả</a></h2>
+<p>Tổng số tiền chi trả từ pool bảo vệ cho mỗi sự cố có một hạn mức, hiện được đặt ở 50%, nghĩa là khoản chi trả tối đa cho mỗi sự cố không vượt quá 50% quy mô hiện tại của pool bảo vệ.</p>
 
                     </main>
 

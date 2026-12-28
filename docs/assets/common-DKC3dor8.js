@@ -1,0 +1,1 @@
+var e={language:`语言`,metrics:{apy:`年化收益率`,tvl:`总锁仓`,window7D:`7日`,window30D:`30日`,apySuffix:`年化`,windowApy:`{window}年化`},pools:{wsteth:`wstETH保障池`,usd8:`USD8保障池`,msloss:`msLOSS保障池`}};export{e as default};

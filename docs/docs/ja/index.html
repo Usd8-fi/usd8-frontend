@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-585c1f54.js";
+            window.path_to_searchindex_js = "searchindex-19b88377.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-29bef396.js"></script>
+        <script src="toc-587ddd5a.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -182,7 +182,7 @@
 <div class="docs-video" id="video-explainer"><video controls="" playsinline="" preload="metadata" poster="../../assets/video/usd8-explainer-poster.jpg" aria-label="USD8 explained in one minute"><source src="../../assets/video/usd8-explainer.mp4" type="video/mp4"></video></div>
 
 <p>USD8は、USDCに1:1で裏付けられたステーブルコインです。</p>
-<p>USD8の目的は、現在のDeFiにおけるインセンティブ設計のゆがみを正すことです。そのための2つの主要な機能として、<a href="./defi-insurance.html">無料のDeFi保険</a>と<a href="./white-hat-economy.html">ホワイトハット・エコノミー</a>を備えています。背景にある考え方は<a href="./philosophy.html">思想的ルーツ</a>をご覧ください。</p>
+<p>USD8の目的は、現在のDeFiにおけるインセンティブ設計のゆがみを正すことです。そのための2つの主要な機能として、<a href="./defi-insurance.html">無料のDeFi保護</a>と<a href="./white-hat-economy.html">ホワイトハット・エコノミー</a>を備えています。背景にある考え方は<a href="./philosophy.html">思想的ルーツ</a>をご覧ください。</p>
 <h2 id="why-usd8"><a class="header" href="#why-usd8">USD8を選ぶ理由</a></h2>
 <div class="table-wrapper">
 <table>
@@ -192,15 +192,15 @@
 <tbody>
 <tr><td>価格の安定性</td><td><span class="comparison-yes" aria-label="あり">✓</span><br><small>USDCで1:1に裏付け</small></td><td><span class="comparison-yes" aria-label="あり">✓</span></td></tr>
 <tr><td>利回りを得る機会</td><td><span class="comparison-yes" aria-label="あり">✓</span></td><td><span class="comparison-yes" aria-label="あり">✓</span></td></tr>
-<tr><td>ステーブルコイン自体に保険が付く</td><td><span class="comparison-yes" aria-label="あり">✓</span><br><small>カバープールの規模まで</small></td><td><span class="comparison-no" aria-label="なし">✕</span></td></tr>
-<tr><td>厳選された他のDeFiトークンにも保険が付く</td><td><span class="comparison-yes" aria-label="あり">✓</span></td><td><span class="comparison-no" aria-label="なし">✕</span></td></tr>
+<tr><td>ステーブルコイン自体が保護される</td><td><span class="comparison-yes" aria-label="あり">✓</span><br><small>カバープールの規模まで</small></td><td><span class="comparison-no" aria-label="なし">✕</span></td></tr>
+<tr><td>厳選された他のDeFiトークンも保護される</td><td><span class="comparison-yes" aria-label="あり">✓</span></td><td><span class="comparison-no" aria-label="なし">✕</span></td></tr>
 <tr><td>将来のDeFiハッキングの抑止につながる</td><td><span class="comparison-yes" aria-label="あり">✓</span><br><small>ホワイトハット・エコノミーによる</small></td><td><span class="comparison-no" aria-label="なし">✕</span></td></tr>
 </tbody>
 </table>
 </div>
 <h2 id="how-to-use-usd8"><a class="header" href="#how-to-use-usd8">USD8の使い方</a></h2>
-<p>リスクを抑えたいDeFiユーザー：USD8を保有するか、USD8で利回りを得るだけで、USD8自体を含むさまざまなDeFiトークンやポジションを対象とした無料のDeFi保険が付きます。</p>
-<p>リスクを取ってでも高い年利を狙いたい方：USD8のカバープールに預け入れれば、DeFi保険を支える側に回りながら高い年利を得られます。</p>
+<p>リスクを抑えたいDeFiユーザー：USD8を保有するか、USD8で利回りを得るだけで、USD8自体を含むさまざまなDeFiトークンやポジションを対象とした無料のDeFi保護を受けられます。</p>
+<p>リスクを取ってでも高い年利を狙いたい方：USD8のカバープールに預け入れれば、DeFi保護を支える側に回りながら高い年利を得られます。</p>
 <h2 id="onchain--open-sourced"><a class="header" href="#onchain--open-sourced">オンチェーン＋オープンソース</a></h2>
 <p>USD8のシステムはオンチェーンとオフチェーンの2つで構成され、コードはすべてオープンソースです。オンチェーン部分は一般的なDeFiの慣行にならい、重要な設定はタイムロックを経由して変更します。オフチェーン部分では、オープンソースのアルゴリズムをTEEで実行して計算を行うため、その結果は誰でも検証できます。</p>
 <p>このドキュメントでは、USD8の仕組みをできるだけわかりやすく説明します。技術的な詳細やコードの実装は、<a href="https://github.com/Usd8-fi/usd8-core">Githubリポジトリ</a>をご覧ください。</p>

@@ -8,7 +8,7 @@
 
         <!-- Custom HTML head -->
 
-        <meta name="description" content="USD8 protocol, insurance, cover pools, and ecosystem documentation">
+        <meta name="description" content="USD8 protocol, DeFi protection, cover pools, and ecosystem documentation">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "navy";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ca35bc6f.js";
+            window.path_to_searchindex_js = "searchindex-d4636bf1.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-751ce419.js"></script>
+        <script src="toc-8d32d6a9.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -185,12 +185,12 @@
 <p>管理员可以执行以下系统设置：</p>
 <ul>
 <li>将USD8金库资金部署到预先批准的策略中，但不能直接新增策略</li>
-<li>管理暂停、收入分配权重、协议费率以及承保池存款上限</li>
+<li>管理暂停、收入分配权重、协议费率以及保障池存款上限</li>
 </ul>
 <p>时间锁负责管理敏感的系统设置：</p>
 <ul>
 <li>添加/移除管理员，或替换时间锁</li>
-<li>配置承保池、受保代币、积分规则、预言机、理赔事件/退出时间参数、理赔保证金以及TEE签名者</li>
+<li>配置保障池、受保障代币、积分规则、预言机、理赔事件/退出时间参数、理赔保证金以及TEE签名者</li>
 <li>管理Treasury策略和收入分配</li>
 <li>调用endBetaMode（不可逆），禁用合约升级和Beta阶段的结算更正</li>
 </ul>
@@ -205,12 +205,12 @@
 </li>
 </ul>
 <p>Beta结束后，这两项权限都将取消。</p>
-<h2 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保险</a></h2>
-<p>DeFi保险对所有USD8/sUSD8用户免费，但赔付金额会因申请人的保险积分和承保池规模上限而有所不同。</p>
+<h2 id="defi-insurance"><a class="header" href="#defi-insurance">DeFi保障</a></h2>
+<p>DeFi保障对所有USD8/sUSD8用户免费，但赔付金额会因申请人的保障积分和保障池规模上限而有所不同。</p>
 <p>如果赔付未达预期，我们设计的流程允许用户自由选择接受或拒绝。</p>
-<h2 id="cover-pool"><a class="header" href="#cover-pool">承保池</a></h2>
-<p>承保池要用于支付理赔，因此风险更高。我们的团队会仔细审核每一个受保代币，尽可能降低风险，详见<a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">如何降低承保池LP的风险？</a>。</p>
-<p>承保池LP应充分了解其中的风险。</p>
+<h2 id="cover-pool"><a class="header" href="#cover-pool">保障池</a></h2>
+<p>保障池要用于支付理赔，因此风险更高。我们的团队会仔细审核纳入保障的每一个代币，尽可能降低风险，详见<a href="./faqs.html#how-do-you-reduce-the-cover-pool-lp-risk">如何降低保障池LP的风险？</a>。</p>
+<p>保障池LP应充分了解其中的风险。</p>
 <h2 id="tees"><a class="header" href="#tees">TEE</a></h2>
 <p>USD8系统使用链下TEE计算保障金额，这意味着当前系统依赖我们运营的服务器。不过，我们计划未来迁移到基于zk协处理器网络的去信任化方案。</p>
 <h2 id="external-services"><a class="header" href="#external-services">外部服务</a></h2>
