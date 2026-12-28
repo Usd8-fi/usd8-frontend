@@ -1216,6 +1216,14 @@ small a,
   margin-top: 36px;
 }
 
+/* Tablets: no room for the language menu beside the links, so it takes the next row. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .landing-footer-links {
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    row-gap: 28px;
+  }
+}
+
 .landing-footer-links > div {
   display: flex;
   flex-direction: column;
@@ -2727,7 +2735,7 @@ html[dir="rtl"] .landing-footer { margin-left: 0; margin-right: -68px; }
 html[dir="rtl"] .file-claim-field select { padding-right: 14px; padding-left: 42px; }
 html[dir="rtl"] .claim-simulator-breakdown dd { text-align: left; }
 html[dir="rtl"] .activity-ticker { direction: ltr; }
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   html[dir="rtl"] .landing-footer { margin-left: 0; margin-right: -20px; }
 }
 html[dir="rtl"] .file-claim-field select { background-position: left 18px center; }
