@@ -4,8 +4,8 @@ import HeaderPixels from './HeaderPixels.jsx';
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
-function stubGraphics({ reducedMotion = false } = {}) {
-  const gl = new Proxy({ drawArrays: vi.fn(), uniform3f: vi.fn(), getAttribLocation: () => 0, getProgramParameter: () => true }, {
+function stubGraphics({ reducedMotion = false, gl: fake } = {}) {
+  const gl = fake ?? new Proxy({ drawArrays: vi.fn(), uniform3f: vi.fn(), getAttribLocation: () => 0, getProgramParameter: () => true }, {
     get: (target, key) => target[key] ?? (() => ({})),
   });
   let next;
@@ -29,6 +29,36 @@ describe('header pixel background', () => {
     const { container } = render(<HeaderPixels />);
     expect(container.querySelector('.landing-top-band')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('canvas')).not.toHaveAttribute('data-ready');
+  });
+
+  // Privacy extensions and some bots return a fake context (Sentry USD8-FRONTEND-N).
+  it('leaves the plain gradient when the context is missing drawing calls', () => {
+    const fake = new Proxy({ getProgramParameter: () => true }, {
+      get: (target, key) => (key === 'uniform3fv' ? undefined : target[key] ?? (() => ({}))),
+    });
+    const { frames } = stubGraphics({ gl: fake });
+    const { container } = render(<HeaderPixels />);
+    expect(container.querySelector('canvas')).not.toHaveAttribute('data-ready');
+    expect(frames).not.toHaveBeenCalled();
+  });
+
+  it('leaves the plain gradient when setting up the context throws', () => {
+    const fake = new Proxy({}, { get: (target, key) => (key === 'createProgram' ? () => { throw new Error('blocked'); } : () => ({})) });
+    stubGraphics({ gl: fake });
+    const { container } = render(<HeaderPixels />);
+    expect(container.querySelector('canvas')).not.toHaveAttribute('data-ready');
+  });
+
+  it('stops the band instead of crashing when drawing throws', () => {
+    const drawArrays = vi.fn(() => { throw new Error('context gone'); });
+    const fake = new Proxy({ drawArrays, getProgramParameter: () => true }, {
+      get: (target, key) => target[key] ?? (() => ({})),
+    });
+    const { frames } = stubGraphics({ gl: fake });
+    const { container } = render(<HeaderPixels />);
+    expect(drawArrays).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('canvas')).not.toHaveAttribute('data-ready');
+    expect(frames).not.toHaveBeenCalled();
   });
 
   it('draws one still frame when the visitor prefers reduced motion', () => {

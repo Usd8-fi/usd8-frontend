@@ -66,9 +66,27 @@ const START = 7;
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
+// Every WebGL call the band makes. Privacy extensions and some bots hand out a fake
+// context that lacks some of them; the band then stays the plain gradient.
+const GL_CALLS = [
+  'createProgram', 'createShader', 'shaderSource', 'compileShader', 'attachShader', 'linkProgram',
+  'getProgramParameter', 'useProgram', 'bindBuffer', 'createBuffer', 'bufferData', 'getAttribLocation',
+  'enableVertexAttribArray', 'vertexAttribPointer', 'getUniformLocation', 'viewport', 'drawArrays',
+  'uniform1f', 'uniform1i', 'uniform2f', 'uniform3f', 'uniform3fv',
+];
+
+// Decoration only, so any failure here must leave the page working.
 function createPixels(canvas) {
+  try {
+    return setUpPixels(canvas);
+  } catch {
+    return null;
+  }
+}
+
+function setUpPixels(canvas) {
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
-  if (!gl) return null;
+  if (!gl || GL_CALLS.some((name) => typeof gl[name] !== 'function')) return null;
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
     const shader = gl.createShader(type);
@@ -114,14 +132,26 @@ export default function HeaderPixels() {
   useEffect(() => {
     const canvas = ref.current;
     if (!window.WebGLRenderingContext) return undefined;
-    const draw = createPixels(canvas);
-    if (!draw) return undefined;
+    const paint = createPixels(canvas);
+    if (!paint) return undefined;
 
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let last = 0;
     let elapsed = 0;
     let visible = true;
+    let broken = false;
+    // A drawing call that fails later stops the band instead of crashing the page.
+    const draw = (...args) => {
+      if (broken) return;
+      try {
+        paint(...args);
+      } catch {
+        broken = true;
+        window.cancelAnimationFrame(frame);
+        delete canvas.dataset.ready;
+      }
+    };
     let mouse = null;   // where the mouse is now
     const glow = { x: 0.5, y: 0.5, heat: 0 };   // follows it, a little behind
 
@@ -146,7 +176,7 @@ export default function HeaderPixels() {
     const update = () => {
       window.cancelAnimationFrame(frame);
       draw(elapsed, glow);
-      if (visible && !still?.matches) {
+      if (!broken && visible && !still?.matches) {
         last = performance.now();
         frame = window.requestAnimationFrame(tick);
       }
@@ -173,7 +203,7 @@ export default function HeaderPixels() {
     resized.observe(canvas);
     still?.addEventListener?.('change', update);
     update();
-    canvas.dataset.ready = '';
+    if (!broken) canvas.dataset.ready = '';
 
     // The browser took the graphics context away: fall back to the plain band.
     const lost = () => { window.cancelAnimationFrame(frame); delete canvas.dataset.ready; };
