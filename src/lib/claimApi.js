@@ -10,11 +10,11 @@ import { t } from './i18n.js';
 const JOB_ID_PATTERN = /^[0-9a-f]{64}$/;
 const DEFAULT_POLL_INTERVAL_MS = 3_000;
 const DEFAULT_OPEN_MAX_WAIT_MS = 10 * 60 * 1_000;
-// The enclave may run for 2 hours (usd8-core: parent_timeout_seconds), plus the machine's boot.
-const DEFAULT_SETTLEMENT_MAX_WAIT_MS = 135 * 60 * 1_000;
+// The enclave may run for 5 hours (usd8-core: parent_timeout_seconds), plus the machine's boot.
+const DEFAULT_SETTLEMENT_MAX_WAIT_MS = 315 * 60 * 1_000;
 const MAX_SETTLEMENT_ATTEMPTS = 8;
 // Longer than each operation's longest wait, so a retry resumes the same job.
-const JOB_RETENTION_MS = { open: 3_600_000, settlement: 3 * 3_600_000 };
+const JOB_RETENTION_MS = { open: 3_600_000, settlement: 6 * 3_600_000 };
 
 // Accepted handles have no observers; retain them for the explicit resume window,
 // without extending the GC lifetime of unrelated metrics or cached artifacts.
