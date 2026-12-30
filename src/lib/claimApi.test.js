@@ -98,7 +98,7 @@ describe('accepted job retention with real QueryClient GC', () => {
 
   it.each([
     ['open', 10 * 60_000],
-    ['settlement', 21 * 60_000],
+    ['settlement', 135 * 60_000],
   ])('resumes %s after its normal timeout, beyond five-minute GC', async (operation, duration) => {
     const api = await loadClaimApi();
     const { queryClient } = await import('./dataCache.js');
@@ -145,7 +145,10 @@ describe('accepted handle expiry and advisory boundaries', () => {
     vi.setSystemTime(new Date('2026-10-08T12:00:00Z'));
   });
 
-  it.each(['open', 'settlement'])('expires %s at one hour without polling extending retention', async (operation) => {
+  it.each([
+    ['open', 3_600_000],
+    ['settlement', 3 * 3_600_000],
+  ])('expires %s after its retention without polling extending it', async (operation, retention) => {
     const api = await loadClaimApi();
     const { queryClient } = await import('./dataCache.js');
     const start = Date.now();
@@ -162,11 +165,11 @@ describe('accepted handle expiry and advisory boundaries', () => {
     }));
     await expect(prepare({ signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
     const handle = queryClient.getQueryCache().find({ queryKey: ['claim-job'], exact: false });
-    expect(handle.state.data.expiresAt).toBe(start + 3_600_000);
-    await vi.advanceTimersByTimeAsync(3_600_000 - 1);
+    expect(handle.state.data.expiresAt).toBe(start + retention);
+    await vi.advanceTimersByTimeAsync(retention - 1);
     expect(queryClient.getQueryData(handle.queryKey)?.jobId).toBe(JOB_ID);
     // Move wall time only: explicit expiry must reject even before GC executes.
-    vi.setSystemTime(start + 3_600_000);
+    vi.setSystemTime(start + retention);
     fetch.mockClear();
     fetch.mockImplementation(async (_url, init) => new Response(JSON.stringify(
       init.method === 'POST' ? { accepted: true, jobId: JOB_ID }
@@ -184,7 +187,7 @@ describe('accepted handle expiry and advisory boundaries', () => {
       init.method === 'POST' ? { accepted: true, jobId: JOB_ID } : completedSettlementJob(),
     ), { status: init.method === 'POST' ? 202 : 200 })));
     await prepareSettlement(5n, options);
-    await vi.advanceTimersByTimeAsync(3_600_000);
+    await vi.advanceTimersByTimeAsync(3 * 3_600_000);
     const { queryClient } = await import('./dataCache.js');
     expect(queryClient.getQueryCache().findAll({ queryKey: ['claim-job'] })).toHaveLength(0);
     fetch.mockClear();

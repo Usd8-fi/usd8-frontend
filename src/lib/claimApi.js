@@ -10,13 +10,15 @@ import { t } from './i18n.js';
 const JOB_ID_PATTERN = /^[0-9a-f]{64}$/;
 const DEFAULT_POLL_INTERVAL_MS = 3_000;
 const DEFAULT_OPEN_MAX_WAIT_MS = 10 * 60 * 1_000;
-const DEFAULT_SETTLEMENT_MAX_WAIT_MS = 21 * 60 * 1_000;
+// The enclave may run for 2 hours (usd8-core: parent_timeout_seconds), plus the machine's boot.
+const DEFAULT_SETTLEMENT_MAX_WAIT_MS = 135 * 60 * 1_000;
 const MAX_SETTLEMENT_ATTEMPTS = 8;
-const JOB_RETENTION_MS = 3_600_000;
+// Longer than each operation's longest wait, so a retry resumes the same job.
+const JOB_RETENTION_MS = { open: 3_600_000, settlement: 3 * 3_600_000 };
 
 // Accepted handles have no observers; retain them for the explicit resume window,
 // without extending the GC lifetime of unrelated metrics or cached artifacts.
-queryClient.setQueryDefaults(['claim-job'], { gcTime: JOB_RETENTION_MS });
+queryClient.setQueryDefaults(['claim-job'], { gcTime: JOB_RETENTION_MS.settlement });
 
 // `status` is the job's terminal status ('failed' or 'expired'); `code` is
 // the service's machine code, shown as-is.
@@ -111,7 +113,8 @@ function rememberedJob(key) {
 }
 
 function rememberJob(key, accepted) {
-  queryClient.setQueryData(key, { ...accepted, expiresAt: Date.now() + JOB_RETENTION_MS });
+  const [, operation] = key;
+  queryClient.setQueryData(key, { ...accepted, expiresAt: Date.now() + JOB_RETENTION_MS[operation] });
 }
 
 function wait(milliseconds, signal) {
