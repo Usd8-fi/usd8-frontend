@@ -1778,6 +1778,12 @@ small a,
   margin: 0;
 }
 
+.claim-status-actions .usd8-dialog-submit:disabled {
+  background: var(--accent);
+  opacity: .5;
+  cursor: default;
+}
+
 @media (max-width: 760px) {
   body {
     overflow-x: hidden;

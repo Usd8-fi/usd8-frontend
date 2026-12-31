@@ -1334,6 +1334,30 @@ describe('App', () => {
     expect(mocks.writeContractAsync).not.toHaveBeenCalled();
   });
 
+  it('disables the settle button while a settlement is prepared and offers it again after a failure', async () => {
+    mocks.account.address = '0x0000000000000000000000000000000000000001';
+    mocks.account.isConnected = true;
+    mocks.fetchLandingChainData.mockResolvedValue({
+      balances: { usdc: '0', usd8: '0', savings: '0', savingsAssets: '0', coverAsset: '0', poolShares: '0', insuredTokens: { 'test-msloss': '0' } },
+      pools: [coverPoolFixture()], activeIncidentId: '1', claim: null,
+      incident: { id: '1', tokenId: 'test-msloss', phaseDeadlineMilliseconds: Date.now() - 3_600_000,
+        phaseWindowMilliseconds: 3 * 86_400_000, root: `0x${'00'.repeat(32)}`, poolAddrs: [], poolOrder: [] },
+      insurance: { tokens: LISTED_INSURANCE_TOKENS, claimBond: '10' },
+    });
+    let fail;
+    mocks.prepareSettlement.mockImplementation(() => new Promise((_, reject) => { fail = reject; }));
+    render(<App />);
+    fireEvent.click(await screen.findByRole('button', { name: /Settle Claims .* for test-msloss/ }));
+    const dialog = await screen.findByRole('dialog', { name: 'Claim Status for msLOSS' });
+    const button = within(dialog).getByRole('button', { name: 'Settle All Claims' });
+    expect(button).toBeEnabled();
+    fireEvent.click(button);
+    await waitFor(() => expect(mocks.prepareSettlement).toHaveBeenCalledOnce());
+    expect(button).toBeDisabled();
+    fail(new Error('settlement failed'));
+    await waitFor(() => expect(button).toBeEnabled());
+  });
+
   it('requests settleIncident from the settlement-open UI for a nonclaimant', async () => {
     const zeroRoot = `0x${'00'.repeat(32)}`;
     const pool = '0x00000000000000000000000000000000000000c1';

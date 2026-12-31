@@ -133,6 +133,7 @@ export default function FileClaimDialog({
   claimStatus = null,
   incident = null,
   payoutLoading = false,
+  actionPending = false,
   submitUnavailableReason = '',
   statusMessage = '',
   statusTone = 'neutral',
@@ -434,7 +435,7 @@ export default function FileClaimDialog({
             {actionButtons.length > 0 || statusMessage ? (
               <div className="claim-status-actions">
                 {actionButtons.map(([id, action]) => (
-                  <button className="usd8-dialog-submit" type="button" onClick={action} key={id}>{t(`fileClaim.action.${id}`)}</button>
+                  <button className="usd8-dialog-submit" type="button" disabled={actionPending} onClick={action} key={id}>{t(`fileClaim.action.${id}`)}</button>
                 ))}
                 {actionButtons.some(([id]) => id === 'settleAllClaims') ? (
                   <SettlementFinalityNote claimDeadlineMilliseconds={claimIncident?.phaseDeadlineMilliseconds} />

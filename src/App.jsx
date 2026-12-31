@@ -1468,6 +1468,7 @@ export default function App({ autoConnect = false }) {
           claimStatus={selectedClaimStatus}
           incident={actionableIncident?.tokenId === claimToken.id ? actionableIncident : null}
           payoutLoading={payoutLoading}
+          actionPending={operationBusy}
           submitUnavailableReason={(!score ? t('app.score.unavailableForClaim') : '') || (activeIncidentDetailsLoading
             ? t('app.claim.incidentLoading')
             : '') || (actionableIncident?.tokenId === claimToken.id && actionableIncident.minHoldingRequiredBlocks == null

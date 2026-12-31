@@ -545,7 +545,7 @@ describe('FileClaimDialog', () => {
     ['settlement-expired', 'Return Tokens', 'onReturnTokens'],
     ['payout-open', 'Accept Payout', 'onAcceptPayout'],
     ['payout-expired', 'Cancel Payout and Return Tokens', 'onCancelPayout'],
-  ])('renders the correct %s transaction action', (state, label, callbackName) => {
+  ])('renders the correct %s transaction action, disabled while one is pending', (state, label, callbackName) => {
     const callbacks = {
       onSettle: vi.fn(),
       onReturnTokens: vi.fn(),
@@ -555,7 +555,8 @@ describe('FileClaimDialog', () => {
     const root = state.startsWith('payout') ? `0x${'11'.repeat(32)}` : `0x${'00'.repeat(32)}`;
     const deadline = Date.now() - 1_000;
     const phaseWindow = state.endsWith('expired') ? 1 : 86_400_000;
-    render(<FileClaimDialog
+    const dialog = (actionPending) => (<FileClaimDialog
+      actionPending={actionPending}
       token="test-msloss"
       insuredTokens={[{ id: 'test-msloss', symbol: 'msLOSS', balance: '400' }]}
       availableScore="1"
@@ -568,6 +569,11 @@ describe('FileClaimDialog', () => {
       onClose={vi.fn()}
       {...callbacks}
     />);
+    const { rerender } = render(dialog(true));
+    expect(screen.getByRole('button', { name: label })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: label }));
+    expect(callbacks[callbackName]).not.toHaveBeenCalled();
+    rerender(dialog(false));
     fireEvent.click(screen.getByRole('button', { name: label }));
     expect(callbacks[callbackName]).toHaveBeenCalledOnce();
     if (state === 'payout-open') {
