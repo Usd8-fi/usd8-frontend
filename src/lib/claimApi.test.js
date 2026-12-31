@@ -1166,3 +1166,133 @@ describe('prepareSettlement', () => {
     })).rejects.toThrow('Claim service returned a corrupt settlement download.');
   });
 });
+
+describe('temporary failures while waiting for a job', () => {
+  const OPTIONS = { ...SETTLEMENT_SNAPSHOT, chainId: 11155111, registry: REGISTRY, defiInsurance: DEFI_INSURANCE, pollIntervalMs: 0 };
+  const UNAVAILABLE = 'Claim verification service is temporarily unavailable.';
+  const answer = (body, status = 200) => new Response(JSON.stringify(body), { status });
+  const accepted = () => answer({ accepted: true, jobId: JOB_ID }, 202);
+  const unavailable = () => answer({ error: 'UNAVAILABLE' }, 503);
+  const brokenBody = () => new Response(new ReadableStream({ start: (stream) => stream.error(new TypeError('network error')) }));
+  const posts = (fetchMock) => fetchMock.mock.calls.filter(([, options]) => options.method === 'POST');
+  // Each step is a response factory or an error; the last step repeats.
+  function answers(...steps) {
+    const fetchMock = vi.fn(async () => {
+      const step = steps.length > 1 ? steps.shift() : steps[0];
+      if (step instanceof Error) throw step;
+      return step();
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  }
+  function downloadableResult() {
+    const bytes = new TextEncoder().encode(JSON.stringify({ schemaVersion: 1, ...completedSettlementJob() }));
+    const link = () => answer({ jobId: JOB_ID, status: 'completed', download: {
+      url: 'https://usd8-results.s3.eu-central-1.amazonaws.com/result.json',
+      sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length, expiresInSeconds: 300,
+    } });
+    return { link, file: () => new Response(bytes) };
+  }
+
+  it.each([
+    ['service unavailable', unavailable],
+    ['bad gateway', () => answer({}, 502)],
+    ['gateway timeout', () => answer({}, 504)],
+    ['lost connection', new TypeError('Failed to fetch')],
+    ['connection lost inside the answer', brokenBody],
+  ])('keeps asking for a finished settlement after: %s', async (_, failure) => {
+    const pending = () => answer({ jobId: JOB_ID, status: 'pending' });
+    const fetchMock = answers(accepted, pending, failure, pending, failure, failure, () => answer(completedSettlementJob()));
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, OPTIONS)).resolves.toMatchObject({ root: SETTLEMENT_ROOT });
+    expect(fetchMock).toHaveBeenCalledTimes(7);
+    expect(posts(fetchMock)).toHaveLength(1);
+  });
+
+  it('stops at once when the stored result fails its verification', async () => {
+    const fetchMock = answers(accepted, () => answer({ error: 'INVALID_JOB_STATE' }, 500));
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, OPTIONS)).rejects.toThrow('Claim verification request failed (500).');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports the outage, not a timeout, when it lasts until the deadline', async () => {
+    let now = 1_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
+    const fetchMock = answers(accepted, () => { now += 1_000; return unavailable(); });
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, { ...OPTIONS, maxWaitMs: 5_000 })).rejects.toThrow(UNAVAILABLE);
+    expect(fetchMock).toHaveBeenCalledTimes(6);
+  });
+
+  it('stops asking when the user leaves', async () => {
+    const controller = new AbortController();
+    const fetchMock = answers(accepted, () => { controller.abort(); return unavailable(); });
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, { ...OPTIONS, signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('launches no second job when the first answer after an outage is a failure', async () => {
+    const fetchMock = answers(accepted, unavailable, () => answer({ jobId: JOB_ID, status: 'failed', payload: {} }));
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, OPTIONS)).rejects.toThrow('Claim settlement failed.');
+    expect(posts(fetchMock)).toHaveLength(1);
+  });
+
+  it.each([
+    ['refused', () => new Response('', { status: 403 })],
+    ['unreachable', new TypeError('Failed to fetch')],
+    ['cut off', brokenBody],
+  ])('asks for a new link when the download is %s', async (_, failure) => {
+    const { link, file } = downloadableResult();
+    const fetchMock = answers(accepted, link, failure, link, file);
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, OPTIONS)).resolves.toMatchObject({ root: SETTLEMENT_ROOT });
+    expect(fetchMock).toHaveBeenCalledTimes(5);
+  });
+
+  it('gives up after five failed downloads', async () => {
+    const { link } = downloadableResult();
+    const failure = () => new Response('', { status: 403 });
+    const fetchMock = answers(accepted, link, failure, link, failure, link, failure, link, failure, link, failure);
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, OPTIONS)).rejects.toThrow('Claim settlement download failed.');
+    expect(fetchMock).toHaveBeenCalledTimes(11);
+  });
+
+  it('loads the payouts of a settled incident after a temporary failure', async () => {
+    const fetchMock = answers(unavailable, () => answer(completedSettlementJob()));
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, { ...OPTIONS, expectedRoot: SETTLEMENT_ROOT })).resolves.toMatchObject({ root: SETTLEMENT_ROOT });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(posts(fetchMock)).toHaveLength(0);
+  });
+
+  it('reports a payout loading outage after one minute', async () => {
+    let now = 1_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
+    const fetchMock = answers(() => { now += 20_000; return unavailable(); });
+    const { prepareSettlement } = await loadClaimApi();
+
+    await expect(prepareSettlement(5n, { ...OPTIONS, expectedRoot: SETTLEMENT_ROOT })).rejects.toThrow(UNAVAILABLE);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('keeps asking for an incident authorization after a temporary failure', async () => {
+    const fetchMock = answers(accepted, unavailable, new TypeError('Failed to fetch'), () => answer(completedOpeningJob()));
+    const { prepareIncidentOpen } = await loadClaimApi();
+
+    await expect(prepareIncidentOpen(INSURED_TOKEN, OPTIONS)).resolves.toEqual({ referenceBlock: 12345678n, signature: SIGNATURE });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    expect(posts(fetchMock)).toHaveLength(1);
+  });
+});

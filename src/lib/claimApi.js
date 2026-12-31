@@ -14,6 +14,9 @@ const DEFAULT_OPEN_MAX_WAIT_MS = 10 * 60 * 1_000;
 // the upload (usd8-core: DEFAULT_JOB_TTL_SECONDS), so by then the job has a final status.
 const DEFAULT_SETTLEMENT_MAX_WAIT_MS = 355 * 60 * 1_000;
 const MAX_SETTLEMENT_ATTEMPTS = 8;
+// Loading a settled result has a user waiting on it, so an outage is reported after a minute.
+const SETTLEMENT_LOOKUP_RETRY_MS = 60_000;
+const MAX_DOWNLOAD_ATTEMPTS = 5;
 // Longer than each operation's longest wait, so a retry resumes the same job.
 const JOB_RETENTION_MS = { open: 3_600_000, settlement: 7 * 3_600_000 };
 
@@ -33,6 +36,9 @@ const MAX_UINT256 = (1n << 256n) - 1n;
 const MAX_UINT256_DECIMAL = MAX_UINT256.toString();
 const ZERO_ROOT = `0x${'00'.repeat(32)}`;
 
+// The question failed (service, network or download) and says nothing about the job, which runs on.
+class TemporaryServiceError extends Error {}
+
 function apiError(status, operation = 'incident-open') {
   // The eligibility window is stated up front in the dialog, so it is not repeated here.
   // Settlement preflight reads finalized state: an incident newer than the
@@ -42,9 +48,10 @@ function apiError(status, operation = 'incident-open') {
     : t('lib.claimService.noQualifyingDrop'));
   if (status === 409) return new Error(t('lib.claimService.incidentActive'));
   if (status === 429) return new Error(t('lib.claimService.busy'));
-  return new Error(status === 503
-    ? t('lib.claimService.unavailable')
-    : t('lib.claimService.requestFailed', { status }));
+  if (status === 503) return new TemporaryServiceError(t('lib.claimService.unavailable'));
+  const message = t('lib.claimService.requestFailed', { status });
+  // Not 500: the service answers that when a stored result fails its verification.
+  return status === 502 || status === 504 ? new TemporaryServiceError(message) : new Error(message);
 }
 
 function validAdvisory(advisory, expected) {
@@ -158,9 +165,9 @@ async function fetchWithRateLimitRetry(url, options, {
     } catch (error) {
       checkAbort(signal);
       if (timeout.aborted || error?.name === 'TimeoutError') {
-        throw new Error(t('lib.claimService.tooSlow'), { cause: error });
+        throw new TemporaryServiceError(t('lib.claimService.tooSlow'), { cause: error });
       }
-      throw new Error(t('lib.claimService.unreachable'), { cause: error });
+      throw new TemporaryServiceError(t('lib.claimService.unreachable'), { cause: error });
     }
     await onResponse?.(response);
     if (response.status !== 429) return response;
@@ -171,6 +178,36 @@ async function fetchWithRateLimitRetry(url, options, {
       rateLimitRetryDelay(response, retryIntervalMs),
       remainingMilliseconds,
     ), signal);
+  }
+}
+
+/// Asks again after a temporary failure, until `until`; any other error is final. The service checks a
+/// finished result against the chain on every poll, so one failed RPC read must not end a wait of hours.
+async function askUntilAnswered(ask, { until, retryIntervalMs, signal, onRetry }) {
+  let failedDownloads = 0;
+  while (true) {
+    try {
+      return await ask();
+    } catch (error) {
+      if (!(error instanceof TemporaryServiceError) || Date.now() + retryIntervalMs >= until) throw error;
+      // Each attempt can transfer the full result, so a slow connection must not repeat it for hours.
+      if (error.download) failedDownloads += 1;
+      if (failedDownloads >= MAX_DOWNLOAD_ATTEMPTS) throw error;
+    }
+    onRetry?.();
+    await wait(retryIntervalMs, signal);
+  }
+}
+
+async function jobAnswer(response, signal, operation) {
+  if (!response.ok) throw apiError(response.status, operation);
+  try {
+    return await response.json();
+  } catch (error) {
+    checkAbort(signal);
+    // A complete body that is not JSON is a wrong answer; anything else is a lost connection.
+    if (error instanceof SyntaxError) throw error;
+    throw new TemporaryServiceError(t('lib.claimService.unreachable'), { cause: error });
   }
 }
 
@@ -266,6 +303,11 @@ function settlementProofs(incidentId, rows, expectedRoot) {
   }));
 }
 
+function downloadError(cause, signal) {
+  checkAbort(signal);
+  return Object.assign(new TemporaryServiceError(t('lib.claimService.downloadFailed'), { cause }), { download: true });
+}
+
 async function downloadedTerminal(download, expectedJobId, signal) {
   if (!download || typeof download !== 'object'
       || !/^[0-9a-f]{64}$/.test(download.sha256)
@@ -294,8 +336,8 @@ async function downloadedTerminal(download, expectedJobId, signal) {
     redirect: 'error',
     referrerPolicy: 'no-referrer',
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(30_000)]) : AbortSignal.timeout(30_000),
-  });
-  if (!response.ok || !response.body) throw new Error(t('lib.claimService.downloadFailed'));
+  }).catch((error) => { throw downloadError(error, signal); });
+  if (!response.ok || !response.body) throw downloadError(undefined, signal);
   const contentLength = response.headers.get('content-length');
   if (contentLength !== null
       && (!/^(0|[1-9]\d*)$/.test(contentLength) || Number(contentLength) !== download.bytes)) {
@@ -306,7 +348,7 @@ async function downloadedTerminal(download, expectedJobId, signal) {
   const reader = response.body.getReader();
   let total = 0;
   while (true) {
-    const { done, value } = await reader.read();
+    const { done, value } = await reader.read().catch((error) => { throw downloadError(error, signal); });
     if (done) break;
     total += value.byteLength;
     if (total > download.bytes || total > MAX_DOWNLOADED_RESULT_BYTES) {
@@ -476,31 +518,30 @@ async function prepareSettlementUncached(incidentId, {
         incidentIdText,
         expectedRoot.toLowerCase(),
       ].join('/');
-      const lookupResponse = await fetchWithRateLimitRetry(settlementUrl, {
-        method: 'GET',
-        headers: { accept: 'application/json' },
-        cache: 'no-store',
-        signal,
-      }, { deadline, retryIntervalMs: pollIntervalMs, signal });
-      if (lookupResponse.ok) {
-        const job = await lookupResponse.json();
-        const payload = await completedSettlementPayload(job, undefined, signal);
-        return {
-          ...validateSettlement(payload, {
-            chainId,
-            registry,
-            defiInsurance,
-            incidentId: canonicalIncidentId,
-            expectedRoot,
-            ...expectedPoolSnapshot,
-          }),
-          source: { route: settlementUrl, jobId: job.jobId },
-        };
-      }
-      if (lookupResponse.status === 404) {
-        throw new Error('Claim service returned no immutable settlement artifact for the expected root.');
-      }
-      throw apiError(lookupResponse.status, 'settlement');
+      const { job, payload } = await askUntilAnswered(async () => {
+        const lookupResponse = await fetchWithRateLimitRetry(settlementUrl, {
+          method: 'GET',
+          headers: { accept: 'application/json' },
+          cache: 'no-store',
+          signal,
+        }, { deadline, retryIntervalMs: pollIntervalMs, signal });
+        if (lookupResponse.status === 404) {
+          throw new Error('Claim service returned no immutable settlement artifact for the expected root.');
+        }
+        const answer = await jobAnswer(lookupResponse, signal, 'settlement');
+        return { job: answer, payload: await completedSettlementPayload(answer, undefined, signal) };
+      }, { until: Math.min(deadline, Date.now() + SETTLEMENT_LOOKUP_RETRY_MS), retryIntervalMs: pollIntervalMs, signal });
+      return {
+        ...validateSettlement(payload, {
+          chainId,
+          registry,
+          defiInsurance,
+          incidentId: canonicalIncidentId,
+          expectedRoot,
+          ...expectedPoolSnapshot,
+        }),
+        source: { route: settlementUrl, jobId: job.jobId },
+      };
     }
   }
   // Terminals are immutable, so one key is one attempt. Walk a deterministic
@@ -540,14 +581,23 @@ async function prepareSettlementUncached(incidentId, {
     // stepping further would launch another instance per attempt.
     let launchedHere = false;
     while (Date.now() <= deadline) {
-      const pollResponse = await fetchWithRateLimitRetry(jobUrl, {
-        headers: { accept: 'application/json' }, cache: 'no-store', signal,
-      }, { deadline, retryIntervalMs: pollIntervalMs, signal });
-      if (!pollResponse.ok) throw apiError(pollResponse.status, 'settlement');
-      const job = await pollResponse.json();
-      if (job?.jobId !== accepted.jobId) throw new Error('Claim service returned another job.');
+      const { job, payload } = await askUntilAnswered(async () => {
+        const answer = await jobAnswer(await fetchWithRateLimitRetry(jobUrl, {
+          headers: { accept: 'application/json' }, cache: 'no-store', signal,
+        }, { deadline, retryIntervalMs: pollIntervalMs, signal }), signal, 'settlement');
+        if (answer?.jobId !== accepted.jobId) throw new Error('Claim service returned another job.');
+        return {
+          job: answer,
+          payload: answer.status === 'completed' ? await completedSettlementPayload(answer, accepted.jobId, signal) : null,
+        };
+      }, {
+        until: deadline,
+        retryIntervalMs: pollIntervalMs,
+        signal,
+        // Whether the key was already spent is now unknown, so never launch another job after this.
+        onRetry: () => { launchedHere = true; },
+      });
       if (job.status === 'completed') {
-        const payload = await completedSettlementPayload(job, accepted.jobId, signal);
         return {
           ...validateSettlement(payload, {
             chainId,
@@ -686,7 +736,7 @@ export async function prepareIncidentOpen(insuredToken, {
   }
 
   while (Date.now() <= deadline) {
-    const pollResponse = await fetchWithRateLimitRetry(`${claimApiBaseUrlForChain(chainId)}/jobs/${accepted.jobId}`, {
+    const job = await askUntilAnswered(async () => jobAnswer(await fetchWithRateLimitRetry(`${claimApiBaseUrlForChain(chainId)}/jobs/${accepted.jobId}`, {
       headers: { accept: 'application/json' },
       cache: 'no-store',
       signal,
@@ -696,9 +746,7 @@ export async function prepareIncidentOpen(insuredToken, {
       signal,
       onResponse,
       busyMessage,
-    });
-    if (!pollResponse.ok) throw apiError(pollResponse.status);
-    const job = await pollResponse.json();
+    }), signal), { until: deadline, retryIntervalMs: pollIntervalMs, signal });
     if (job?.jobId !== accepted.jobId) throw new Error('Claim service returned another job.');
     if (job.status === 'completed') {
       queryClient.removeQueries({ queryKey: resumeKey, exact: true });
