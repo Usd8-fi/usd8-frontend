@@ -53,7 +53,7 @@ Les demandes d’indemnisation ne devraient pas être fréquentes, mais le risqu
 
 ## Qu’est-ce qui change pendant la bêta ? {#whats-different-in-beta}
 La bêta comporte quelques garde-fous que nous prévoyons de retirer ensuite : pendant la bêta, l’administrateur et le Timelock disposent de droits et de privilèges particuliers.
-- L’administrateur ou le Timelock peut contester le règlement des indemnisations d’un incident en soumettant une nouvelle racine de règlement (settlement root). Cela ajoute aussi au processus de demande une période de contestation de 3 jours, qui sera supprimée après la bêta.
+- L’administrateur peut signer les règlements dans le cas peu probable d’une défaillance du TEE. L’administrateur ou le Timelock peut contester le règlement des indemnisations d’un incident en soumettant une nouvelle racine de règlement (settlement root). Cela ajoute aussi au processus de demande une période de contestation de 3 jours, qui sera supprimée après la bêta.
 - Le Timelock peut mettre à niveau Registry, USD8, Treasury et DefiInsurance ; nous prévoyons de supprimer cette possibilité après la bêta.
 
 

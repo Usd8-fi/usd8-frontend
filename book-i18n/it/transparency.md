@@ -19,7 +19,7 @@ Il Timelock gestisce le impostazioni di sistema sensibili:
 ## Durante la beta {#during-beta}
 La beta prevede alcune misure di sicurezza temporanee in più, che danno all'admin e al Timelock privilegi extra.
 
-- L'admin o il Timelock possono correggere la settlement root; per questo la procedura di risarcimento include anche una finestra di contestazione di 3 giorni
+- L'admin può firmare le liquidazioni nell'improbabile caso di un guasto del TEE. L'admin o il Timelock possono correggere la settlement root; per questo la procedura di risarcimento include anche una finestra di contestazione di 3 giorni
 
 - Il Timelock può aggiornare (upgrade) Registry, USD8, Treasury e DefiInsurance
 

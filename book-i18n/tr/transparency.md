@@ -19,7 +19,7 @@ Timelock hassas sistem ayarlarını yönetir:
 ## Beta Döneminde {#during-beta}
 Betada, yöneticiye ve timelock'a ek yetkiler veren birkaç ekstra güvenlik önlemi bulunur.
 
-- Yönetici veya Timelock uzlaştırma kökünü (settlement root) düzeltebilir; bu da talep sürecine 3 günlük bir itiraz süresi ekler
+- Düşük bir ihtimal olsa da TEE arızalanırsa yönetici uzlaştırmaları imzalayabilir. Yönetici veya Timelock uzlaştırma kökünü (settlement root) düzeltebilir; bu da talep sürecine 3 günlük bir itiraz süresi ekler
 
 - Timelock; Registry, USD8, Treasury ve DefiInsurance sözleşmelerini yükseltebilir
 

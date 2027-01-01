@@ -53,7 +53,7 @@ Não esperamos que pedidos de indenização sejam frequentes, mas a possibilidad
 
 ## O que muda durante o beta? {#whats-different-in-beta}
 O beta tem algumas "rodinhas de segurança" que planejamos remover depois: durante o beta, o admin e o Timelock têm direitos e privilégios especiais.
-- O admin ou o Timelock pode contestar a liquidação das indenizações de um incidente enviando uma nova raiz de liquidação (settlement root). Isso também acrescenta um prazo de contestação de 3 dias ao processo de indenização, que será removido depois do beta.
+- O admin pode assinar liquidações no caso improvável de falha do TEE. O admin ou o Timelock pode contestar a liquidação das indenizações de um incidente enviando uma nova raiz de liquidação (settlement root). Isso também acrescenta um prazo de contestação de 3 dias ao processo de indenização, que será removido depois do beta.
 - O Timelock pode fazer upgrade de Registry, USD8, Treasury e DefiInsurance; planejamos remover essa possibilidade de upgrade depois do beta.
 
 

@@ -53,7 +53,7 @@ No esperamos que haya reclamaciones a menudo, pero la posibilidad siempre existe
 
 ## ¿Qué cambia durante la beta? {#whats-different-in-beta}
 La beta incluye algunas medidas de seguridad provisionales que planeamos retirar después; mientras dure, el administrador y el Timelock tienen derechos y privilegios especiales.
-- El administrador o el Timelock pueden impugnar la liquidación de las indemnizaciones de un incidente enviando una nueva raíz de liquidación. Esto añade además un plazo de impugnación de 3 días al proceso de reclamación, que desaparecerá después de la beta.
+- El administrador puede firmar liquidaciones en el caso improbable de que falle el TEE. El administrador o el Timelock pueden impugnar la liquidación de las indemnizaciones de un incidente enviando una nueva raíz de liquidación. Esto añade además un plazo de impugnación de 3 días al proceso de reclamación, que desaparecerá después de la beta.
 - El Timelock puede actualizar Registry, USD8, Treasury y DefiInsurance; tras la beta planeamos eliminar esta posibilidad de actualización.
 
 

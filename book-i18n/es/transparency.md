@@ -19,7 +19,7 @@ El Timelock gestiona los ajustes sensibles del sistema
 ## Durante la beta {#during-beta}
 La beta incluye algunas medidas de seguridad provisionales que dan privilegios adicionales al administrador y al Timelock.
 
-- El administrador o el Timelock pueden corregir la raíz de liquidación, lo que además añade un plazo de impugnación de 3 días al proceso de reclamación
+- El administrador puede firmar liquidaciones en el caso improbable de que falle el TEE. El administrador o el Timelock pueden corregir la raíz de liquidación, lo que además añade un plazo de impugnación de 3 días al proceso de reclamación
 
 - El Timelock puede actualizar Registry, USD8, Treasury y DefiInsurance
 

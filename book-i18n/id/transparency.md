@@ -19,7 +19,7 @@ Timelock mengelola pengaturan sistem yang sensitif
 ## Selama Beta {#during-beta}
 Selama beta ada beberapa "roda bantu" pengaman tambahan yang memberi admin dan timelock wewenang ekstra.
 
-- Admin atau Timelock dapat mengoreksi settlement root, yang juga menambahkan masa sanggah 3 hari ke proses klaim
+- Admin dapat menandatangani penyelesaian jika TEE gagal, meski kemungkinannya kecil. Admin atau Timelock dapat mengoreksi settlement root, yang juga menambahkan masa sanggah 3 hari ke proses klaim
 
 - Timelock dapat meng-upgrade Registry, USD8, Treasury, dan DefiInsurance
 

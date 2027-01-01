@@ -53,7 +53,7 @@ Chúng tôi không dự kiến yêu cầu bồi thường sẽ xảy ra thườn
 
 ## Giai đoạn beta có gì khác? {#whats-different-in-beta}
 Giai đoạn beta có một vài cơ chế an toàn tạm thời mà chúng tôi dự định gỡ bỏ sau đó; trong beta, admin/Timelock có một số quyền hạn đặc biệt.
-- Admin hoặc Timelock có thể phản bác bản quyết toán chi trả của một sự cố bằng cách gửi một settlement root mới. Điều này cũng thêm thời hạn tranh chấp 3 ngày vào quy trình bồi thường, và sẽ được bỏ đi sau beta.
+- Admin có thể ký quyết toán trong trường hợp hiếm hoi TEE gặp sự cố. Admin hoặc Timelock có thể phản bác bản quyết toán chi trả của một sự cố bằng cách gửi một settlement root mới. Điều này cũng thêm thời hạn tranh chấp 3 ngày vào quy trình bồi thường, và sẽ được bỏ đi sau beta.
 - Timelock có thể nâng cấp Registry, USD8, Treasury và DefiInsurance; chúng tôi dự định loại bỏ khả năng nâng cấp sau beta.
 
 

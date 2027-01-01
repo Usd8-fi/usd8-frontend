@@ -53,7 +53,7 @@ Taleplerin sık yaşanması beklenmez, ancak bu olasılık her zaman vardır.
 
 ## Betada neler farklı? {#whats-different-in-beta}
 Betada, sonrasında kaldırmayı planladığımız birkaç güvenlik önlemi bulunur; beta süresince yönetici/Timelock özel hak ve yetkilere sahiptir.
-- Yönetici veya Timelock, yeni bir uzlaştırma kökü (settlement root) göndererek bir olayın ödeme uzlaştırmasına itiraz edebilir. Bu, talep sürecine 3 günlük bir itiraz süresi de ekler; bu süre beta sonrasında kaldırılacak.
+- Düşük bir ihtimal olsa da TEE arızalanırsa yönetici uzlaştırmaları imzalayabilir. Yönetici veya Timelock, yeni bir uzlaştırma kökü (settlement root) göndererek bir olayın ödeme uzlaştırmasına itiraz edebilir. Bu, talep sürecine 3 günlük bir itiraz süresi de ekler; bu süre beta sonrasında kaldırılacak.
 - Timelock; Registry, USD8, Treasury ve DefiInsurance sözleşmelerini yükseltebilir. Beta sonrasında yükseltilebilirliği kaldırmayı planlıyoruz.
 
 

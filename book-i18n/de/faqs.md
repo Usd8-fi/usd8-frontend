@@ -53,7 +53,7 @@ Erstattungsfälle dürften selten vorkommen, ausgeschlossen sind sie aber nie.
 
 ## Was ist in der Beta anders? {#whats-different-in-beta}
 In der Beta gibt es noch einige Sicherheitsvorkehrungen – sozusagen Stützräder –, die wir danach entfernen wollen. Während der Beta haben Admin und Timelock besondere Rechte und Befugnisse:
-- Admin oder Timelock können die Abrechnung der Auszahlungen eines Vorfalls anfechten, indem sie einen neuen Settlement-Root einreichen. Dadurch kommt eine 3-tägige Anfechtungsfrist zum Antragsprozess hinzu, die nach der Beta entfällt.
+- Der Admin kann Abrechnungen signieren, falls die TEE wider Erwarten ausfällt. Admin oder Timelock können die Abrechnung der Auszahlungen eines Vorfalls anfechten, indem sie einen neuen Settlement-Root einreichen. Dadurch kommt eine 3-tägige Anfechtungsfrist zum Antragsprozess hinzu, die nach der Beta entfällt.
 - Der Timelock kann Registry, USD8, Treasury und DefiInsurance upgraden. Nach der Beta wollen wir die Upgradefähigkeit entfernen.
 
 

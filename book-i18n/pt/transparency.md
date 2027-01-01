@@ -19,7 +19,7 @@ O Timelock gerencia as configurações sensíveis do sistema:
 ## Durante o beta {#during-beta}
 O beta tem algumas "rodinhas de segurança" extras, que dão privilégios adicionais ao admin e ao timelock.
 
-- O admin ou o Timelock pode corrigir a raiz de liquidação, o que também acrescenta um prazo de contestação de 3 dias ao processo de indenização
+- O admin pode assinar liquidações no caso improvável de falha do TEE. O admin ou o Timelock pode corrigir a raiz de liquidação, o que também acrescenta um prazo de contestação de 3 dias ao processo de indenização
 
 - O Timelock pode fazer upgrade de Registry, USD8, Treasury e DefiInsurance
 

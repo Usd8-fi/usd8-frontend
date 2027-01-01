@@ -53,7 +53,7 @@ Klaim diperkirakan tidak akan sering terjadi, tetapi kemungkinannya selalu ada.
 
 ## Apa yang berbeda selama beta? {#whats-different-in-beta}
 Selama beta ada beberapa "roda bantu" pengaman yang rencananya akan dilepas setelah beta berakhir. Selama beta, admin/Timelock memiliki hak dan wewenang khusus.
-- Admin atau Timelock dapat menyanggah penyelesaian pembayaran suatu insiden dengan mengirimkan settlement root baru. Ini juga menambahkan masa sanggah 3 hari ke proses klaim, yang akan dihapus setelah beta.
+- Admin dapat menandatangani penyelesaian jika TEE gagal, meski kemungkinannya kecil. Admin atau Timelock dapat menyanggah penyelesaian pembayaran suatu insiden dengan mengirimkan settlement root baru. Ini juga menambahkan masa sanggah 3 hari ke proses klaim, yang akan dihapus setelah beta.
 - Timelock dapat meng-upgrade Registry, USD8, Treasury, dan DefiInsurance; kami berencana menghapus kemampuan upgrade ini setelah beta.
 
 

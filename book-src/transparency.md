@@ -19,7 +19,7 @@ Timelock manages sensitive system settings
 ## During Beta
 Beta has a few extra safety training wheels that give admin and timelock extra privileges.
 
-- Admin or Timelock can correct settlement root, which also adds a 3 day dispute window to the claim process
+- Admin can sign settlements in the unlikely event of a TEE failure. Admin or Timelock can correct settlement root, which also adds a 3 day dispute window to the claim process
 
 - Timelock can upgrade Registry, USD8, Treasury, and DefiInsurance
 

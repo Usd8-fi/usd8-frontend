@@ -19,7 +19,7 @@ Der Timelock verwaltet sensible Systemeinstellungen:
 ## Während der Beta {#during-beta}
 In der Beta gibt es einige zusätzliche Sicherheitsvorkehrungen – sozusagen Stützräder –, die Admin und Timelock erweiterte Befugnisse geben:
 
-- Admin oder Timelock können den Settlement-Root korrigieren; dadurch kommt eine 3-tägige Anfechtungsfrist zum Antragsprozess hinzu
+- Der Admin kann Abrechnungen signieren, falls die TEE wider Erwarten ausfällt. Admin oder Timelock können den Settlement-Root korrigieren; dadurch kommt eine 3-tägige Anfechtungsfrist zum Antragsprozess hinzu
 
 - Der Timelock kann Registry, USD8, Treasury und DefiInsurance upgraden
 

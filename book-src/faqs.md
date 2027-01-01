@@ -53,7 +53,7 @@ Claims are not expected to occur often, but there is always a possibility.
 
 ## What's different in beta?
 Beta has a few safety training wheels which we plan to remove afterwards. During beta admin/Timelock has special rights and privileges.
-- Admin or Timelock can dispute an incident payout settlement by submitting a new settlement root. This also adds a 3 day dispute window to the claim process, which will be removed after beta.
+- Admin can sign settlements in the unlikely event of a TEE failure. Admin or Timelock can dispute an incident payout settlement by submitting a new settlement root. This also adds a 3 day dispute window to the claim process, which will be removed after beta.
 - Timelock can upgrade Registry, USD8, Treasury, and DefiInsurance; we plan to remove upgradability after beta.
 
 

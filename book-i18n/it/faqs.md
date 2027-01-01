@@ -53,7 +53,7 @@ Non ci aspettiamo richieste frequenti, ma la possibilità esiste sempre.
 
 ## Cosa cambia durante la beta? {#whats-different-in-beta}
 La beta prevede alcune misure di sicurezza temporanee, che intendiamo rimuovere in seguito: durante la beta l'admin e il Timelock hanno diritti e privilegi speciali.
-- L'admin o il Timelock possono contestare la liquidazione degli indennizzi di un incidente inviando una nuova settlement root. Per questo la procedura di risarcimento include anche una finestra di contestazione di 3 giorni, che verrà eliminata dopo la beta.
+- L'admin può firmare le liquidazioni nell'improbabile caso di un guasto del TEE. L'admin o il Timelock possono contestare la liquidazione degli indennizzi di un incidente inviando una nuova settlement root. Per questo la procedura di risarcimento include anche una finestra di contestazione di 3 giorni, che verrà eliminata dopo la beta.
 - Il Timelock può aggiornare (upgrade) Registry, USD8, Treasury e DefiInsurance; dopo la beta prevediamo di eliminare questa possibilità.
 
 

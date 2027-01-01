@@ -19,7 +19,7 @@ Le Timelock gère les réglages système sensibles :
 ## Pendant la bêta {#during-beta}
 La bêta comporte quelques garde-fous supplémentaires, qui donnent à l’administrateur et au timelock des privilèges étendus.
 
-- L’administrateur ou le Timelock peut corriger la racine de règlement, ce qui ajoute aussi une période de contestation de 3 jours au processus de demande
+- L’administrateur peut signer les règlements dans le cas peu probable d’une défaillance du TEE. L’administrateur ou le Timelock peut corriger la racine de règlement, ce qui ajoute aussi une période de contestation de 3 jours au processus de demande
 
 - Le Timelock peut mettre à niveau Registry, USD8, Treasury et DefiInsurance
 

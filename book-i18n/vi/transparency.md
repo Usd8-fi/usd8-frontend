@@ -19,7 +19,7 @@ Timelock quản lý các thiết lập hệ thống nhạy cảm
 ## Trong giai đoạn beta {#during-beta}
 Giai đoạn beta có thêm một vài cơ chế an toàn tạm thời, trao thêm quyền hạn cho admin và timelock.
 
-- Admin hoặc Timelock có thể điều chỉnh settlement root, việc này cũng thêm thời hạn tranh chấp 3 ngày vào quy trình bồi thường
+- Admin có thể ký quyết toán trong trường hợp hiếm hoi TEE gặp sự cố. Admin hoặc Timelock có thể điều chỉnh settlement root, việc này cũng thêm thời hạn tranh chấp 3 ngày vào quy trình bồi thường
 
 - Timelock có thể nâng cấp Registry, USD8, Treasury và DefiInsurance
 
